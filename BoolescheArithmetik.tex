@@ -1,0 +1,509 @@
+\section{Logische Schaltungen für Addition und Subtraktion}\label{sect:boolescheArithmetik}
+
+In Kapitel \ref{sect:logikgatter} haben wir gesehen, dass sich jede Boolesche Funktion durch eine logische Schaltung realisieren lässt. Im Folgenden werden wir einfache Schaltungen zu immer komplexeren Gebilden zusammenfügen, bis wir schliesslich in der Lage sein werden, Zahlen damit zu addieren und zu subtrahieren.
+
+Auf den ersten Blick mag der Weg von den Booleschen Funktionen zur Addition von Zahlen weit erscheinen. Das Gegenteil ist der Fall! Der Zusammenhang zeigt sich, wenn man die schriftliche Addition von Binärzahlen genauer unter die Lupe nimmt.
+
+
+
+\subsection{Addition von Binärzahlen}
+
+%TODO: Eventuell braucht es hier einen Rückblick zur Binärdarstellung von Zahlen und zur Umwandlung von Dezimaldarstellung zu Binärdarstellung und umgekehrt. Dabei auch die Notation $a_3a_2a_1a_0$ einführen. --> Juraj meint, dass es nicht nötig ist.
+
+Bestimmt kennen Sie die Binärdarstellung von Zahlen schon und wissen auch, wie man die Grundoperationen darin durchführt (vgl. Kapitel 1 in \cite*{juraj}). Damit die Beziehung zwischen der Addition von Binärzahlen und den Booleschen Funktionen klar erkennbar wird, repetieren wir anhand eines Beispiels die schriftliche Addition von zwei vierstelligen Binärzahlen.
+
+\begin{bsp}{Addition der beiden Binärzahlen $1010_2$ und $1011_2$}{schriftlicheAddition}
+
+Betrachten wir als Beispiel die schriftliche Addition der beiden Binärzahlen $1010_2$ und $1011_2$:
+$$\begin{array}{cr}
+    & \text{\tiny{$1$}}\phantom{1}\text{\tiny{$1$}}\phantom{10_2}\\
+    &1010_2 \\
+    
+  + &1011_2\\ %2nd number
+  \hline
+    & 10101_2  \\ %result
+\end{array}$$
+
+Nun gehen wir schrittweise  durch die Überlegungen, die zum Resultat der Addition führen. Zunächst wird die Einerziffer ganz rechts betrachtet: $\color{red}{0}\normalcolor_2+\color{red}{1}\normalcolor_2 = \color{blue}{1}\normalcolor_2$:
+$$\begin{array}{cr}
+    & \text{\tiny{$1$}}\phantom{1}\text{\tiny{$1$}}\phantom{10_2}\\
+    &101\color{red}{0}\normalcolor _2 \\
+    
+  + &101\color{red}{1} \normalcolor _2\\
+  \hline
+    & 1010\color{blue}{1}\normalcolor_2  \\ %result
+\end{array}$$
+Als Nächstes richten wir die Aufmerksamkeit auf die zweite Ziffer von rechts: die Zweierziffer. Hier rechnen wir $\color{red}{1}\normalcolor_2 \normalcolor+ \color{red}{1}\normalcolor_2 \normalcolor = \color{green}{1}\color{blue}{0}\normalcolor_2$. Die Zweierziffer des Resultats (in grün dargestellt) wird als Übertrag zur nächsthöheren Stelle dazuaddiert:
+$$\begin{array}{cr}
+    & \text{\tiny{$1$}}\phantom{1}\text{\tiny{$\color{green}1$}}\phantom{10_2}\\
+    &10\color{red}{1}\normalcolor0_2 \\
+    
+  + &10\color{red}{1}\normalcolor1_2\\ %2nd number
+  \hline
+    & 101\color{blue}{0}\normalcolor1_2  \\ %result
+\end{array}$$
+
+Bei der dritten Ziffer von rechts werden nun drei Bits addiert: $\color{red}{1}\normalcolor_2+\color{red}{0}\normalcolor_2+\color{red}{0}\normalcolor_2=\color{blue}{1}\normalcolor_2$:
+$$\begin{array}{cr}
+    & \text{\tiny{$1$}}\phantom{1}\text{\tiny{$\color{red}1$}}\phantom{10_2}\\
+    &1\color{red}{0}\normalcolor10_2 \\
+    
+  + &1\color{red}{0}\normalcolor11_2\\ %2nd number
+  \hline
+    & 10\color{blue}{1}\normalcolor01_2  \\ %result
+\end{array}$$
+
+Bei der Addition der Achterziffer entsteht wiederum ein Übertrag:
+$$\begin{array}{cr}
+    & \text{\tiny{$\color{green}1$}}\phantom{1}\text{\tiny{$1$}}\phantom{10_2}\\
+    &\color{red}{1}\normalcolor010_2 \\
+    
+  + &\color{red}{1}\normalcolor011_2\\ %2nd number
+  \hline
+    & 1\color{blue}{0}\normalcolor101_2  \\ %result
+\end{array}$$
+
+Schliesslich wird noch die Sechszehnerziffer als die Summe des Übertrags mit den beiden führenden Nullen der Zahlen gebildet:
+$$\begin{array}{cr}
+    & \text{\tiny{$\color{red}1$}}\phantom{1}\text{\tiny{$1$}}\phantom{10_2}\\
+    &\color{pink}{0}\normalcolor1010_2 \\
+    
+  + &\color{pink}{0}\normalcolor1011_2\\ %2nd number
+  \hline
+    & \color{blue}{1}\normalcolor0101_2  \\ %result
+\end{array}$$
+
+\end{bsp}
+
+\begin{ueb}{Addition von Binärzahlen}{binäreAddition}
+Versuchen Sie es selbst:
+\begin{enumerate}
+    \item Berechnen Sie nach dem Muster oben: $11010_2 + 110110_2$. Kontrollieren Sie das Resultat, indem Sie die beiden Zahlen und die Summe ins Dezimalsystem übertragen.
+    \item Die schriftliche Addition beginnt immer mit der Ziffer ganz rechts - dem niedrigstwertigen Bit. In dieser Aufgabe wollen wir genauer untersuchen, wie diese Ziffern im Laufe der Addition verarbeitet werden. Dazu nennen wir die Einerziffer des ersten Summanden  $a_0$ und jene des zweiten $b_0$. Ausserdem soll $s_0$ die Einerziffer der Summe bezeichnen und $c$ den Übertrag (englisch \glqq carry\grqq{}). Füllen Sie die folgende Tabelle aus:
+   \begin{center}
+        \begin{tabular}{c|c|| c|c}
+            $a_0$& $b_0$ & $c$ & $s_0$\\
+            \hline
+            0&0&0&0 \\
+            0&1&& \\
+            1&0&&\\
+            1&1&&\\
+        \end{tabular}
+    \end{center}
+
+    Mit welchen uns bekannten Booleschen Funktionen lassen sich $s_0$ und $c$ aus $a_0$ und $b_0$ ermitteln?
+    
+\end{enumerate}
+\end{ueb}
+
+
+% \begin{zsf}
+%   {Addition von Binärzahlen}{}
+%   Bei der schriftlichen Addition von Binärzahlen wird ziffernweise vorgegangen. 
+  
+%   Zunächst werden aus den Einerziffern der beiden Summanden die Einerziffer der Summe und der Übertrag ermittelt. Dieser Vorgang kann mit den logischen Funktionen AND und XOR realisiert werden.
+
+%   Bei den weiteren Ziffern werden anschliessend drei einstellige Zahlen summiert: Die beiden Ziffern der Summanden und der (vermeintliche) Übertrag aus der Summe der nächstniedrigeren Ziffer.
+% \end{zsf}
+
+
+
+
+
+\subsection{Eine logische Schaltung für die Addition}
+Offenbar ist also die schriftliche Addition von Binärzahlen sehr eng mit den logischen Funktionen AND und XOR verwandt. Diese lassen sich wiederum als elektronische Schaltungen realisieren. In diesem Kapitel kombinieren wir diese beiden Erkenntnisse und werden im Simulator eine Schaltung bauen, die in der Lage ist, 4-Bit-Zahlen zu addieren.
+
+\begin{figure}[ht]
+  \begin{center}
+    \includegraphics[scale=0.2]{bilder/4Bit-Adder-todo.png}
+    \caption{Schnittstellen der logischen Schaltung für die Addition der Zahlen $a=0111_2$ und $b=1010_2$}
+    \label{fig:4BitAdditionToDo}
+  \end{center}
+\end{figure}
+
+Abbildung \ref{fig:4BitAdditionToDo} zeigt die Schnittstellen der Schaltung, die wir konstruieren werden. Der Wert der beiden 4-Bit-Summanden $a$ und $b$ und der Summe $s$ wird dabei durch den Zustand von je vier Signalen angegeben, wobei jedes Signal für eine Ziffer der entsprechenden Zahl steht. Das Outputsignal $c$ dient als Übertrag für den Fall, dass die Summe der beiden 4-Bit-Zahlen grösser als 15 ist und damit fünf binäre Ziffern umfasst. 
+
+Im Beispiel, das in Abbildung \ref{fig:4BitAdditionToDo} dargestellt wird, sollen also die beiden Zahlen $a=0111_2$ und $b=1010_2$ addiert werden. Die Summe dieser beiden Zahlen lautet $0111_2+1010_2 = 10001_2$. Die gesuchte logische Schaltung  müsste also bei dieser Belegung der Inputsignale den Output $c=1, s_3=0, s_2=0, s_1=0,s_0=1$ erzeugen.
+
+Man könnte nun natürlich direkt mit der vorgegebenen Schnittstelle beginnen und die acht Inputsignale so lange mit logischen Funktionen bearbeiten, bis man damit das gewünschte Resultat erzeugt. Allerdings würde die so konstruierte Schaltung unweigerlich sehr unübersichtlich werden – sofern wir überhaupt erfolgreich sein würden. Stattdessen werden wir diese grosse Aufgabe in einfachere Teilprobleme gliedern. Wir orientieren uns an der schriftlichen Addition und beginnen mit der Verarbeitung der niedrigstwertigen Bits.
+
+Wenn die beiden Einerziffern $a_0$ und $b_0$ addiert werden, entsteht eine 2-Bit-Summe mit den Ziffern $c$ und $s_0$, wobei $s_0$ die Einerziffer der Summe ist und $c$ den Übertrag auf die nächsthöhere Ziffer angibt:
+
+
+$$\begin{array}{cr}
+  & \text{\tiny{$c$}}\phantom{0_2}\\
+  &xxx{a_0} \\
+  
++ &xxx{b_0}\\ 
+\hline
+  & xxx{s_0}  
+\end{array}$$
+
+\begin{definition}
+  {Der Halbaddierer}{Halbaddierer}
+  Der \emph{Halbaddierer} ist eine logische Schaltung mit zwei Inputsignalen $a_0$ und $b_0$ und zwei Outputsignalen $c$ und $s_0$, welche die 1-Bit-Addition realisiert. Die Wahrheitstabelle für den Halbaddierer lautet also:
+  \begin{center}
+    \begin{tabular}{c|c|| c|c}
+        $a_0$& $b_0$ & $c$ & $s_0$\\
+        \hline
+        0&0&0&0 \\
+        0&1&0&1 \\
+        1&0&0&1\\
+        1&1&1&0\\
+    \end{tabular}
+  \end{center}
+\end{definition}
+
+\begin{ueb}
+  {Konstruktion des Halbaddierers}{Halbaddierer-ueb}
+
+  % Einige der Bauteile, die im Rahmen dieses Kapitels erstellt werden, sollen wiederverwendet werden können. Damit das möglich ist, muss der Circuitverse-Simulator entsprechend eingerichtet werden.  Ausserdem ist es nützlich, Bezeichnungen für die In- und Outputsignale einzuführen
+
+  \begin{enumerate}
+    \item Überlegen Sie zuerst ohne Simulator, wie man die Logikgatter der Grundfunktionen zu einem Schaltkreis kombinieren kann, der in der Lage ist, die Outputs des Halbaddierers zu berechnen. Fertigen Sie von Hand eine Skizze des Schaltkreises.
+    
+    \item Starten Sie den Simulator und öffnen Sie ein neues Projekt. Benennen Sie das Projekt und den Schaltkreis im Fenster \glqq PROPERTIES\grqq{} so, wie in der Abbildung vorgegeben.
+    \begin{figure}[H]
+      \begin{center}
+        \includegraphics[scale=0.4]{bilder/projectSetUp.png}
+        \label{fig:projectSetUp}
+        \caption{Projekt- und Schaltkreisname}
+      \end{center}
+    \end{figure}
+    \pagebreak
+    \item Fügen Sie dem Schaltkreis \glqq Halbaddierer\grqq{} zwei Inputsignale $a_0$ und $b_0$ und zwei Outputsignale $c$ und $s_0$ hinzu. Nutzen Sie die \glqq Label\grqq{} im \glqq PROPERTIES\grqq{} Menü, um Bezeichnungen für die Signale einzuführen. 
+    \begin{figure}[H]
+      \begin{center}
+        \includegraphics[scale=0.3]{bilder/PropertiesInputNeu.png}
+        \label{fig:inputLabel}
+        \caption{Das ausgewählte Inputsignal wird mit a0 bezeichnet}
+      \end{center}
+    \end{figure}
+    \item Kombinieren Sie nun die Inputsignale und die AND- und XOR-Gatter, um die gewünschte Ausgabe gemäss der Wahrheitstabelle in Definition \ref{def:Halbaddierer} zu erzeugen.
+    \item Speichern Sie das Projekt. Wir werden es wieder benötigen!
+  \end{enumerate}
+\end{ueb}
+
+Mit dem Halbaddierer sind wir einen grossen Schritt in Richtung Addition von Binärzahlen vorwärts gekommen. Die beiden niedrigstwertigen Bits können damit bereits addiert werden. Dem Verfahren der schriftlichen Addition folgend, richten wir unsere Aufmerksamkeit auf das nächste Bit – die Zweierziffer. 
+
+Im Unterschied zur Addition der Einerziffern ist hier zu beachten, dass insgesamt drei Bits addiert werden. Zu den beiden Ziffern $a_1$ und $b_1$ der Summanden kommt nämlich der vermeintliche Übertrag $c_1$ aus der Addition der nächsttieferen Ziffern dazu:
+$$
+\begin{array}{cr}
+  & \text{\tiny{$c_{2}$}}\text{\tiny{$c_{1}$}}\phantom{0_2}\\
+  &xx{a_1}x \\
+  
++ &xx{b_1}x\\ 
+\hline
+  & xx{s_1}x 
+\end{array}
+$$
+
+Diese Berechnung wird genau gleich für alle weiteren Ziffern durchgeführt. Deswegen werden wir auf die 1 in den Indizes verzichten und suchen etwas allgemeiner formuliert nach einer logischen Schaltung, die drei 1-Bit-Zahlen $a,b$ und $c_{in}$ addiert und die beiden Ziffern $c_{out}$ und $s$ der Summe ausgibt.
+
+\begin{definition}
+  {Der Volladdierer}{volladdierer}
+  Der \emph{Volladdierer} ist eine logische Schaltung mit drei Inputsignalen $a, b$ und $c_{in}$ und zwei Outputsignalen $c_{out}$ und $s$, welche die 1-Bit-Addition von drei Zahlen realisiert. Dabei werden die Inputs $a, b$ und $c$ als binäre, einstellige Zahlen interpretiert, der Output hingegen als die zweistellige binäre Zahl $a+b+c$.
+  
+  Die Wahrheitstabelle für den Volladdierer lautet also:
+  \begin{center}
+    \begin{tabular}{c|c|c|| c|c}
+        $a$& $b$ & $c_{in}$ & $c_{out}$ & $s$\\
+        \hline
+        0&0&0&0&0 \\
+        0&0&1&0&1 \\
+        0&1&0&0&1\\
+        0&1&1&1&0\\
+
+        1&0&0&0&1 \\
+        1&0&1&1&0 \\
+        1&1&0&1&0\\
+        1&1&1&1&1\\
+    \end{tabular}
+  \end{center}
+\end{definition}
+
+\begin{ueb}
+  {Konstruktion des Volladdierers}{uebVolladd}
+  \begin{enumerate}
+    \item Öffnen Sie das Projekt \glqq Arithmetik\grqq{}, das Sie in Aufgabe \ref{uebng:Halbaddierer-ueb} angelegt haben, und beginnen Sie darin eine neue logische Schaltung mit dem Namen \glqq Volladdierer\grqq{}.
+    \begin{figure}[H]
+      \begin{center}
+        \includegraphics[scale=0.3]{bilder/newCircuit.png}
+        \label{fig:openNewCircuit}
+        \caption{Neuen Schaltkreis anlegen}
+      \end{center}
+    \end{figure}
+    \item Fügen Sie einen Halbaddierer in die neue Schaltung ein. Das geht, indem Sie eine \glqq SubCircuit\grqq{} einfügen.
+    \begin{figure}[H]
+
+      \begin{minipage}{.5\textwidth}
+        \centering
+        \includegraphics[width=.4\linewidth]{bilder/insertSubCircuit.png}
+        \label{fig:insertSubCircuit}
+        \caption{SubCircuit einfügen}
+      \end{minipage}%
+      \begin{minipage}{.5\textwidth}
+        \centering
+        \includegraphics[width=.4\linewidth]{bilder/SubCircuitHalfAdd.png}
+        \caption{So sieht der eingefügte Halbaddierer aus.}
+
+      \end{minipage}
+
+
+
+
+
+      % \begin{center}
+      %   \includegraphics[scale=0.3]{bilder/insertSubCircuit.png}
+      %   \label{fig:insertSubCircuit}
+      %   \caption{SubCircuit einfügen}
+      % \end{center}
+      % \begin{center}
+      %   \includegraphics[scale=0.3]{bilder/SubCircuitHalfAdd.png}
+      %   \caption{So sieht der eingefügte Halbaddierer aus}
+      % \end{center}
+    \end{figure}
+    Tipp: Sie können das Erscheinungsbild des Halbaddierers anpassen, wenn Sie zum Schaltkreis des Halbaddierers zurückkehren und dort im \glqq PROPERTIES\grqq{}-Menü auf \glqq Layout\grqq{} klicken.
+    \item Konstruieren Sie einen Volladdierer mit den drei Inputsignale $a,b$ und $c_{in}$ und den zwei Outputs $c_{out}$ und $s$. %Setzen Sie zwei Halbaddierer dafür ein!
+    Überprüfen Sie die Lösung mit der Wertetabelle in Definition \ref{def:volladdierer}.
+  \end{enumerate}
+\end{ueb}
+
+Mit dem Halb- und dem Volladdierer haben wir Bauteile entwickelt, welche die Addition der einzelnen Ziffern zweier Binärzahlen durchführen können. Damit ist es an der Zeit, das Ziel dieses Teilkapitels in Angriff zu nehmen. 
+
+\begin{ueb}
+  {Konstruktion eines 4-Bit-Addierers und Incrementer}{4-Bit-Add}
+
+  
+  \begin{enumerate}
+    \item  Fügen Sie dem Projekt \glqq Arithmetik\grqq{} einen neuen Schaltkreis mit dem Namen \glqq 4-Bit-Addierer\grqq{} an. Realisieren Sie darin einen 4-Bit-Addierer mit Schnittstellen gemäss Abbildung \ref{fig:4BitAdditionToDo}.
+
+   
+    \item Entwerfen Sie eine logische Schaltung \glqq 4-Bit-Incrementer\grqq{}, die eine 4-Bit-Zahl um eins erhöht. Nutzen Sie dazu die konstanten Signale im Simulator unter \glqq CIRCUIT ELEMENTS/Input/Constant Value\grqq{}. Deren Wert kann mit einem Doppelklick angegeben werden.
+    \begin{figure}[H]
+      \begin{center}
+        \includegraphics[scale=0.3]{bilder/ConstantValue.png}
+        \label{fig:ConstantValue}
+        \caption{Signal mit konstantem Wert einfügen}
+      \end{center}
+    \end{figure}
+    \item Der Simulator stellt einen Addierer als eigenen Baustein zur Verfügung. In dieser Aufgabe soll dessen Funktionsweise erkundet werden.
+    \begin{figure}[H]
+      \begin{center}
+        \includegraphics[scale=0.3]{bilder/Built-In-Adder.png}
+        \label{fig:Buil-In Adder}
+        \caption{Eingebauter Addierer}
+      \end{center}
+    \end{figure}
+    \begin{enumerate}
+      \item Bauen Sie den Simulator-Addierer in einen Schaltkreis mit drei Input- und zwei Outputsignalen ein. Testen Sie die Funktionsweise des Addierers. Welche logische Schaltung, die Sie bereits gebaut haben, hat die gleiche Funktion?
+      \item Der Simulator-Addierer funktioniert auch mit Signalen, die eine höhere Bandbreite aufweisen. Das kann man sich so vorstellen, dass In- und Outputsignale aus dickeren Leitungen bestehen, die mehrere einzelne Signale umfassen. Ein Inputsignal mit der Bandbreite vier entspricht dann vier einzelnen Inputbits.
+      
+      Im Simulator kann die Bandbreite der In- und Outputs jedes Bauteils im \glqq PRO\-PER\-TIES\grqq{}-Menu eingestellt werden:
+      \begin{figure}[H]
+        \begin{center}
+          \includegraphics[scale=0.3]{bilder/AdderBandbreite4.png}
+          \label{fig:AdderBandbreite4}
+          \caption{Einstellung der Bandbreite beim eingebauten Addierer}
+        \end{center}
+      \end{figure}
+      Ändern Sie die Bandbreite der Inputs, Outputs und des Addierers, sodass damit die Funktion des 4-Bit-Addierers realisiert wird. Achtung: Nicht jeder In- und Output muss die Bandbreite vier aufweisen!
+    \end{enumerate}
+    \item Fakultative Aufgabe:
+    
+    Der Computer, den Sie in Kapitel \ref{sect:CPU} bauen werden, wird mit 16-Bit-Zahlen rechnen, und Sie können den Simulator-Addierer mit Bandbreite 16 dafür verwenden. Es kann aber besonders befriedigend sein, jedes Bauteil für den Computer im Simulator selbst herzustellen.
+    % Jetzt da Sie wissen, wie man 4-Bit-Binärzahlen addiert, ist es auch nicht mehr schwierig eine logische Schaltung zu konstruieren, welche die Summe von zwei 16-Bit-Zahlen berechnen kann. 
+    
+    Entwerfen Sie im Simulator einen 16-Bit-Addierer und einen 16-Bit-In\-cre\-ment\-er.
+    
+    Tipp: Bilden Sie zuerst einen 4-Bit-Volladdierer, der ähnlich wie der bereits gebaute 4-Bit-Addierer funktioniert, aber im Unterschied dazu zusätzlich einen 1-Bit-Input $c_{in}$ entgegennimmt. Setzen Sie den 4-Bit-Volladdierer dann ein, um den 16-Bit-Addierer zu bauen.
+  \end{enumerate}
+   
+  
+\end{ueb}
+
+
+% \begin{zsf}
+%   {Eine logische Schaltung für die Addition}{}
+%   Der 4-Bit-Addierer ist eine logische Schaltung, die 4-Bit-Zahlen addieren kann. Dabei wird der Zustand der Inputsignale als die Ziffern der Summanden interpretiert.
+
+%   Bei der Entwicklung des Addierers wurden systematisch immer komplexer werdende Schaltungen gebaut. Der Halbaddierer realisiert die Addition von zwei 1-Bit-Zahlen. Der Volladdierer kann drei 1-Bit-Zahlen addieren. Dabei wurden die bereits entworfenen Komponenten als Bauteile für die nächstkomplexere Schaltung verwendet. 
+% \end{zsf}
+
+%Beim Lösen der Aufgaben in diesem Kapitel haben Sie jeweils bereits entwickelte Schaltkreise als Bausteine für komplexere Schaltungen verwendet. Dabei haben Sie ein wichtiges Prinzip der Informatik kennengelernt:
+
+Beim Entwurf des Schaltkreises für die Addition von 4-Bit-Zahlen haben wir ein Vorgehen gewählt, das in der Informatik sehr häufig zur Anwendung kommt. Das ursprüngliche Problem der Addition von 4-Bit-Zahlen haben wir zuerst in zwei unabhängige Teilprobleme gegliedert: die Addition der niedrigstwertigen und jene aller anderen Ziffern. Anschliessend haben wir für jedes dieser Teilprobleme ein separates Bauteil entworfen: den Halb- und den Volladdierer. Diese Bausteine haben wir schliesslich so kombiniert, dass damit das ursprüngliche Problem der Addition von 4-Bit-Zahlen gelöst wird.
+
+\begin{definition}
+  {Der modulare Entwurf}{modulareEntwurf}
+  Beim \emph{modularen Entwurf} handelt es sich um eine Lösungsstrategie für komplexe Probleme. Dabei wird das Hauptproblem zunächst in unabhängige Teilprobleme unterteilt. Für jedes dieser Teilprobleme wird dann eine Lösung entworfen. Diese Teillösungen bilden schliesslich die Bauteile, aus denen die Lösung des Hauptproblems zusammengesetzt wird.
+\end{definition}
+
+Diese Herangehensweise hat viele Vorteile. Zum einen ist die Lösung des Hauptproblems so viel übersichtlicher. Stellen Sie sich vor, wie kompliziert die Schaltung für den 4-Bit-Addierer wäre, wenn man alle darin vorkommenden Halb- und Volladdierer durch ihre innere Implementation aus XOR- und AND-Gatter ersetzen würde! Ausserdem kann man auf diese Art viel leichter allfällige Fehler finden, weil die einzelnen Bausteine separat voneinander getestet werden können, bevor sie zur Lösung des Hauptproblems kombiniert werden.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Negative Zahlen und Subtraktion}
+
+Wir haben schon einiges erreicht und konnten nachvollziehen, wie die Summe von Binärzahlen mit einer logischen Schaltung berechnet werden kann. Nun ist es an der Zeit, die Subtraktion anzugehen. Dabei müssen wir nicht wieder von vorne zu beginnen! Stattdessen nutzen wir die Tatsache, dass für zwei (Binär-)Zahlen $a$ und $b$ gilt:
+$$a-b=a+(-b).$$
+Für die Durchführung der Subtraktion könnten wir also den Addierer wiederverwenden. Zuerst muss jedoch die Frage geklärt werden, wie die Gegenzahl $(-b)$ von $b$ in einer logischen Schaltung abgebildet wird, damit der Addierer auch beim Rechnen mit negativen Zahlen das richtige Resultat liefert.
+
+Beim 4-Bit-Addierer haben wir die vier Inputs $b_0, b_1, b_2$ und $b_3$ als die vier binären Stellen der Zahl $b$ interpretiert. So konnten wir mit Zahlen zwischen $0_{10}=0000_2$ und $15_{10}=1111_2$ rechnen. Neu werden wir mit dem Signal $b_3$ – der Ziffer ganz links – das Vorzeichen der Zahl angeben: Wenn $b_3=0$ ist, sollen die Signale $b_2, b_1$ und $b_0$ wie gewohnt eine Zahl zwischen 0 und 7 darstellen. Lauten die Inputsignale zum Beispiel $\text{\color{red}$b_3\normalcolor \color{blue}b_2b_1b_0\normalcolor$} = \text{\color{red}0\normalcolor \color{blue}101\normalcolor}$, so wird damit die nicht-negative (\color{red}$b_3=0$\normalcolor) Zahl \color{blue}$101_2 \normalcolor = 5_{10}$ \normalcolor dargestellt.
+
+Analog wird die die Bitfolge $b_3b_2b_1b_0=\text{\color{red}1\normalcolor \color{blue}001\normalcolor}$ wegen \color{red}$b_3=1$ \normalcolor eine negative Zahl darstellen, nämlich die Zahl $-\color{blue}001\normalcolor_2$. Es gibt aber ein Problem: Diese Codierung negativer Zahlen ist nicht mit dem 4-Bit-Addierer kompatibel! Wenn die Signale $a_3a_2a_1a_0=0101$ für die Zahl $101_2=5_{10}$ und $b_3b_2b_1b_0=1001$ für die Zahl $-001_2=-1_{10}$ direkt an den Addierer geleitet würden, wäre der Output nicht wie erwartet $0100$, was die Zahl $100_2=4_{10}$ codiert (siehe Abbildung \ref{fig:4Bit-2Komplement}).
+
+% Anders verhält es sich, wenn das Signal $b_3=1$ ist. So wird das Signal $b_3b_2b_1b_0=\text{\color{red}1\normalcolor \color{blue}001\normalcolor}$ zwar wegen \color{red}$b_3=1$ \normalcolor  eine negative Zahl darstellen, jedoch \emph{nicht} die Zahl $-\color{blue}001\normalcolor_2$! Der Grund liegt darin, dass diese Codierung nicht mit dem 4-Bit-Addierer kompatibel ist: Wenn das Signal $a_3a_2a_1a_0=0101$ die Zahl $101_2=5_{10}$ und $b_3b_2b_1b_0=1001$ die Zahl $-001_2=-1_{10}$ codieren würden, wäre das Resultat des Addierers nicht wie erwartet $0100$, was die Zahl $100_2=4_{10}$ codiert (siehe Abbildung \ref{fig:4Bit-2Komplement}).
+\begin{figure}[ht]
+  \begin{center}
+    \includegraphics[scale=0.15]{bilder/BspZweierkomplement.png}
+    \caption{Addition zweier 3-Bit-Zahlen mit Vorzeichen}
+    \label{fig:4Bit-2Komplement}
+  \end{center}
+\end{figure}
+
+%Richtig wäre $101_2 +(- 001_2)=100_2$. Der Addierer müsste als den Output $0100$ liefern.
+% In anderen Worten: Die \glqq naive\grqq{} Codierung negativer Zahlen wäre zwar für Menschen gut leserlich, weil man den Wert einer Zahl schnell ermitteln könnte. Allerdings würde es die Maschinen vor grössere Problemen stellen, weil die Addierer nicht mit negativen Zahlen rechnen könnten.
+In anderen Worten: Damit der Addierer das gewünschte Resultat erzeugt, müssen negative Zahlen zuerst in eine neue Darstellung umgewandelt werden. Wie aber müsste die neue Darstellung negativer Zahlen sein, damit sie mit dem Addierer kompatibel ist?
+
+\begin{ueb}
+  {Mit dem Addierer kompatible Darstellung negativer Zahlen}{LAzweierkomplement}
+  \begin{enumerate}
+    %\item Bestimmen Sie die Ziffern $x,y$ und $z$, sodass die Rechnung aufgeht:
+    %$$0101_2 + 1xyz_2  = 0100 _2$$
+    %Was wäre damit ein guter Kandidat für die Codierung der Zahl $-1$ im Schaltkreis?
+    \item Öffnen Sie das Projekt \glqq Arithmetik\grqq{} im Simulator und bauen Sie die Schaltung aus Abbildung \ref{fig:4Bit-2Komplement} nach. Die Signale $a_3, a_3,a_1, a_0$ sollen wie in der Abbildung die Zahl $5_{10}=0101_2$ codieren.  Welchen Wert müssen die Signale $b_3, b_2, b_1$ und $b_0$ aufweisen, damit das Resultat $0100_2 = 4_{10}$ ist?
+    
+    Was wäre damit ein guter Kandidat für die Darstellung der Zahl $-1$ in einer logischen Schaltung?
+    \item Für die Darstellung der Zahl $-2$ können die Ziffern so gewählt werden, dass die Rechnung $2+(-2)=0$ mit dem Addierer die richtige Lösung liefert. Finden Sie die fehlenden Ziffern:
+    $$0010+1xyz=0000.$$
+    
+    \item Gehen Sie analog vor und bestimmen Sie die mit dem Addierer kompatible Codierung jeder Zahl $n\in \{-3, -4, -5, -6, -7\}$. Tragen Sie alle gefundenen Codierungen in die folgende Tabelle ein.
+    \begin{center}
+      \begin{tabular}{c|c||c|c} 
+        Zahl & Binärdarstellung & Zahl & Binärdarstellung \\
+        \hline
+        $1$ & $0001$ & $-1$ & \hspace{4cm} \\
+        $2$ & $0010$ & $-2$ & \hspace{4cm} \\
+        $3$ & $0011$ & $-3$ & \hspace{4cm} \\
+        $4$ & $0100$ & $-4$ & \hspace{4cm} \\
+        $5$ & $0101$ & $-5$ & \hspace{4cm} \\
+        $6$ & $0110$ & $-6$ & \hspace{4cm} \\
+        $7$ & $0111$ & $-7$ & \hspace{4cm} \\
+      \end{tabular}
+    \end{center}
+    \item Dies ist eine herausfordernde Aufgabe: Vergleichen Sie die binäre Darstellung der Zahlen von 1 bis 7 mit der gefundenen Codierung ihrer Gegenzahlen. Erkennen Sie ein Muster, wie man aus der 4-Bit-Codierung einer Zahl zwischen $0$ und $1$ jene der Gegenzahl finden kann?  
+
+  \end{enumerate}
+\end{ueb}
+
+
+
+
+\begin{definition}{Das Zweierkomplement}{zweierkomplement}
+
+  %WORDING PRUEFEN evtl Zweierkomplement als Codierung einer Gegenzahl, also Zweierkomplement von 3 = 11111101\dots
+
+  Die mit dem Addierer kompatible Codierung von negativen Zahlen nennt sich das \emph{Zweierkomplement}. Dabei wird ein $n$-Bit-Signal aufgeteilt in ein Vorzeichenbit und $(n-1)$-Bits, die den Betrag der Zahl codieren. 
+  $$\underbrace{\text{\color{red}$0$\normalcolor}}_{\text{Vorzeichenbit}}\underbrace{\text{\color{blue}$01011001\cdots$\normalcolor}}_{n \text{ Betragsbits}}.$$
+
+  Ist das Vorzeichenbit $=0$, so wird eine nicht-negative Zahl codiert. Die $(n-1)$ folgenden Bits entsprechen dann der binären Darstellung der Zahl.
+
+  Beispiel: 8-Bit-Signal der Zahl $45$:
+
+  $$\text{\color{red}$0$\normalcolor}\text{\color{blue}$0101101$\normalcolor} = \text{\color{red}$+$\normalcolor} \text{\color{blue}$0101101$\normalcolor}_2 \, (= \text{\color{red}$+$\normalcolor} \text{\color{blue}$45$\normalcolor}_{10}). $$
+
+  Für die Codierung von negativen Zahlen wird das Vorzeichenbit $=1$ gesetzt. Die $(n-1)$ folgenden Bits codieren den Betrag der Zahl nicht mehr direkt. 
+
+  Um die Codierung einer negativen Zahl  zu finden, wird zuerst die binäre Darstellung des Betrags der Zahl bestimmt. Diese wird dann invertiert, indem alle Bits umgekehrt werden. Anschliessend wird $1$ addiert. 
+
+  % Ist das Vorzeichenbit $=1$, wird eine negative Zahl codiert. Die binäre Darstellung des Betrags der Zahl findet man in diesem Fall, indem alle Bits invertiert werden und anschliessend die Binärzahl $1$ addiert.
+
+  Beispiel: 8-Bit-Signal der Zahl $-81$:
+  \begin{enumerate}
+    \item Zuerst wird die 8-Bit-Darstellung des Betrags $81$ bestimmt: $81_{10} = 01010001_2$.
+    \item Dann wird die Bitfolge invertiert: $01010001_2 \to 10101110$.
+    \item Anschliessend wird $1$ addiert: $10101110_2 + 1_2 = 10101111_2$.
+  \end{enumerate}
+
+  % $$\text{\color{red}$1$\normalcolor}\text{\color{blue}$0101101$\normalcolor} =  \text{\color{red}$-$\normalcolor}  \text{\color{blue}$\overline{0101101_2 - 1}$\normalcolor}_2 = \text{\color{red}$-$\normalcolor}   \text{\color{blue}$\overline{0101110}$\normalcolor}_2 = \text{\color{red}$-$\normalcolor}   \text{\color{blue}$1010001$\normalcolor}_2 \, (= \text{\color{red}$-$\normalcolor}   \text{\color{blue}$81$\normalcolor}_{10}).$$
+
+  Die gleichen Schritte können durchgeführt werden, um den Wert der 8-Bit-Zweierkomplement-Codierung $11010111$ zu bestimmen. 
+  \begin{enumerate}
+    \item Zuerst wird die Bitfolge invertiert: $10101111 \to 01010000$.
+    \item Dann wird wird $1$ addiert: $01010000_2 + 1_2 = 01010001_2$.
+    \item Das Resultat ist der Betrag der Zahl, also $01010001_2 = 81_{10}$.
+\end{enumerate}
+
+In anderen Worten: mit den beiden Operationen \glqq Invertieren\grqq{} und \glqq Eins addieren\grqq{} kann man aus der 8-Bit-Zweierkomplement-Codierung einer Zahl die Codierung ihrer Gegenzahl finden. Diese beiden Operationen werden zusammen als \emph{Zweierkomplement} bezeichnet.
+
+
+\end{definition}
+\begin{ueb}
+  {Zweierkomplement}{zweierkomplement}
+  \begin{enumerate}
+    \item Die folgenden 8-Bit-Sequenzen sind Zweierkomplement-Codierungen von Zahlen. Um welche Zahlen handelt es sich? (Geben Sie die Antwort als Dezimalzahl an!)
+    \begin{enumerate}
+      \item $01011101$
+      \item $11010110$
+      \item $11111111$
+    \end{enumerate}
+    \pagebreak
+    \item Geben Sie die 8-Bit-Zweierkomplement-Codierungen der folgenden Dezimalzahlen an:
+    \begin{enumerate}
+      \item $10$
+      \item $-10$
+      \item $-120$
+    \end{enumerate}
+    \item Welches ist die höchste Zahl, die man mit dieser Art der Codierung mit 8-Bits darstellen kann? Welches ist die kleinste?
+    \item Öffnen Sie das Projekt \glqq Arithmetik\grqq{} im Simulator. Beginnen Sie einen neuen Schaltkreis mit dem Namen \glqq Zweierkomplement\grqq{}. Entwerfen Sie darin eine logische Schaltung, welche die Gegenzahl eines 4-Bit-Inputs berechnet; zum Beispiel: Der zum Input $a_3=0, a_2=1, a_1=1,a_0=1$ gehörende Output wäre $out_3=1, out_2=0, out_1=0, out_0=1$.
+    
+    Tipp: Sie können Ihre bereits entwickelten 4-Bit-Bauteile aus Aufgabe \ref{uebng:4-Bit-Add} wiederverwenden.
+    \item Entwerfen Sie im Projekt \glqq Arithmetik\grqq{} einen \glqq Subtrahierer\grqq{}. Aus zwei 4-Bit-Inputs $a$ und $b$ soll der Subtrahierer den Output $out=a-b$ erzeugen.
+  \end{enumerate}
+\end{ueb}
+
+\begin{zsf}
+  {}{}
+
+  Wird die schriftliche Addition von Binärzahlen ziffernweise betrachtet, so kann sie als logische Verknüpfung interpretiert und durch eine logische Schaltung realisiert werden - den \emph{Addierer}. Für die Konstruktion eines solchen Addierers kann das Problem aufgeteilt werden. Der \emph{Halbaddierer} ist die logische Schaltung, mit welcher die niedrigstwertigen Bits verarbeitet werden. Der \emph{Volladdierer} hingegen übernimmt die Verarbeitung der höherwertigen Stellen.
+
+  Bei der Konstruktion des Addierers wurde das Prinzip der Abstraktion angewandt: Einzelne logische Schaltungen wie der Halbaddierer oder der Volladdierer wurden gespeichert und in Form von \glqq Sub-Circuits\grqq{} als Bauteile in komplexere Schaltungen wie den Addierer eingesetzt.
+
+ 
+  Das Zweierkomplement ist eine Codierung von ganzen Zahlen, die kompatibel mit dem Addierer ist. Dabei fungiert das erste Bit als Vorzeichenbit und gibt an, ob die codierte Zahl negativ ist. Die restlichen Bits bestimmen den Betrag der codierten Zahl. Bei nicht-negativen Zahlen entsprechen die Betragsbits der Binärdarstellung der Zahl. Bei negativen Zahlen kann der Wert nicht direkt aus den Betragsbits herausgelesen werden.
+
+  Mit dem Zweierkomplement kann der Addierer auch die Subtraktion von Zahlen durchführen.
+\end{zsf}
+
+
+
+ 
+% Am Schluss nochmals verdeutlichen, dass man eigentlich die Wahl hat: 1101 könnte man auch als -5 interpretieren. Was den Vorteil hätte, dass man den Wert direkt erkennen würde. Auf der anderen Seite müsste dann ein neuer Schaltkreis für die Subtraktion gebaut werden.

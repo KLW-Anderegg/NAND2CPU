@@ -1,0 +1,887 @@
+\section{Lösungen}
+\subsection{Lösungen der Aufgaben aus Kapitel \ref{sect:boolscheLogik}}
+\begin{lsg}{\ref{uebng:EinstiegLogik}}{}
+    Beginnen wir mit Damian. Um seine Spalte auszufüllen, muss man seine Aussage analysieren:  \glqq Ich komme, aber nur, falls Adam auch dabei ist, oder Bea zu Hause bleibt.\grqq{} Im ersten Teil der Aussage wird deutlich, dass Damian immer dann mitkommt, wenn Adam auch dabei ist. Damit kann man bereits einen Teil der Tabelle ausfüllen:
+    \begin{center}
+        \begin{tabular}{ |c|c|c|c|c| } 
+         \hline
+         Adam & Bea & Chloé & Damian & Fiona \\ 
+         \hline
+         0 & 0 & 1 &  &    \\ 
+         0 & 1 & 1 &  & \\
+         1 & 0 & 1 & \textcolor{red}{1} & \\
+         1 & 1 & 0 & \textcolor{red}{1} & \\ 
+         \hline
+        \end{tabular}
+        \end{center}
+    Dem zweiten Teil seiner Aussage entnimmt man, dass Damian auch dann teilnimmt, wenn Adam zwar nicht kommt, dafür Bea zu Hause bleibt. Nur im Fall, dass Bea ohne Adam erscheint, bleibt Damian zu Hause.
+
+    \begin{center}
+        \begin{tabular}{ |c|c|c|c|c| } 
+         \hline
+         Adam & Bea & Chloé & Damian & Fiona \\ 
+         \hline
+         0 & 0 & 1 &  \textcolor{red}{1} &    \\ 
+         0 & 1 & 1 &   \textcolor{red}{0}& \\
+         1 & 0 & 1 &1 & \\
+         1 & 1 & 0 & 1 & \\ 
+         \hline
+        \end{tabular}
+        \end{center}
+
+    Auf dieselbe Art kann man auch Fionas Aussage auswerten und erhält schliesslich die vollständige Tabelle:
+
+    \begin{center}
+        \begin{tabular}{ |c|c|c|c|c| } 
+         \hline
+         Adam & Bea & Chloé & Damian & Fiona \\ 
+         \hline
+         0 & 0 & 1 & 1 & 0   \\ 
+         0 & 1 & 1 & 0 & 1\\
+         1 & 0 & 1 & 1 & 1\\
+         1 & 1 & 0 & 1 & 0\\ 
+         \hline
+        \end{tabular}
+        \end{center}
+\end{lsg}
+\begin{lsg}{\ref{uebng:Wahrheitstabelle}}{}
+   \begin{enumerate}
+    \item Analog zu Beispiel \ref{bsp:xor} werten wir die Teile im Booleschen Ausdruck $\mathrm{NOR}(x,y) = \overline{x\vee y}$ von innen nach aussen aus:
+
+            \begin{tabular}{c|c||c||c}
+            
+            $x$ & $y$ & $x\vee y$ & NOR$(x, y)$ \\
+            \hline
+            0 & 0 &0& 1 \\
+            0&1&1&0 \\
+            1&0&1&0\\
+            1&1&1&0
+            \end{tabular}  
+      
+
+    \item Mit der gleichen Herangehensweise können die einzelnen Bausteine in $\mathrm{XNOR}(x,y) = (x\wedge y) \vee (\overline{x} \wedge \overline{y})$ schrittweise ausgewertet werden.
+    
+
+    \begin{tabular}{c|c||c|c| c |c || c}
+        $x$ & $y$ & $\overline{x}$ & $\overline{y}$ & $x\wedge y$ & $\overline{x} \wedge \overline{y}$ & XNOR($x, y$) \\
+        \hline
+        0&0&1&1&0&1&1 \\
+        0&1&1&0&0&0&0 \\
+        1&0&0&1&0&0&0 \\
+        1&1&0&0&1&0&1 \\
+    \end{tabular}
+       
+    \item Für jede der vier Zeilen der Wahrheitstabelle gibt es zwei mögliche Outputs. Insgesamt gibt es also $2^4=16$ Boolesche Funktionen mit zwei Inputvariablen:
+    \item \hfill
+    
+ 
+            \begin{tabular}{c|c|c||c | c || c}
+        
+        $x$ & $y$ & $z$ & $\bar x$ & $y\vee z$ & $f(x,y,z)$ \\
+        \hline
+        0 & 0 & 0 & 1 & 0 & 0 \\
+        0 & 0 & 1 & 1 & 1 & 1 \\
+        0 & 1 & 0 & 1 & 1 & 1 \\
+        0 & 1 & 1 & 1 & 1 & 1 \\
+        1 & 0 & 0 & 0 & 0 & 0 \\
+        1 & 0 & 1 & 0 & 1 & 0 \\
+        1 & 1 & 0 & 0 & 1 & 0 \\
+        1 & 1 & 1 & 0 & 1 & 0 
+            \end{tabular}  
+
+   \end{enumerate}
+\end{lsg}
+
+
+\begin{lsg}
+    {\ref{uebng:UebZuDNF}}{}
+    \begin{enumerate}
+        \item Für jede Zeile der Wahrheitstabelle, in welcher die Funktion $f$ den Wert 1 annimmt, bilden wir einen Ausdruck aus NEG- und AND-Verknüpfungen, der genau dann den Wert 1 liefert, wenn die Inputvariablen den Wert entsprechend der betrachteten Zeile aufweisen:
+        \begin{align*}
+            f(0,0,0) = 1 &\longrightarrow  (\overline{x} \wedge \overline{y}) \wedge \overline{z} \\
+            f(0,1,1) = 1 &\longrightarrow   (\overline{x} \wedge y) \wedge z\\
+            f(1,0,0) = 1 &\longrightarrow (x \wedge \overline{y}) \wedge \overline{z}\\
+            f(1,1,1) = 1 &\longrightarrow  (x \wedge y) \wedge z
+        \end{align*}
+        Die Funktion $f$ ist dann die OR-Verknüpfung der gefundenen Booleschen Ausdrücke:
+       $$f(x,y,z) =  ((\overline{x} \wedge \overline{y}) \wedge \overline{z}) \vee ((\overline{x} \wedge y) \wedge z) \vee ((x \wedge \overline{y}) \wedge \overline{z}) \vee ((x \wedge y) \wedge z).$$
+        \item Für die $n$ Inputvariablen gibt es insgesamt $2^n$ mögliche Belegungen. In anderen Worten: Die vollständige Wahrheitstabelle einer Booleschen Funktion von $n$ Variablen besteht aus $2^n$ Zeilen. Für jede Zeile gibt es dann zwei mögliche Outputs. Insgesamt gibt es damit $2^{(2^n)}$ unterschiedliche Boolesche Funktionen mit $n$ Inputvariablen.
+    \end{enumerate}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:OR aus AND und NEG}}{}
+    Unser Tipp weist darauf hin, dass der gesuchte Ausdruck von der Form $A \wedge B$ oder $\overline{ A \wedge B}$ sein muss, wobei die Ausdrücke $A$ und $B$ aus den Inputs $x, y$ oder deren Negation bestehen. Wenn man zusätzlich berücksichtigt, dass die OR-Operation symmetrisch ist, kommen nur vier mögliche Ausdrücke infrage: 
+    $$x\wedge y, \quad \overline{x}\wedge \overline{y}, \quad \overline{x\wedge y}, \quad \overline{\overline{x}\wedge \overline{y}}.$$
+    Für jede dieser vier Möglichkeiten kann man die Wahrheitstabelle aufstellen und mit jener der OR-Verknüpfung vergleichen. So findet man leicht:
+    $$x \vee y = \overline {\overline{x} \wedge \overline{y}}.$$
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:NANDRules}}{nandrules}
+    \begin{enumerate}
+        \item \begin{tabular}{c||c}
+                    $x$&$\NAND(x,x)$ \\
+                    \hline
+                    0&1 \\
+                    1&0
+            \end{tabular}
+            
+            NAND$(x,x) =$ NEG$(x)$
+        \item Aus Aufgabe {\ref{uebng:OR aus AND und NEG}} wissen wir, dass $x \vee y = \overline {\overline{x} \wedge \overline{y}}$. Um die OR-Funktion als eine Verkettung von NAND-Funktionen darzustellen, können wir im Ausdruck oben jede NEG$(x)$-Operation durch NAND$(x,x)$ ersetzen und erhalten:
+        $$x\vee y = \mathrm{NAND} (\overline{x}, \overline{y}) = \mathrm{NAND} \left(\mathrm{NAND}(x,x), \mathrm{NAND}(y,y) \right).$$
+        \item Aus der Definition der NAND-Funktion sieht man leicht, dass $$\AND(x,y) = \NEG(\NAND(x,y)).$$ Indem wir wieder die NEG$(x)$ durch $\NAND(x,x)$ ersetzen, erhalten wir:
+        $$x \wedge y = \overline{\mathrm{NAND}(x,y)} =\mathrm{NAND}\left(\mathrm{NAND}(x,y), \mathrm{NAND}(x,y)\right). $$
+       
+
+    \end{enumerate}
+    
+\end{lsg}
+
+% \begin{lsg}
+%     {\ref{uebng:fromNAND2func}}{}
+%     \begin{enumerate}
+%         \item Der Boolesche Ausdruck für die XOR-Funktion lautet (siehe Beispiel \ref{bsp:xor}): 
+%         $$\mathrm{XOR}(x,y) = (x\wedge \overline{y}) \vee (\overline{x} \wedge y).$$
+%         Die darin vorkommenden NEG-Funktionen können nun durch die entsprechende NAND-Verkettungen gemäss $\NEG(x)=\NAND(x,x)$ ersetzt werden. Damit erhält man:
+%         $$\mathrm{XOR}(x,y) = (x\wedge \NAND(y,y)) \vee (\NAND(x,x) \wedge y) $$
+%         Als nächstes können die OR-Funktionen gemäss $\OR(x,y) = \mathrm{NAND} \left(\mathrm{NAND}(x,x), \mathrm{NAND}(y,y) \right)$ ersetzt werden:
+%         \begin{align*}
+%             \mathrm{XOR}(x,y) =& \left(\mathrm{NAND} \left(\mathrm{NAND}(x,x), \mathrm{NAND}(\NAND(y,y), \NAND(y,y)) \right) \right)\vee \\
+%             &\vee (\mathrm{NAND} \left(\mathrm{NAND}(\NAND(x,x), \NAND(x,x)), \mathrm{NAND}(y,y) \right))   
+%         \end{align*}
+        
+%         Schliesslich kann die UND-Verknüpfung durch 
+%     \end{enumerate}
+    
+% \end{lsg}
+\clearpage
+\subsection{Lösungen der Aufgaben aus Kapitel \ref{sect:logikgatter}}
+Alle logischen Schaltungen in den Übungen dieses Kapitels können hier eingesehen werden: \href{https://circuitverse.org/users/133326/projects/losungenlogikgattter}{Schaltungen zu den Aufgaben aus Kapitel \ref{sect:logikgatter}}
+
+\begin{lsg}
+    {\ref{uebng:NandAusRelais}}{}
+   
+    \begin{enumerate}
+        \item  Betrachten wir den Fall $a=0, b=0$ genauer: Weil an $a$ keine Spannung anliegt $(a=0)$, wird im AK-Relais keine Verbindung zwischen $in$ und $out$ hergestellt. Am Output des AK-Relais legt damit auch keine Spannung an. Dies sorgt wiederum dafür, dass die beiden Signale $in$ und $out$ im RK-Relais verbunden sind, womit am Outputsignal der Schaltung Spannung anliegt:
+        
+            \begin{tabular}{c|c|| c}
+                $a$ & $b$ &  $out$ \\
+                \hline
+                0&0& \textcolor{red}{1}\\
+                0&1& 1 \\
+                1&0& \\
+                1&1& \\
+            \end{tabular}
+        
+        Wenn $a=1$ und $b=0$ sind, werden die Signale $in$ und $out$ im AK-Relais zwar verbunden, aber an $out$ liegt wegen $b=0$ immer noch keine Spannung an. Damit hat sich die Situation im RK-Relais gegenüber den ersten beiden Fällen nicht verändert und für den Output der Schaltung gilt weiterhin $out = 1$.
+
+        \begin{tabular}{c|c|| c}
+            $a$ & $b$ &  $out$ \\
+            \hline
+            0&0& 1\\
+            0&1& 1 \\
+            1&0& \textcolor{red}{1}\\
+            1&1& \\
+        \end{tabular}
+
+        Für $a=1, b=1$ gilt hingegen, dass am Output des AK-Relais' eine hohe Spannung anliegt. Damit wird die Verbindung zwischen $in$ und $out$ im RK-Relais unterbrochen und am Outputsignal der Schaltung gilt $out = 0$.
+
+        \begin{tabular}{c|c|| c}
+            $a$ & $b$ &  $out$ \\
+            \hline
+            0&0& 1\\
+            0&1& 1 \\
+            1&0& 1\\
+            1&1& \textcolor{red}{0}\\
+        \end{tabular}
+      
+        \item Die elektronische Schaltung realisiert die NAND-Funktion.
+    \end{enumerate}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:basicGatter}}{}
+    \begin{enumerate}
+        \item Es handelt sich um die NEG-Funktion. Vergleiche auch die Erkenntnisse $\NEG(x)=\NAND(x,x)$ aus Aufgabe \ref{uebng:NANDRules}.
+        \item Wir setzen die Formel $x\vee y = \mathrm{NAND} \left(\mathrm{NAND}(x,x), \mathrm{NAND}(y,y) \right)$ aus Aufgabe \ref{uebng:NANDRules} um und erhalten die Schaltung:
+         \begin{figure}[H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/2.2.2 ORausNAND.png}
+        \end{figure} 
+        \item Erneut verwenden wir eine Formel aus Aufgabe \ref{uebng:NANDRules}: $$x \wedge y =\mathrm{NAND}\left(\mathrm{NAND}(x,y), \mathrm{NAND}(x,y)\right).$$ Die dazu passende Schaltung ist dann:
+        \begin{figure}[H]
+              \includegraphics[width = 0.5\textwidth]{bilder/lsg/2.2.3 ANDausNAND.png}
+        \end{figure}
+      
+        \item Wir gehen so vor, dass wir in einem ersten Bereich der Schaltung die Negationen $\overline{x}$ und $\overline{y}$ berechnen, und diese dann entsprechend dem vorgegebenen Booleschen Ausdruck für XOR kombinieren.
+        \begin{figure}[H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/2.2.4 XORausNAND.png}
+        \end{figure}
+    \end{enumerate}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:komplexeSchaltungen}}{}
+    \begin{enumerate}
+        \item Dies ist eine logische Schaltung für die OR-Funktion mit vier Inputs:
+        \begin{figure}[H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/2.3.1 OR4.png}
+        \end{figure}
+        \item Wir gehen so vor, dass wir zuerst Schaltungen für die beiden geklammerten Teilausdrücke in
+        $$\mathrm{XNOR}(x,y) = (x\wedge y) \vee (\overline{x} \wedge \overline{y})$$
+        bauen und diese schliesslich mit einem OR-Gatter verbinden:  
+        \begin{figure}[H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/2.3.2 XNOR.png}
+        \end{figure}
+        \item Um einen Multiplexer zu realisieren, ist es hilfreich, das AND-Gatter als eine Art AK-Relais aufzufassen.
+        \begin{figure}[H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/MUX-Zwischenschritt.png}
+        \end{figure}
+        Wenn am $sel$-Signal Spannung anliegt, wird das Signal $a$ an den Output weitergeleitet. Andernfalls ist (unabhängig vom Wert von $a$) $out=0$.
+        
+        Analog kann man die folgende Schaltung als RK-Relais auffassen:
+        \begin{figure}[H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/MUX-Zwischenschritt2.png}
+        \end{figure}
+        
+        Diese beiden Teilschaltungen können dann leicht zu einem Multiplexer kombiniert werden:
+        \begin{figure}[H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/2.3.3 MUX.png}
+        \end{figure}
+        \item Aus den Hilfsschaltungen für die vorangegangene Frage kann analog eine logische Schaltung für den DMux erstellt werden:
+        \begin{figure}[H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/2.3.4 DMUX.png}
+        \end{figure}
+    \end{enumerate}
+
+\end{lsg}
+\clearpage
+\subsection{Lösungen der Aufgaben aus Kapitel \ref{sect:boolescheArithmetik}}
+Alle logischen Schaltungen in den Übungen dieses Kapitels können hier eingesehen werden: \href{https://circuitverse.org/users/133326/projects/logische-schaltungen-fur-addition-und-subtraktion}{Schaltungen zu den Aufgaben aus Kapitel \ref{sect:boolescheArithmetik}}
+
+\begin{lsg}
+    {\ref{uebng:binäreAddition}}{}
+    \begin{enumerate}
+        \item 
+        % $$\begin{array}{cr}
+        %     & \text{\tiny{$1$}}\text{\tiny{$ 1$}}\text{\tiny{$ 1$}}\text{\tiny{$ 1$}}\phantom{10_2}\\
+        %     & 11010_2 \\
+            
+        %   + &110110_2\\ %2nd number
+        %   \hline
+        %     & 1010000_2 \\ %result
+        % \end{array}$$ 
+        $11010_2 + 110110_2 = 1010000_2$ oder in Dezimaldarstellung: $26+54=80$
+        \item  
+        
+        \begin{tabular}{c|c|| c|c}
+                $a_0$& $b_0$ & $c$ & $s_0$\\
+                \hline
+                0&0&0&0 \\
+                0&1&0&1 \\
+                1&0&0&1\\
+                1&1&1&0\\
+            \end{tabular}
+
+            Offensichtlich gilt: $c = \mathrm{AND}(a_0, b_0)$ und $s_0 = \mathrm{XOR}(a_0, b_0)$
+    \end{enumerate}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:Halbaddierer-ueb}}{}
+    Wir setzen die Erkenntnisse $c = \mathrm{AND}(a_0, b_0)$ und $s_0 = \mathrm{XOR}(a_0, b_0)$ aus Aufgabe \ref{uebng:Halbaddierer-ueb} in eine Schaltung um:
+    \begin{figure}
+        [H]
+        \includegraphics[width = 0.5\textwidth]{bilder/lsg/3.2 Halbaddierer.png}
+    \end{figure}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:uebVolladd}}{}
+    Im Unterschied zum Halbaddierer werden beim Volladdierer drei anstatt zwei Bits addiert. Um dies in einer Schaltung umzusetzen, können die ersten beiden Summanden $a$ und $b$ in einem Halbaddierer addiert werden. Anschliessend wird mit einem zweiten Halbaddierer die Summe der ersten beiden Bits mit dem dritten gebildet. 
+    \begin{figure}
+        [H]
+        \includegraphics[width = \textwidth]{bilder/lsg/Volladdierer.png}
+    \end{figure}
+\end{lsg}
+\pagebreak
+\begin{lsg}
+    {\ref{uebng:4-Bit-Add}}{}
+    \begin{enumerate}
+        \item  Die Schaltung für den 4-Bit-Addierer widerspiegelt die schriftliche Addition von 4-Bit-Zahlen: Zunächst werden mit einem Halbaddierer die beiden niedrigstwertigen Bits addiert. Alle anderen Stellen werden zusammen mit dem Übertrag aus der nächsttieferen Ziffer in einem Volladdierer aufsummiert.   
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/4-Bit-Adder.png}
+        \end{figure}
+        \item  Logische Schaltung für den 4-Bit-Incrementer
+        \begin{figure}
+            [H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/4-Bit-Increment.png}
+        \end{figure}
+        \pagebreak
+        \item Der im Simulator eingebaute ADDER entspricht dem Addierer aus Teilaufgabe 1. Eine logische Schaltung mit dem Simulator-Addierer und Signalen der Bandbreite 4 sieht wie folgt aus:
+        \begin{figure}
+            [H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/Built-In-Adder.png}
+        \end{figure}
+        \item Wir gehen analog zum Aufbau des 4-Bit-Addierers vor mit dem Unterschied, dass wir als Grundbaustein nicht die Summe von 1-Bit-Zahlen verwenden, sondern von 4-Bit-Zahlen. Dazu müssen wir den 4-Bit-Addierer zuerst so verändern, dass er neben den beiden 4-Bit-Zahlen als Input zusätzlich einen 1-Bit-Übertrag verarbeitet:
+        \item 
+        Dies ist eine logische Schaltung für das Hilfselement 4-Bit-Volladdierer
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/4-Bit-Volladdierer.png}
+        \end{figure}
+        \pagebreak
+        Nun kombinieren wir vier solche 4-Bit-Volladdierer zu einem 16-Bit-Addierer. Dabei gehen wir gleich vor wie bei der Erstellung des 4-Bit-Addierers, verarbeiten dabei aber immer Gruppen aus 4-Bits.
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/16-Bit-Adder.png}
+        \end{figure}
+
+
+    \end{enumerate}
+\end{lsg}
+\pagebreak
+\begin{lsg}
+    {\ref{uebng:LAzweierkomplement}}{}
+    \begin{enumerate}
+        \item Durch Probieren findet man heraus, dass die folgende Belegung von $b$ zum gewünschten Resultat führt.
+        \begin{figure}
+            [H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/-1.png}
+        \end{figure}
+        Ein guter Kandidat für die neue Darstellung der Zahl $-1$ im Schaltkreis wäre demnach $b=1111$.
+        \item  Wieder kann man die wenigen Möglichkeiten mit dem 4-Bit-Addierer testen und findet: $$0010+1110=0000.$$
+        \item Am einfachsten geht es, wenn man mit dem 4-Bit-Addierer unterschiedliche Inputs ausprobiert, bis die richtige Kombination gefunden ist:
+        \begin{figure}
+            [H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/-2.png}
+        \end{figure}
+        Insgesamt findet man dann die folgenden neuen Darstellungen für die negativen Zahlen:
+        $$-3\rightarrow 1101, -4\rightarrow 1100, -5 \rightarrow 1011, -6 \rightarrow 1010, -7 \rightarrow 1001.$$
+        \item Das Muster ist nicht leicht zu erkennen. Vielleicht fällt Ihnen auf, dass ein direkter Zusammenhang zwischen der Codierung der Zahl $-n$ und jener der Zahl $n-1$  besteht. Betrachten Sie dazu die folgende Tabelle und als Beispiel die markierten Einträge:
+        \begin{center}
+            \begin{tabular}{|c|c|}
+                \hline
+                Codierung der Zahl & Codierung der Gegenzahl \\  
+                \hline
+                0000&0000 \\
+                0001&1111 \\
+                \textcolor{green}{0010}&1110 \\
+                0011& \textcolor{green}{1101} \\
+                0100&1100 \\
+                0101&1011 \\
+                0110&1010 \\
+                0111&1001 \\
+                \hline
+            \end{tabular}
+        \end{center}
+        Aus der Beobachtung folgt: Die 4-Bit-Codierung der Gegenzahl von $n$ lässt sich finden, indem man zuerst die Zahl Codierung $n-1$ ermittelt und anschliessend  jedes Bit invertiert.
+
+        Alternativ kann die Beobachtung auch so ausgelegt werden: Die 4-Bit-Codierung der Gegenzahl von $n$ lässt sich finden, indem man zuerst jedes Bit invertiert und anschliessend die binäre Zahl $1$ addiert.
+    \end{enumerate}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:zweierkomplement}}{}
+    \begin{enumerate}
+        \item Zweierkomplement $\rightarrow$ Dezimalzahl.
+        \begin{enumerate}
+            \item $01011101 \rightarrow 93_{10}$
+            \item $11010110 \rightarrow -42_{10}$
+            \item $11111111\rightarrow -1_{10}$
+          \end{enumerate}
+        \item Dezimalzahl $\rightarrow$ Zweierkomplement.
+          \begin{enumerate}
+            \item $10_{10}\rightarrow00001010$
+            \item $-10_{10}\rightarrow11110110$
+            \item $-120_{10}\rightarrow10001000$
+          \end{enumerate}
+        \item Die höchste Zahl ist $2^7-1=127$. Ihre 8-Bit-Zweierkomplement-Codierung ist $01111111$. \newline Die kleinste Zahl ist  $-128$. Ihre 8-Bit-Zweierkomplement-Codierung ist $10000000$.
+        \item Je nachdem, wie die Aufgabe \ref{uebng:LAzweierkomplement} beantwortet wurde (siehe die beiden Varianten in den Lösungen), drängt sich die eine oder die andere der folgenden Schaltungen für das Zweierkomplement auf.:
+        \begin{figure}
+            [H]
+            \includegraphics[width = 0.45\textwidth]{bilder/lsg/4-Bit-2erkomp.png}
+            \includegraphics[width = 0.45\textwidth]{bilder/lsg/4-Bit-2erkompl-alt.png}
+        \end{figure} \pagebreak
+        \item Gemäss unserer Strategie kann die Codierung von $a-b$ berechnet werden als $a+(-b)$, wobei $-b$ in der neuen Codierung dargestellt wird. Damit erhält man die folgende Schaltung für die Subtraktion: 
+         \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/Subtrahierer.png}
+        \end{figure}
+        
+        
+    \end{enumerate}
+\end{lsg}
+\clearpage
+\subsection{Lösungen der Aufgaben aus Kapitel \ref{sect:ALU}}
+Alle logischen Schaltungen in den Übungen dieses Kapitels können hier eingesehen werden: \href{https://circuitverse.org/users/133326/projects/alu-53ae7d9a-3c5b-472c-82cd-2b7db3b16586}{Schaltungen zu den Aufgaben aus Kapitel \ref{sect:ALU}}
+
+\begin{lsg}
+    {\ref{uebng:LU}}{}
+    Die Idee ist, dass in einem ersten Schritt alle möglichen Resultate der LU berechnet werden. Diese werden an einen Multiplexer weitergereicht. Das $op$-Signal entscheidet, welches der Resultate an das Outputsignal geleitet wird. 
+    \begin{figure}
+        [H]
+    \includegraphics[width = \textwidth]{bilder/lsg/LU.png}
+    \end{figure}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:AU}}{}
+    Analog zur Konstruktion der AU werden alle möglichen Resultate berechnet und mit einem MUX wird entschieden, welches an den Outputkanal geleitet wird. Zur Berechnung der Subtraktion wird zuerst das Zweierkomplement von $b$ ermittelt. Für die Operationen $a+1$ und $a-1$ werden konstante Signale verwendet.
+    \begin{figure}
+        [H]
+    \includegraphics[width = \textwidth]{bilder/lsg/AU.png}
+    \end{figure}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:PreU}}{}
+    \begin{figure}
+        [H]
+    \includegraphics[width = \textwidth]{bilder/lsg/PRE.png}
+    \end{figure}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:ALU}}{}
+    \begin{enumerate}
+        \item Die Lösung ist bereits in der Aufgabenstellung angegeben. Wenn Sie konzentriert arbeiten, kann eigentlich nichts schief gehen.
+        \item Zur Veranschaulichung der Vorgehensweise betrachten wir den Fall, dass die Kontrollbits die folgenden Werte aufweisen: $u=1, op=01, sw=0,za=1 $. Was wird in diesem Fall durch die ALU ausgegeben? Die Belegung $u=1$ bedeutet, dass das Resultat der arithmetischen Einheit ausgegeben wird. Dort wird die Operation $op=01$ ausgeführt, was für eine Subtraktion steht. Die beiden Inputsignale werden aufgrund von $sw=0$ nicht vertauscht. Vor der Subtraktion wird jedoch der Input $a$ wegen $za=1$ durch $0$ ersetzt. Insgesamt wird also $0-b=-b$ ausgegeben.
+        
+        Die vollständige Wahrheitstabelle der ALU ist:
+        
+        \begin{center}
+            \begin{longtable*}{c|c|c|c||c}
+                $u$ & $op$ & $sw$ & $za$ & $comp$ \\
+                \hline
+                0 & 00 & 0 & 0 & AND($a,b$)\\
+                0 & 00 & 0 & 1 & 0 \\ %0
+                0 & 00 & 1 & 0 & AND($b,a$)\\ %AND($b,a$)
+                0 & 00 & 1 & 1 & 0 \\ %0
+                0 & 01 & 0 & 0 & OR($a,b$)\\ %OR($a,b$)
+                0 & 01 & 0 & 1 & $b$ \\ %$b$
+                0 & 01 & 1 & 0 & \\ %OR($b,a$)
+                0 & 01 & 1 & 1 & OR($b,a$)\\ %$a$
+                0 & 10 & 0 & 0 & XOR($a,b$)\\ %XOR($a,b$)
+                0 & 10 & 0 & 1 & $a$\\ %$a$
+                0 & 10 & 1 & 0 & XOR($b,a$)\\ %XOR($b,a$)
+                0 & 10 & 1 & 1 & $b$\\ %$b$
+                0 & 11 & 0 & 0 & NEG($a$)\\ %NEG($a$)
+                0 & 11 & 0 & 1 & $-1$\\ %$-1$
+                0 & 11 & 1 & 0 & NEG($b$)\\ %NEG($b$)
+                0 & 11 & 1 & 1 & $-1$\\ %$-1$
+                1 & 00 & 0 & 0 & $a+b$ \\
+                1 & 00 & 0 & 1 & $b$\\ %$b$
+                1 & 00 & 1 & 0 & $b+a$\\ %$b+a$
+                1 & 00 & 1 & 1 & $a$\\ %$a$
+                1 & 01 & 0 & 0 & $a-b$\\ %$a-b$
+                1 & 01 & 0 & 1 & $-b$\\ %$-b$
+                1 & 01 & 1 & 0 & $b-a$\\ %$b-a$
+                1 & 01 & 1 & 1 & $-a$\\ %$-a$
+                1 & 10 & 0 & 0 & $a+1$\\ %$a+1$
+                1 & 10 & 0 & 1 & $1$\\ %$1$
+                1 & 10 & 1 & 0 & $b+1$\\ %$b+1$
+                1 & 10 & 1 & 1 & $1$\\ %$1$
+                1 & 11 & 0 & 0 & $a-1$\\ %$a-1$
+                1 & 11 & 0 & 1 & $-1$\\ %$-1$
+                1 & 11 & 1 & 0 & $b-1$\\ %$b-1$
+                1 & 11 & 1 & 1 & $-1$ 
+            \end{longtable*}
+        \end{center}
+    \end{enumerate}
+\end{lsg}
+\clearpage
+\subsection{Lösungen der Aufgaben aus Kapitel \ref{sect:memory}}
+Alle logischen Schaltungen in den Übungen dieses Kapitels können hier eingesehen werden: \href{https://circuitverse.org/users/133326/projects/speicher-3bd72cba-b408-45bc-a8be-e54b3244cb94}{Schaltungen zu den Aufgaben aus Kapitel \ref{sect:memory}}
+\begin{lsg}
+    {\ref{uebng:latch-flipflop}}{}
+    \begin{enumerate}
+        \item \dots
+        \item \dots
+        \item \dots
+        \item Das Zeitdiagramm sieht zum Beispiel wie folgt aus. Beachten Sie, wie das Signal $q$ \glqq verzögert\grqq{} auf Änderungen des Inputs $d$ reagiert.
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/latch-time.png}
+        \end{figure}
+        \item Zum Verhalten, das im Zeitdiagramm unten ersichtlich ist, kommt es, weil das NEG-Gatter eine gewisse Zeitspanne benötigt, um das eingehende Signal zu verarbeiten. Beim Wechsel der Clock von 0 auf 1 wird es also einen kurzen Moment geben, in welchem das Outputsignal des NEG-Gatters noch nicht auf 0 gewechselt hat. In diesem kurzen Augenblick ist der Outputwert $pulse = 1$.
+
+        (Der Simulator ist nicht mächtig genug, um den kurzen 1-Output ausserhalb des Tim\-ing-Diag\-ramms anzuzeigen.)
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/pulse-time.png}
+        \end{figure}
+        \item Der Pulser kann das Taktsignal so verändern, dass es innerhalb eines Taktzyklus nur für eine ganz kurze Zeitspanne den Wert 1 annimmt. Wenn dieses \glqq gepulste\grqq{} Signal an den D-Latch weitergereicht wird, kann sich das Outputsignal $Q$ nur während dieser kurzen Zeitspanne an den Wert von $d$ anpassen. Zwischen zwei Puls-Signalen wird somit der Wert von $d$ für (nahezu) einen Taktzyklus konserviert.
+        \item Das Zeitdiagramm sieht beispielsweise wie folgt aus. Beachten Sie, dass sich der Zustand des Outputs nur jeweils zu den Zeitpunkten an jenem von $d$ anpassen kann, die unmittelbar auf den Sprung des Clock-Signals von 0 auf 1 folgen.
+        \begin{figure}
+            [H]
+            \includegraphics[width= \textwidth]{bilder/lsg/flipflopl-time.png}
+        \end{figure}
+    \end{enumerate}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:register}}{}
+    \begin{enumerate}
+        \item Das ist eine logische Schaltung für ein 1-Bit-Register: Gemäss dem Tipp wird mit einem Multiplexer gewählt, ob ein neues (bei $write = 1$) oder das bereits gespeicherte Signal (bei $write = 0$) an ein D-Latch weitergereicht wird.
+        \begin{figure}
+            [H]
+            \includegraphics[width = 0.5\textwidth]{bilder/lsg/1Bit-Register.png}
+        \end{figure} \pagebreak
+        \item Das ist eine logische Schaltung für ein 16-Bit-Register:
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/16Bit-Register.png}
+        \end{figure}
+    \end{enumerate}
+\end{lsg}
+\pagebreak
+\begin{lsg}
+    {\ref{uebng:ram}}{}
+    \begin{enumerate}
+        \item Logische Schaltung für einen RAM8-Speicher: Die Grundidee wird im Tipp beschrieben. Das Inputsignal $in$ wird gleichzeitig an alle Register im RAM geleitet. Mit dem einem Demultiplexer (unten in der abgebildeten Schaltung) wird gesteuert, welches Register das $write$-Signal erhält.
+        
+        Der Multiplexer rechts in der abgebildeten Schaltung entscheidet darüber, welches Register ausgelesen wird.
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/RAM8V2.png}
+        \end{figure} \pagebreak
+        \item Das ist eine logische Schaltung für einen RAM64-Speicher:
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/RAM64.png}
+        \end{figure}
+    \end{enumerate}
+\end{lsg}
+ 
+\begin{lsg}
+    {\ref{uebng:pc}}{}
+    Das ist eine logische Schaltung für einen Programmzähler:
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/Programmzähler.png}
+        \end{figure}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:Jumper}}{}
+    Das ist eine logische Schaltung für einen Jumper:
+        \begin{figure}
+            [H]
+            \includegraphics[width = \textwidth]{bilder/lsg/Jumper.png}
+        \end{figure}
+\end{lsg}
+\clearpage
+\subsection{Lösungen der Aufgaben aus Kapitel \ref{sect:CPU}}
+Alle logischen Schaltungen in den Übungen dieses Kapitels können hier eingesehen werden: \href{https://circuitverse.org/users/133326/projects/computer-dcbcd725-5e28-4ea1-aad2-3e1f21b44575}{Schaltungen zu den Aufgaben aus Kapitel \ref{sect:CPU}}
+
+\begin{lsg}
+    {\ref{uebng:decoderEntwurf}}{}
+    \begin{figure}[H]
+        \includegraphics[width = \textwidth]{bilder/lsg/Decoder-Entwurf.png}
+        
+    \end{figure}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:Decoder}}{}
+    \begin{figure}[H]
+        \includegraphics[width = \textwidth]{bilder/lsg/Instruction Decoder.png}
+        
+    \end{figure}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:cpu}}{}
+    \begin{figure}[H]
+        \includegraphics[width = \textwidth]{bilder/lsg/CPU.png}
+        
+    \end{figure}
+\end{lsg}
+ \begin{lsg}
+    {\ref{uebng:cpu-test}}{}
+    Die folgende Tabelle zeigt den erwarteten Zustand der Outputsignale des $A$- und $D$-Registers, nachdem ein Befehl eingegeben und ein Taktzyklus (0-1-0) absolviert wurde.
+
+    \begin{tabular}{c||c|c}
+        Befehl Nr. & $A$-out & $B$-out \\ \hline
+        1 & 2& Zustand unverändert \\
+        2 & 2 & 2 \\
+        3 & 3 & 2 \\
+        4 & 3 & 5
+    \end{tabular}
+ \end{lsg}
+
+ \begin{lsg}
+    {\ref{uebng:bauComp}}{}
+    Gehen Sie nach der Anleitung vor. Es kann nichts schief gehen.
+ \end{lsg}
+
+ \begin{lsg}
+    {\ref{uebng:comp-test}}{}
+    Gehen Sie nach der Anleitung vor. Es kann nichts schief gehen.
+ \end{lsg}
+\begin{lsg}
+    {\ref{uebng:comp-test-schleife}}{}
+    Am Ende des Programms trägt das $A$-Register die Adresse des Programmendes (Befehl Nr. 25). Gleichzeitig wird durch den Inhalt von Register $A$ die Adresse definiert, an welcher der Inhalt von M-out gelesen wird.
+    Die Adresse für den Speicherplatz der Summe wurde also gewählt, sodass am Ende des Programms das Resultat unter M-out ablesbar ist. 
+    \begin{figure}
+        [H]
+        \includegraphics[width=\textwidth]{bilder/lsg/Computer.png}
+    \end{figure}
+\end{lsg}
+
+\begin{lsg}
+    {\ref{uebng:eigeneProgramme}}{Befehle}
+    \begin{enumerate}
+        \item Damit das Testprogramm die Summe der ersten 20 Zahlen berechnet, muss man bloss die Zeile 8 im Programmcode ersetzen durch \emph{0000000000010100 \# A = 20}.
+%         \begin{lstlisting}[language=Python]
+% # Dummy-Befehl.
+% # Wenn beim Setzen von reset = 0, clk = 1 ist,
+% # wird der erste Befehl nicht vollstaendig ausgefuehrt.
+% # Deshalb beginnen wir mit einem Befehl, der nicht benoetigt wird.
+% 0000000000000000
+
+% # Speichern der Anzahl n = 20 der Schleifendurchlaeufe in M[0]:  
+% 0000000000010100 # A = 20 HIER IST DIE ANPASSUNG!
+% 1111000110010000 # D = A 
+% 0000000000000000 # A = 0 
+% 1111000111001000 # M = D 
+
+% # Initialisiere den Wert summe = 0 in M[25]:
+% 0000000000000000 # A = 0 
+% 1111000110010000 # D = A 
+% 0000000000011001 # A = 25 
+% 1111000111001000 # M = D 
+
+% # Falls n <=0 ist, soll ans Ende des Programms gesprungen werden.
+% # Der erste Befehl in diesem Block wird im Befehlsspeicher
+% # An der Adresse 9 abgelegt.
+% 0000000000000000 # A = 0 
+% 1111100110010000 # D = M 
+% 0000000000011001 # A = 25 (Adresse des Programmende) 
+% 1111000111000110 # Jump if D <= 0 
+
+% # Aktualisiere die summe = summe + 1 (M[25] += M[0]):
+% 0000000000011001 # A = 25 
+% 1111100110010000 # D = M  (Summe in D laden) 
+% 0000000000000000 # A = 0  (Summand aus M lesen) 
+% 1111110000010000 # D = D + M (Aktualisierte Summe in D speichern) 
+% 0000000000011001 # A = 25 
+% 1111000111001000 # M = D (Summe im Datenspeicher ueberschreiben) 
+
+% # Restliche Schleifendurchlaeufe n = n - 1 anpassen (M[0] = M[0] - 1)  
+% 0000000000000000 # A = 0 
+% 1111111101010000 # D = M - 1 
+% 1111000111001000 # M = D 
+
+% # zum Schleifen-Anfang = Befehl Nr. 9 springen:  
+% 0000000000001001 # A = 9 
+% 1111000000000111 # jump! 
+
+% # Programm-Ende:  
+% 0000000000011001 # A = 25  
+% 1111000000000111 # jump! Dieser Befehl hat im Befehlsspeicher die Adresse 25
+% \end{lstlisting}
+\item  Eine mögliche Lösung in Python ist die folgende:
+\begin{lstlisting}[language=Python]
+n = 10  
+summe = 0  
+while n > 0 :  
+    summe = summe + 2*n - 1 
+    n = n - 1 
+    \end{lstlisting}
+    Dabei muss aber berücksichtigt werden, dass unsere ALU keine Multiplikation durchführen kann. In Maschinensprache wird $summe + 2*n$ darum ersetzt durch zwei Additionen: $summe+n+n$. Damit das Resultat am Schluss aus M-out gelesen werden kann, wurde ausserdem der Speicherplatz für die Summe angepasst. Insgesamt lautet die Lösung in Maschinensprache:
+\begin{lstlisting}[language=Python]
+# Dummy-Befehl.
+# Wenn beim Setzen von reset = 0, clk = 1 ist,
+# wird der erste Befehl nicht vollstaendig ausgefuehrt.
+# Deshalb beginnen wir mit einem Befehl, der nicht benoetigt wird.
+0000000000000000
+
+# Speichern der Anzahl n = 10 der Schleifendurchlaeufe in M[0]:  
+0000000000001010 # A = 10 
+1111000110010000 # D = A 
+0000000000000000 # A = 0 
+1111000111001000 # M = D 
+
+# Initialisiere den Wert summe = 0 in M[27]:
+0000000000000000 # A = 0 
+1111000110010000 # D = A 
+0000000000011011 # A = 27 
+1111000111001000 # M = D 
+
+# Falls n <=0 ist, soll ans Ende des Programms gesprungen werden.
+# Der erste Befehl in diesem Block wird im Befehlsspeicher
+# an der Adresse 9 abgelegt.
+0000000000000000 # A = 0 
+1111100110010000 # D = M 
+0000000000011011 # A = 27 (Adresse des Programmendes) 
+1111000111000110 # Jump, if D <= 0 
+
+# Summe in D laden
+0000000000011011 # A = 21 
+1111100110010000 # D = M  (Summe in D laden) 
+# summe = summe + M[0] + M[0] -1 
+1111110000010000 # D = D + M 
+1111110000010000 # D = D + M
+1111011100010000 # D = D - 1  
+
+
+0000000000011011 # A = 27 
+1111000111001000 # M = D (Summe im Datenspeicher ueberschreiben) 
+
+# Restliche Schleifendurchlaeufe n = n - 1 anpassen (M[0] = M[0] - 1)  
+0000000000000000 # A = 0 
+1111111101010000 # D = M - 1 
+1111000111001000 # M = D 
+
+# Zum Schleifen-Anfang = Befehl Nr. 9 springen:  
+0000000000001001 # A = 9 
+1111000000000111 # Jump! 
+
+# Programm-Ende:  
+0000000000011011 # A = 27  
+1111000000000111 # Jump! Dieser Befehl hat im Befehlsspeicher die Adresse 27.
+            \end{lstlisting}
+
+            Sofern Sie die Lösung testen möchten, können Sie dies mittels der nachstehenden Version tun, die sich mit Copy/Paste in den Befehlsspeicher laden lässt:
+    
+            \raggedright{0b0000000000000000, 0b0000000000001010, 0b1111000110010000, 0b0000000000000000, 0b1111000111001000, 0b0000000000000000, 0b1111000110010000, 0b0000000000011011, 0b1111000111001000, 0b0000000000000000, 0b1111100110010000, 0b0000000000011011, 0b1111000111000110, 0b0000000000011011, 0b1111100110010000, 0b0000000000000000, 0b1111110000010000, 0b1111110000010000, 0b1111011100010000, 0b0000000000011011, 0b1111000111001000, 0b0000000000000000, 0b1111111101010000, 0b1111000111001000, 0b0000000000001001, 0b1111000000000111, 0b0000000000011011, 0b1111000000000111 }
+            
+        \item  Eine mögliche Lösung ist:
+        \begin{lstlisting}[language=Python]
+0000000000000000 # Dummy-Befehl
+## Setze M[0] = 3, M[1] = 4, M[28] = 0
+0000000000000011 # A = 3
+1111000110010000 # D = A
+0000000000000000 # A = 0
+1111000111001000 # M = D
+0000000000000100 # A = 4
+1111000110010000 # D = A
+0000000000000001 # A = 1
+1111000111001000 # M = D
+0000000000000000 # A = 0
+1111000110010000 # D = A
+0000000000011100 # A = 28
+1111000111001000 # M = D
+
+## Schleife
+## while M[0] >=0: M[28] = M[28] + M[1]
+0000000000000000 # A = 0 Schleifenbeginn (Befehl 13)
+1111100110010000 # D = M 
+0000000000011100 # A = 28 (Adresse des Programmendes)
+1111000111000110 # Jump if D <= 0
+0000000000000001 # A = 1
+1111100110010000 # D = M
+0000000000011100 # A = 28
+1111110000010000 # D = D + M
+1111000111001000 # M = D
+0000000000000000 # A = 0
+1111111101010000 # D = M - 1
+1111000111001000 # M = D
+0000000000001101 # A = 13
+1111000000000111 # Jump!
+
+## Programm-Ende
+0000000000011100 # A = 28
+1111000000000111 # Jump \end{lstlisting}
+    Wenn Sie die Lösung testen möchten: Hier ist eine Version, die Sie mit Copy/Paste in den Befehlsspeicher laden können:
+    
+    \raggedright{0b0000000000000000, 0b0000000000000011, 0b1111000110010000, 0b0000000000000000, 0b1111000111001000, 0b0000000000000100, 0b1111000110010000, 0b0000000000000001, 0b1111000111001000, 0b0000000000000000, 0b1111000110010000, 0b0000000000011100, 0b1111000111001000, 0b0000000000000000, 0b1111100110010000, 0b0000000000011100, 0b1111000111000110, 0b0000000000000001, 0b1111100110010000, 0b0000000000011100,  0b1111110000010000, 0b1111000111001000, 0b0000000000000000, 0b1111111101010000, 0b1111000111001000, 0b0000000000001101, 0b1111000000000111, 0b0000000000011100, 0b1111000000000111}
+    \end{enumerate}
+   
+
+\end{lsg}
+\clearpage
+\subsection{Der Befehlssatz und die Maschinensprache}\label{sect:befehlssatz und Maschinensprache}
+
+    \emph{$\alpha$-Befehle} $0xxxxxxxxxxxxxxx$: \newline Das Signal $0xxxxxxxxxxxxxxx$ wird in Register $A$ gespeichert.
+
+    \emph{$\beta$-Befehle} $1111saaaaazzzjjj$: \newline
+    Wahl der Operation (= Belegung des $s$- und der $a$-Bits); die Variablen $D, A$ und $M$ in der Output-Spalte beziehen sich auf die Werte, die in Register $D, A$ oder im Datenspeicher $M=M(A)$ (an der Adresse $A$) gespeichert sind.
+    \begin{center}
+        \begin{tabular}{c|c|c|c|c||c}
+            $s$&$u$&$op$&$za$&$sw$&$out$ \\
+            \hline
+            0&0&00&0&0&AND($D,A$)\\
+            0&0&00&1&0&$0$\\
+            0&0&01&0&0&OR($D,A$)\\
+            0&0&01&1&0&$A$\\
+            0&0&01&1&1&$D$\\
+    
+            0&0&10&0&0&XOR($D,A$)\\
+            0&0&11&0&0&NEG($D$)\\
+            0&0&11&0&1&NEG($A$)\\
+            0&0&11&1&0&$-1$\\
+            
+            0&1&00&0&0&$D+A$ \\
+            0&1&01&0&0&$D-A$\\
+            0&1&01&0&1&$A-D$\\
+            0&1&01&1&0&$-A$\\
+            0&1&01&1&1&$-D$\\
+    
+            0&1&10&0&0&$D+1$\\
+            0&1&10&0&1&$A+1$\\
+            0&1&10&1&0&$1$\\
+            0&1&11&0&0&$D-1$\\
+            0&1&11&0&1&$A-1$\\
+    
+    
+    
+    
+            %mit anderer Quelle...
+    
+            1&0&00&0&0&AND($D,M$)\\
+            1&0&01&0&0&OR($D,M$)\\
+            1&0&01&1&0&$M$\\
+    
+            1&0&10&0&0&XOR($D,M$)\\
+            1&0&11&0&1&NEG($M$)\\
+            
+            1&1&00&0&0&$D+M$ \\
+            1&1&01&0&0&$D-M$\\
+            1&1&01&0&1&$M-D$\\
+            1&1&01&1&0&$-M$\\
+    
+            1&1&10&0&1&$M+1$\\
+            1&1&11&0&1&$M-1$\\
+    
+    
+        \end{tabular}
+    \end{center}
+    Bemerkung: Die vom Simulator zur Verfügung gestellten RAM-Bausteine sind nicht takt\-flan\-ken-gesteuert. Befehle wie zum Beispiel $M = M + 1$, bei welchen der Wert in einer Speicherzelle aktualisiert wird, funktionieren mit den RAM-Bausteinen nicht richtig. Stattdessen müssen Sie den neuen Wert in Register $D$ zwischenspeichern: $D = M + 1; M = D$.
+
+    Ziel (Belegung der $z$-Bits)
+    
+    \begin{center}
+        \begin{tabular}{c||c|c|c}
+            $zzz$ & write A & write D & write M \\ \hline
+            000 & 0 & 0 & 0 \\
+            001 & 0 & 0 & 1 \\
+            010 & 0 & 1 & 0 \\
+            011 & 0 & 1 & 1 \\
+            100 & 1 & 0 & 0 \\
+            101 & 1 & 0 & 1 \\
+            110 & 1 & 1 & 0 \\
+            111 & 1 & 1 & 1 \\
+            
+        \end{tabular}
+     \end{center}
+
+     Sprung-Bedingungen (Belegung der $j$-Bits)
+
+     \begin{center}
+        \begin{tabular}{c||c|c|c}
+            $jjj$ &  Sprungbedingung \\ \hline
+            000 & kein Sprung \\
+            001 & $comp > 0$ \\
+            010 & $comp = 0$ \\
+            011 & $comp \ge 0$ \\
+            100 & $comp < 0$ \\
+            101 & $comp \neq 0$ \\
+            110 & $comp \le 0$ \\
+            111 &  Sprung! \\
+            
+        \end{tabular}
+     \end{center}

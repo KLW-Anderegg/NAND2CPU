@@ -1,0 +1,52 @@
+# Dieses Programm sollte die konstanten 2 und 3 addieren und die Summe in RAM[0] speichern
+0000000000000010 # A = 2
+1111000110010000 # D = A
+0000000000000011 # A = 3
+1111010000010000 # D = A + D
+0000000000000000 # A = 0
+1111000111001000 # M = D
+
+
+#nochmal das gleiche Programm aufbereitet, um in die RAM zu schreiben
+0b0000000000000010, 0b1111000110010000, 0b0000000000000011, 0b1111010000010000, 0b0000000000000000, 0b1111000111001000
+
+
+
+
+# Gleiches Programm, aber mit PC-Schleife am Schluss
+0000000000000010 # A = 2
+1111000110010000 # D = A
+0000000000000011 # A = 3
+1111010000010000 # D = A + D
+0000000000000000 # A = 0
+1111000111001000 # M = D
+0000000000000111 # A = 7
+1111000000000111 # Jump!
+
+
+#nochmal das gleiche Programm aufbereitet, um in die RAM zu schreiben
+0b0000000000000010, 0b1111000110010000, 0b0000000000000011, 0b1111010000010000, 0b0000000000000000, 0b1111000111001000, 0b0000000000000111, 0b1111000000000111
+
+
+
+
+########################################
+########################################
+### mit Alter Definition der Befehle ###
+# Dieses Programm sollte die konstanten 2 und 3 addieren und die Summe in RAM[0] speichern
+0000000000000010 # A = 2
+1111001001010000 # D = A
+0000000000000011 # A = 3
+1111000001010000 # D = A + D
+0000000000000000 # A = 0
+1111011001001000 # M = D
+
+nochmal für copy/paste ohne Kommentare hat so nicht geklappt
+0b0000000000000010, 0b1111001001010000, 0b0000000000000011, 0b1111000001010000, 0b0000000000000000, 0b1111011001001000
+
+in dezimal geht es.
+2,62032,3,61520,0,63048
+
+
+
+

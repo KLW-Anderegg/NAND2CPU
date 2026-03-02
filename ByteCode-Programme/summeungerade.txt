@@ -1,0 +1,54 @@
+ # Dummy-Befehl.
+            # Wenn beim Setzen von reset = 0, clk = 1 ist,
+            # wird der erste Befehl nicht vollstaendig ausgefuehrt.
+            # Deshalb beginnen wir mit einem Befehl, der nicht benoetigt wird.
+            0000000000000000
+            
+            # Speichern der Anzahl n = 10 der Schleifendurchlaeufe in M[0]:  
+            0000000000001010 # A = 10 
+            1111000110010000 # D = A 
+            0000000000000000 # A = 0 
+            1111000111001000 # M = D 
+            
+            # Initialisiere den Wert summe = 0 in M[27]:
+            0000000000000000 # A = 0 
+            1111000110010000 # D = A 
+            0000000000011011 # A = 27 
+            1111000111001000 # M = D 
+            
+            # Falls n <=0 ist, soll ans Ende des Programms gesprungen werden.
+            # Der erste Befehl in diesem Block wird im Befehlsspeicher
+            # An der Adresse 9 abgelegt.
+            0000000000000000 # A = 0 
+            1111100110010000 # D = M 
+            0000000000011011 # A = 27 (Adresse des Programmende) 
+            1111000111000110 # Jump if D <= 0 
+            
+            # Summe in D laden
+            0000000000011011 # A = 21 
+            1111100110010000 # D = M  (Summe in D laden) 
+            # summe = summe + M[0] + M[0] -1 
+            1111110000010000 # D = D + M 
+            1111110000010000 # D = D + M
+            1111011100010000 # D = D - 1  
+
+
+            0000000000011011 # A = 27 
+            1111000111001000 # M = D (Summe im Datenspeicher Überschreiben) 
+            
+            # Restliche Schleifendurchlaeufe n = n - 1 anpassen (M[0] = M[0] - 1)  
+            0000000000000000 # A = 0 
+            1111111101010000 # D = M - 1 
+            1111000111001000 # M = D 
+            
+            # zum Schleifen-Anfang = Befehl Nr. 9 springen:  
+            0000000000001001 # A = 9 
+            1111000000000111 # jump! 
+            
+            # Programm-Ende:  
+            0000000000011011 # A = 27  
+            1111000000000111 # jump! Dieser Befehl hat im Befehlsspeicher die Adresse 27
+
+
+        /* Das Ganze als Binärcode */
+0b0000000000000000, 0b0000000000001010, 0b1111000110010000, 0b0000000000000000, 0b1111000111001000, 0b0000000000000000, 0b1111000110010000, 0b0000000000011011, 0b1111000111001000, 0b0000000000000000, 0b1111100110010000, 0b0000000000011011, 0b1111000111000110, 0b0000000000011011, 0b1111100110010000, 0b0000000000000000, 0b1111110000010000, 0b1111110000010000, 0b1111011100010000, 0b0000000000011011, 0b1111000111001000, 0b0000000000000000, 0b1111111101010000, 0b1111000111001000, 0b0000000000001001, 0b1111000000000111, 0b0000000000011011, 0b1111000000000111    

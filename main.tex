@@ -1,0 +1,37 @@
+\documentclass[a4paper, 11pt]{article}
+
+  
+\input{Setup.tex}
+
+
+\begin{document}
+\frontmatter
+
+\title{Von einfachen Schaltungen zu einem funktionierenden Computer \\[2cm]
+\includegraphics[width = \textwidth]{bilder/comptitel.png}}
+
+\author{M. Anderegg}
+\date{}
+\maketitle
+
+\clearpage
+%\input{Einleitung.tex} \clearpage
+\input{Einleitung-veroeffentlichung.tex} \clearpage
+
+\tableofcontents \clearpage
+\input{introfuerSUS.tex} \clearpage
+
+\mainmatter
+
+\input{BoolescheLogik.tex}  \clearpage
+\input{LogikGatter.tex} \clearpage
+\input{BoolescheArithmetik.tex} \clearpage
+\input{ALU.tex} \clearpage
+\input{Memory.tex} \clearpage
+\input{Computer.tex} \clearpage
+\input{Loesungen.tex} \clearpage
+%\input{Schluss.tex}\clearpage
+\printbibliography 
+\listoffigures
+    
+\end{document}

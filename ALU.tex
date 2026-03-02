@@ -1,0 +1,291 @@
+\section{Die arithmetisch-logische Einheit}\label{sect:ALU}
+Wir haben in den vergangenen Kapiteln nachvollzogen, wie man elektronische Schaltungen bilden kann, die in der Lage sind, logische und arithmetische Operationen durchzuführen.
+In diesem Kapitel werden wir alle bisher gebauten Logik-Bauteile zur \emph{arithmetisch-logischen Einheit} (engl. arithmetic logic unit, kurz \emph{ALU}) kombinieren. Diese logische Schaltung stellt einen Quantensprung auf unserem Weg in Richtung Computer dar. Wie die meisten Schaltungen, die wir bereits untersucht haben, wird die ALU auch zwei Inputsignale $a$ und $b$ verarbeiten. Allerdings wird sie zusätzlich ein Steuersignal $op$ als Input erhalten, mit dem gewählt werden kann, welche Operation die ALU durchführen soll. In anderen Worten: Die ALU ist ein Bauteil, das Befehle entgegennehmen kann! 
+
+Die ALU und viele andere Bauteile im Computer, den wir in Kapitel \ref{sect:CPU} bauen werden, arbeiten häufig mit Signalen, die aus mehreren Bits bestehen. Weil sich die Breite der Signale häufig aus dem Kontext ergibt, werden wir sie in der Regel nicht explizit angeben. Manchmal aber kann es für das Verständnis hilfreich sein, zu wissen, aus wie vielen Bits die Signale bestehen. Dann werden wir die Signalbreite in eckigen Klammern angeben. Ein Signal $a$ beispielsweise, das aus 16-Bits besteht, bezeichnen wir dann mit $a[16]$ und die einzelnen Bits eines solchen Signals mit $a_0, a_1, \dots, a_{15}$.
+
+
+Die beiden Inputsignale $a=a[16]$ und $b=b[16]$ der ALU bestehen je aus 16 Bits. Das Signal $op=op[5]$, mit welchem die auszuführende Operation definiert wird, besteht aus fünf Bits. Diese Informationen werden an die ALU geleitet, wo das Resultat $out[16]$ der Operation berechnet wird.
+
+$$ \underbrace{00100}_{\text{Operation }op} \underbrace{0110101101110110}_{\text{Input }  a}                                    \quad \underbrace{0011101100110111}_{\text{Input }b}   \rightarrow \text{\framebox{ ALU }} 
+                                \rightarrow \underbrace{0111101101110111}_{\text{Output }out}.$$
+
+Das im Beispiel angegebene Steuersignal $op=00100$ steht für die Operation OR. Die ALU erhält also den Befehl, die OR-Operation auf den beiden Inputsignalen $a$ und $b$ durchzuführen, und berechnet automatisch das Resultat $out=\OR(a,b)$.
+
+Vielleicht haben Sie schon einmal eine Assemblersprache kennengelernt? Dann wird Ihnen diese Art der Befehlseingabe bekannt vorkommen. Sie entspricht genau einem Assemblerbefehl der Form \glqq or a,b\grqq{}. Tatsächlich wird ein solcher Assembler-Befehl bei der Ausführung zuerst in Maschinensprache übersetzt. Dabei wird jeder Bestandteil des Befehls in eine Bitfolge umgewandelt. In unserem Computer wird der Assemblerbefehl \glqq or\grqq{} in die Bitfolge $00100$ umgewandelt werden. In diesem Kapitel geht es letztlich darum, dass wir die bereits konzipierten Bausteine so miteinander verbinden, dass mit einem Steuersignal $op$ gewählt werden kann, welche Operation durchgeführt werden soll.
+
+
+Alle Bauteile, die wir für die ALU benötigen, haben wir bereits kennengelernt. In diesem Kapitel werden wir allerdings auf die im Simulator verfügbaren Varianten unserer Bauteile zurückgreifen. Dadurch können wir die Bandbreite der Signale mühelos vergrössern und mit 16-Bit-Signalen arbeiten. Der innere Aufbau eines solchen 16-Bit-Addierers ist im Prinzip gleich wie jener des 4-Bit-Addierers (siehe auch die fakultative Frage in Übung \ref{uebng:4-Bit-Add}).
+
+Wie bereits bei der Entwicklung des Addierers werden wir schrittweise vorgehen und zuerst Subschaltungen entwerfen, die wir anschliessend in abstrahierter Form beim Bau der ALU wiederverwenden. Damit bleiben die Schaltungen übersichtlich und die Etappenziele erreichbar.
+
+Die drei Hilfsschaltungen, welche die ALU bilden, sind:
+\begin{itemize}
+    \item Die logische Einheit. Sie ist in der Lage, logische Operationen (z.B. AND) auf den beiden Inputs durchzuführen.
+    \item Die arithmetische Einheit. Mit ihr werden  arithmetische Operationen (z.B. die Addition) durchgeführt.
+    \item Die Vorverarbeitungseinheit manipuliert die Inputsignale, bevor sie an die logische oder arithmetische Einheit weitergegeben werden. 
+\end{itemize}
+
+Wir beginnen mit dem Entwurf der logischen Einheit. Deren Schnittstellen sehen wie folgt aus:
+\begin{figure}[h]
+    \begin{center}
+        \includegraphics[scale=0.1]{bilder/LU-API.png}
+        \caption{Schnittstellen der logischen Einheit}
+        \label{LU-API}
+    \end{center}
+\end{figure}
+
+Insgesamt verfügt die logische Einheit über zwei 16-Bit-Inputsignale $a=a[16]$ und $b=b[16]$ und ein 2-Bit-Steuersignal $op=op[2]$. Letzteres entscheidet darüber, welche logische Funktion mit den beiden Inputs ausgeführt wird. 
+
+\begin{definition}
+    {Die logische Einheit}{LU}
+    Die \emph{logische Einheit (LU)} ist eine logische Schaltung mit zwei Inputsignalen $a$ und $b$, einem 2-Bit-Steuersignal $op$ und einem Outputsignal $out$. Das Steuersignal $op$ definiert die Operation, die mit den Signalen $a$ und $b$ durchgeführt wird, nach folgender Tabelle:
+    \begin{center}
+        \begin{tabular}{c||c}
+            $op$&$out$ \\
+            \hline
+            00&AND($a,b$)\\
+            01&OR($a,b$)\\
+            10&XOR($a,b$)\\
+            11&NEG($a$) 
+        \end{tabular}
+    \end{center}
+\end{definition}
+
+
+\begin{ueb}{Bau der logischen Einheit}{LU}
+    Auch in diesem Kapitel werden wir einige Bauteile in späteren Aufgaben wiederverwenden. Damit das funktioniert, sollten Sie ein neues Projekt mit dem Namen \glqq ALU\grqq{} erstellen und fertiggestellte Schaltungen regelmässig speichern.
+
+
+    Bauen Sie eine logische Einheit im Simulator. Nutzen Sie dafür die im Simulator verfügbaren Bauteile:
+    \begin{itemize}
+        \item In- und Outputsignale der Bandbreite 16-Bit beziehungsweise 2-Bit für das Steuersignal.
+        \item AND, OR, XOR und NEG mit Bandbreite 16-Bit.
+        \item Multiplexer mit Bandbreite 16-Bit und Kontrollsignal der Breite 2-Bit.
+    \end{itemize} 
+
+    Tipp: Konstruieren Sie die logische Schaltung so, dass jedes mögliche Resultat erzeugt wird und das Kontrollsignal bloss dazu dient, das gewünschte Resultat an den Output zu leiten. 
+
+\end{ueb}
+ 
+Mit der logischen Einheit können wir nun steuern, welche logische Operation mit den Inputs durchgeführt wird. Analog dazu gibt es eine arithmetische Einheit, welche in der Lage ist, unterschiedliche arithmetische Operationen mit den Inputs durchzuführen.
+
+\begin{definition}
+    {Die arithmetische Einheit}{AU}
+    Die \emph{arithmetische Einheit (AU)} ist eine logische Schaltung mit zwei Inputsignalen $a[16]$ und $b[16]$, einem 2-Bit-Steuersignal $op[2]$ und einem Outputsignal $out[16]$, die je nach Wert von $op$ die folgende Operation durchführt:
+    \begin{center}
+        \begin{tabular}{c||c}
+            $op$&$out$ \\
+            \hline
+            00&$a+b$\\
+            01&$a-b$\\
+            10&$a+1$\\
+            11&$a-1$ 
+        \end{tabular}
+    \end{center}
+\end{definition}
+\begin{ueb}{Bau der arithmetischen Einheit}{AU}
+    Erstellen Sie im Projekt \glqq ALU\grq{} einen neuen Schaltkreis mit dem Namen \glqq AU\grqq{}.
+
+    Bauen Sie darin eine arithmetische Einheit. Verwenden Sie dafür die im Simulator verfügbaren Bauteile:
+    \begin{itemize}
+        \item In- und Output mit Bandbreite 16-Bit beziehungsweise 2-Bit für das Steuersignal.
+        \item Addierer mit Bandbreite 16-Bit. Diese sind in der Kategorie \glqq Misc\grqq{} verfügbar.
+        \item Zweierkomplement mit Bandbreite 16-Bit (auch unter \glqq Misc\grqq{} verfügbar).
+        \item Multiplexer mit Bandbreite 16-Bit und 2-Bit-Kontrollsignal.
+        \item Konstante Signale (unter \glqq Input\grqq{} verfügbar - der konstante Wert kann mit einem Doppelklick definiert werden).
+    \end{itemize}
+
+\end{ueb}
+
+Mit der logischen und der arithmetischen Einheit liesse sich bereits eine vollwertige ALU bilden. Allerdings werden wir davor noch eine \emph{Vorverarbeitungseinheit} bauen, welche die Funktionalität der arithmetisch-logischen Einheit weiter ausbaut.
+
+Diese Vorverarbeitungseinheit ist eine logische Schaltung mit zwei Inputsignalen $a[16]$ und $b[16]$, zwei 1-Bit-Kontrollsignalen $sw$ und $za$ und zwei Outputsignaln $a_{out}[16]$ und $b_{out}[16]$. 
+
+Die Bezeichnung $sw$ steht für \glqq swap\grqq{}: Wenn $sw=1$ ist, werden die beiden Signale vertauscht.
+
+    Mit $za$ (für \glqq zero $a$\grqq{}) wird \emph{anschliessend} bestimmt, ob das Outputsignal $out_a$ auf null gesetzt wird.
+
+    % \begin{center}
+    %     \begin{tabular}{c|c||c|c}
+    %         $za$&$sw$&$a_{out}$&$b_{out}$ \\
+    %         \hline
+    %         0&0&$a$&$b$\\
+    %         0&1&$b$&$a$\\ 
+    %         1&0&0&$b$\\ 
+    %         1&1&0&$a$\\ 
+    %     \end{tabular}
+    % \end{center}
+
+     \begin{center}
+        \begin{tabular}{c|c||c|c}
+            $sw$&$za$&$a_{out}$&$b_{out}$ \\
+            \hline
+            0&0&$a$&$b$\\
+            0&1&$0$&$b$\\ 
+            1&0&$b$&$a$\\ 
+            1&1&0&$a$\\ 
+        \end{tabular}
+    \end{center}
+
+
+\begin{ueb}
+    {Bau der Vorverarbeitungseinheit}{PreU}
+    Öffnen Sie einen neuen Schaltkreis im Projekt \glqq ALU\grqq{} mit dem Namen \glqq PRE\grqq{}.
+    Entwerfen Sie darin eine Vorverarbeitungseinheit.
+\end{ueb}
+
+Mit den drei Bausteinen LU, AU und PRE können wir nun die arithmetisch-logische Einheit ALU bauen.
+\begin{ueb}
+    {Bau der ALU}{ALU}
+    \begin{enumerate}
+        \item Bauen Sie innerhalb des Projekts \glqq ALU\grqq{} einen Schaltkreis \glqq ALU\grqq{} nach folgendem Vorbild:
+        \begin{figure}[H]
+            \includegraphics[width = \textwidth]{bilder/ALU.png}
+            \caption{Aufbau der ALU}
+        \end{figure}
+        Nehmen Sie zur Kenntnis: Das Steuersignal $u$ (für \glqq unit\grqq{} ) entscheidet darüber, ob der Output der logischen oder der arithmetischen Einheit an den Output weitergeleitet wird. Das Outputsignal der ALU bezeichnen wir mit $comp$ (für \glqq computation\grqq{}).
+
+        \pagebreak
+
+        \item Vervollständigen Sie die Wahrheitstabelle der ALU:
+        \begin{center}
+            \begin{longtable*}{c|c|c|c||c}
+                $u$ & $op$ & $sw$ & $za$ & $comp$ \\
+                \hline
+                0 & 00 & 0 & 0 & AND($a,b$)\\
+                0 & 00 & 0 & 1 & \\ %0
+                0 & 00 & 1 & 0 & \\ %AND($b,a$)
+                0 & 00 & 1 & 1 & \\ %0
+                0 & 01 & 0 & 0 & \\ %OR($a,b$)
+                0 & 01 & 0 & 1 & \\ %$b$
+                0 & 01 & 1 & 0 & \\ %OR($b,a$)
+                0 & 01 & 1 & 1 & \\ %$a$
+                0 & 10 & 0 & 0 & \\ %XOR($a,b$)
+                0 & 10 & 0 & 1 & \\ %$a$
+                0 & 10 & 1 & 0 & \\ %XOR($b,a$)
+                0 & 10 & 1 & 1 & \\ %$b$
+                0 & 11 & 0 & 0 & \\ %NEG($a$)
+                0 & 11 & 0 & 1 & \\ %$-1$
+                0 & 11 & 1 & 0 & \\ %NEG($b$)
+                0 & 11 & 1 & 1 & \\ %$-1$
+                1 & 00 & 0 & 0 & $a+b$ \\
+                1 & 00 & 0 & 1 & \\ %$b$
+                1 & 00 & 1 & 0 & \\ %$b+a$
+                1 & 00 & 1 & 1 & \\ %$a$
+                1 & 01 & 0 & 0 & \\ %$a-b$
+                1 & 01 & 0 & 1 & \\ %$-b$
+                1 & 01 & 1 & 0 & \\ %$b-a$
+                1 & 01 & 1 & 1 & \\ %$-a$
+                1 & 10 & 0 & 0 & \\ %$a+1$
+                1 & 10 & 0 & 1 & \\ %$1$
+                1 & 10 & 1 & 0 & \\ %$b+1$
+                1 & 10 & 1 & 1 & \\ %$1$
+                1 & 11 & 0 & 0 & \\ %$a-1$
+                1 & 11 & 0 & 1 & \\ %$-1$
+                1 & 11 & 1 & 0 & \\ %$b-1$
+                1 & 11 & 1 & 1 & $-1$ 
+            \end{longtable*}
+        \end{center}
+
+        %% Alte Version mit anderer Reihenfolge von sw und za
+        % \begin{center}
+        %     \begin{longtable*}{c|c|c|c||c}
+        %         $u$&$op$&$za$&$sw$&$comp$ \\
+        %         \hline
+        %         0&00&0&0&AND($a,b$)\\
+        %         0&00&0&1&\\%AND(a,b)
+        %         0&00&1&0&\\%0
+        %         0&00&1&1&\\%0
+        %         0&01&0&0&\\%OR(a,b)
+        %         0&01&0&1&\\%OR(a,b)
+        %         0&01&1&0&\\%b
+        %         0&01&1&1&\\%a
+
+        %         0&10&0&0&\\%XOR(a,b)
+        %         0&10&0&1&\\%XOR(a,b)
+        %         0&10&1&0&\\%a
+        %         0&10&1&1&\\%b
+        %         0&11&0&0&\\%NEG(a)
+        %         0&11&0&1&\\%NEG(b)
+        %         0&11&1&0&\\%-1
+        %         0&11&1&1&\\%-1
+                
+        %         1&00&0&0&$a+b$ \\
+        %         1&00&0&1&\\%a+b
+        %         1&00&1&0&\\%b
+        %         1&00&1&1&\\%a
+        %         1&01&0&0&\\%a-b
+        %         1&01&0&1&\\%b-a
+        %         1&01&1&0&\\%-b
+        %         1&01&1&1&\\%-a
+
+        %         1&10&0&0&\\%a+1
+        %         1&10&0&1&\\%b+1
+        %         1&10&1&0&\\%1
+        %         1&10&1&1&\\%1
+        %         1&11&0&0&\\%a-1
+        %         1&11&0&1&\\%b-1
+        %         1&11&1&0&\\%-1
+        %         1&11&1&1&$-1$
+
+        %     \end{longtable*}
+        % \end{center}
+        Kontrolle: Einige Belegungen der Kontrollbits führen zum gleichen Output. Insgesamt sollte die ALU mit dieser Bauweise aber immerhin 19 unterschiedliche Operationen durchführen können.
+    \end{enumerate}
+   
+\end{ueb}
+ 
+
+\begin{zsf}
+    {Arithmetisch-logische Einheit}{}
+    Die ALU ist eine logische Schaltung, die in der Lage ist, arithmetische und logische Operationen mit zwei Inputsignalen durchzuführen. Mit einem Steuersignal kann festgelegt werden, welche Operation die ALU durchführen soll. 
+    
+   So wie wir die ALU konzipiert haben, besteht das Steuersignal aus den fünf Bits $u, op[2] za$ und $sw$. Wenn die ALU beispielsweise zwei Zahlen addieren soll, lautet das entsprechende Steuersignal: \glqq 10000\grqq{}.
+  \end{zsf}
+
+%%%% LÖSUNG DER ALU (alte Version) %%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%   \begin{center}
+%     \begin{tabular}{c|c|c|c||c}
+%         $u$&$op$&$zA$&$sw$&$out$ \\
+%         \hline
+%         0&00&0&0&AND($A,B$)\\
+%         0&00&0&1&AND($B,A$)\\
+%         0&00&1&0&$0$\\
+%         0&00&1&1&$0$\\
+%         0&01&0&0&OR($A,B$)\\
+%         0&01&0&1&OR($B,A$)\\
+%         0&01&1&0&$B$\\
+%         0&01&1&1&$A$\\
+
+%         0&10&0&0&XOR($A,B$)\\
+%         0&10&0&1&XOR($B,A$)\\
+%         0&10&1&0&$A$\\
+%         0&10&1&1&$B$\\
+%         0&11&0&0&NEG($A$)\\
+%         0&11&0&1&NEG($B$)\\
+%         0&11&1&0&$-1$\\
+%         0&11&1&1&$-1$\\
+        
+%         1&00&0&0&$A+B$ \\
+%         1&00&0&1&$B+A$\\
+%         1&00&1&0&$B$\\
+%         1&00&1&1&$A$\\
+%         1&01&0&0&$A-B$\\
+%         1&01&0&1&$B-A$\\
+%         1&01&1&0&$-B$\\
+%         1&01&1&1&$-A$\\
+
+%         1&10&0&0&$A+1$\\
+%         1&10&0&1&$B+1$\\
+%         1&10&1&0&$1$\\
+%         1&10&1&1&$1$\\
+%         1&11&0&0&$A-1$\\
+%         1&11&0&1&$B-1$\\
+%         1&11&1&0&$-1$\\
+%         1&11&1&1&$-1$\\
+
+%     \end{tabular}
+% \end{center}

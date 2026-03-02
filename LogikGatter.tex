@@ -1,0 +1,343 @@
+\section{Logikgatter und logische Schaltungen} \label{sect:logikgatter}
+Im Werk von George Boole stehen die beiden möglichen Werte 1 und 0 der Booleschen Variablen für den Wahrheitsgehalt \glqq true\grqq{}  oder \glqq false\grqq{} einer Aussage. Viele Resultate der Booleschen Algebra lassen sich aber auch auf andere Situationen übertragen, in denen zwei Zustände unterschieden werden, zum Beispiel – das war die bahnbrechende Idee von Claude Shannon – auf elektronische Schaltkreise. So ist eine fruchtbare Analogie zwischen Booleschen Funktionen und elektronischen Schaltkreisen entstanden.
+
+In diesem Kapitel werden Sie lernen, wie man für jede Boolesche Funktion eine elektronische Schaltung realisieren kann, welche für jeden möglichen Input den richtigen Output automatisch erzeugt. Damit dies möglich ist, müssen als Erstes die beiden Werte 1 und 0 der Booleschen Variablen innerhalb eines Schaltkreises durch eine physikalische Grösse repräsentiert werden: Liegt an einem Ein- oder Ausgangssignal eine hohe Spannung an, wird das als eine 1 interpretiert, eine tiefe Spannung hingegen als eine 0.
+
+Die ersten elektronischen Schaltungen, die Boolesche Funktionen realisieren, wurden mit mechanischen Relais gebaut. Betrachten Sie den folgenden schematischen Aufbau eines Relais:
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[scale = 0.5]{bilder/Relais_ruhe.png}
+        \caption{Relais im Ruhemodus}
+
+        \footnotesize Quelle: \url{https://commons.wikimedia.org/wiki/File:Relais_ruhe.png}, gemeinfrei
+       
+        % Quelle : https://commons.wikimedia.org/wiki/File:Relais_ruhe.png gemeinfrei
+    \end{center}
+\end{figure}
+Wird Spannung an den Steuerschaltkreis links im Bild angelegt, fliesst Strom durch die Spule. Diese erzeugt ein magnetisches Feld, das den Anker anzieht und die beiden Arbeitskontakte rechts im Bild verbindet.
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[scale = 0.5]{bilder/Relais_arbeit.png}
+        \caption{Wenn Spannung am Steuerschaltkreis anliegt, werden die Kontakte rechts verbunden}
+        
+        \footnotesize Quelle: \url{https://commons.wikimedia.org/wiki/File:Relais_arbeit.png}, gemeinfrei
+        % Quelle: https://commons.wikimedia.org/wiki/File:Relais_arbeit.png gemeinfrei
+    \end{center}
+\end{figure}
+
+Das in den Abbildungen dargestellte Relais ist ein sogenanntes \glqq Relais mit Arbeitskontakt\grqq{} (kurz: AK-Relais), das den Arbeitsstromkreis genau dann schliesst, wenn Spannung am Steuerschaltkreis anliegt. Daneben gibt es auch \glqq Ruhekontakt-Relais\grqq{}  (kurz: RK-Relais), welche die Arbeitskontakte genau dann verbinden, wenn am Steuerschaltkreis \emph{keine} Spannung anliegt. 
+
+Mit diesen beiden Relais-Arten als Bausteinen lässt sich ein vollständiger Computer bilden! Bereits ein Jahr nach Erscheinen von Claude Shannons Werk begann Konrad Zuse mit dem Bau der ersten digitalen Rechenmaschine – der Z3. Sie wurde 1941 fertiggestellt und bestand aus rund zweitausend mechanischen Relais \cite*{wiki-z3}. %Quelle Wikipedia: https://de.wikipedia.org/wiki/Zuse_Z3.
+
+% \begin{figure}
+%     [ht]
+%     \begin{center}
+%         \includegraphics[width = 0.5\textwidth ]{bilder/Z3_Deutsches_Museum.JPG}
+%         %Quelle https://de.wikipedia.org/wiki/Zuse_Z3#/media/Datei:Z3_Deutsches_Museum.JPG  Urheber und Lizenz muss angegeben werden.
+%         \caption{Nachbau aus dem Jahr 1961 der Zuse Z3 im Deutschen Museum in München}
+%     \end{center}
+% \end{figure}
+
+
+% \begin{figure}
+%     [ht]
+%     \begin{center}
+%         \includegraphics[width = 0.5\textwidth]{bilder/zuse_relais.jpg}
+%         %Quelle https://de.wikipedia.org/wiki/Zuse_Z3#/media/Datei:Elektromagnetischerspeicher_zuse_relais.jpg, Urheber und Lizenz muss angegeben werden.
+%         \caption{In der Z3 wurden zweitausend solche Relais verbaut}
+%     \end{center}
+% \end{figure}
+
+Heute werden anstelle der mechanischen Relais Transistoren eingesetzt, welche zuverlässiger arbeiten und vor allem viel weniger Platz benötigen. 
+Wie aber kann man aus mehreren Relais einen Computer bauen? Nun: Schritt für Schritt! 
+
+Wir beginnen damit, dass wir ein RK-Relais als eine elektronische Schaltung auffassen, die eine Boolesche Funktion realisiert.
+Betrachten Sie die folgende Schaltung:
+    \begin{figure}
+        [ht]
+        \begin{center}
+            \includegraphics[width=0.7\textwidth]{bilder/NEGausRK-Relais.png}
+            \caption{Elektronische Schaltung aus einem Relais mit Input $a=0$}
+            \label{NEGausRelais} 
+        \end{center}
+    \end{figure}
+
+Die Schaltung besteht aus einem RK-Relais mit zwei Anschlüssen: $c$ für die Steuerspannung und $in$ für das Arbeitssignal. Ein weiterer Bestandteil der Schaltung ist das Signal $pwr$, an das konstant eine hohe Spannung anliegt. 
+
+Die beiden Signale $a$ und $out$ interpretieren wir als In- respektive Outputsignal der Schaltung. Das Bild zeigt die Berechnung des Outputs $f(a)$ einer Booleschen Funktion $f$ für den konkreten Input $a=0$. Weil in diesem Fall keine Spannung am Steuersignal $c$ des RK-Relais anliegt, sind die beiden Arbeitssignale $in$ und $out$ miteinander verbunden. Damit liegt am Outputsignal eine hohe Spannung an und der von der Schaltung berechnete Funktionswert ist $f(0)=1$.
+
+Die Berechnung des Werts der Funktion $f$ für den Input $a=1$ wird in hingegen in Abbildung \ref{NEGausRelais-1} dargestellt.
+    \begin{figure}
+        [ht]
+        \begin{center}
+            \includegraphics[width=0.7\textwidth]{bilder/NEGausRK-Relais-1.png}
+            \caption{Elektronische Schaltung aus einem Relais mit Input $a=1$}
+            \label{NEGausRelais-1} 
+        \end{center}
+        
+    \end{figure}
+
+Wegen der hohen Spannung am Steuersignal $c$ des RK-Relais sind in diesem Fall die beiden Signale $in$ und $out$ nicht verbunden und am Outputsignal liegt somit keine Spannung an: $out = 0$. Für die Funktion $f$, die von dieser Schaltung realisiert wird, gilt $f(1)=0$. Zusammengefasst gilt $f(0)=1$ und $f(1)=0$. Die Schaltung realisiert die Boolesche Funktion $\NEG$!
+
+Analog lassen sich mit den Relais-Bausteinen auch Schaltungen entwerfen, die Boolesche Funktionen in mehreren Variablen realisieren. Betrachten Sie die folgende Schaltung:
+    \begin{figure}
+        [ht]
+        \begin{center}
+            \includegraphics[width=0.7\textwidth]{bilder/ANDasAKRelais.png}
+            \caption{Elektronische Schaltung aus einem Relais mit Input $a=0, b=0$}
+            \label{ANDausRelais} 
+        \end{center}
+        
+    \end{figure}
+
+Diese Abbildung stellt die Berechnung des Outputs der elektronischen Schaltung für die zwei konkreten Inputs $a=0$ und $b=0$ dar. Die beiden Inputsignale $a$ und $b$ werden an ein Relais mit Arbeitskontakt geleitet. Aus der Perspektive des AK-Relais übernimmt das Signal $a$ die Rolle des Steuersignals (mit $c$ bezeichnet) und $b$ jene des Arbeitssignals (mit $in$ bezeichnet). Weil die Spannung am Steuersignal tief ist ($a=0$), wird im AK-Relais keine Verbindung zwischen $in$ und $out$ hergestellt. Am Outputsignal des Relais liegt unter diesen Voraussetzungen keine Spannung an ($out=0$).
+
+Abbildung \ref{ANDausRelais-alleBelegungen} zeigt die vier Berechnungen des Outputs für alle vier möglichen Belegungen der Inputsignale:
+
+    \begin{figure}
+        [ht]
+        \begin{center}
+            \includegraphics[width=0.7\textwidth]{bilder/ANDasRelais-2.png}
+            \caption{Elektronische Schaltung aus einem Relais}
+            \label{ANDausRelais-alleBelegungen} 
+        \end{center}
+        
+    \end{figure}
+
+In den beiden Fällen links im Bild beträgt der Wert des Inputsignals $a=0$. Damit stellt das AK-Relais keine Verbindung zwischen den Signalen $in$ und $out$ her und am Outputsignal liegt keine Spannung an ($out=0$). Die Bilder rechts stellen hingegen die Situation dar, in der der Input $a=1$ ist. In diesem Fall werden die Arbeitskontakte im AK-Relais verbunden. Wenn $a=1$ ist, liegt somit am Outputsignal des Schaltkreises genau dann Spannung an, wenn am Inputsignal $b$ Spannung anliegt.
+
+Der Wert des Outputsignals $out$ der Schaltung in Abhängigkeit der beiden Inputsignale $a$ und $b$ kann in einer Wahrheitstabelle wie folgt zusammengefasst werden:
+\begin{center}
+    \begin{tabular}{c|c|| c}
+        $a$ & $b$ &  $out$ \\
+        \hline
+        0&0&0\\
+        0&1&0 \\
+        1&0&0 \\
+        1&1&1 \\
+    \end{tabular}
+\end{center}
+
+Wir erkennen darin die Wahrheitstabelle der AND-Funktion wieder. Die vorgestellte elektronische Schaltung aus einem AK-Relais ist also in der Lage, die Werte der AND-Funktion selbstständig zu berechnen!
+
+
+
+Die beiden Schaltungen lassen sich auch kombinieren. Betrachten Sie die folgende Anordnung:
+    \begin{figure}
+        [ht]
+        \begin{center}
+            \includegraphics[width=0.7\textwidth]{bilder/NandAusRelais.png}
+            \caption{Elektronische Schaltung mit zwei Relais}
+            \label{zweiRelais} 
+        \end{center}
+        
+    \end{figure}
+
+    Erneut fassen wir die beiden Signale $a$ und $b$ als Inputs, $out$ als Output und $pwr=1$ als festen Bestandteil der Schaltung auf. Das Bild zeigt also die Berechnung des Wertes $f(a,b)$ einer Booleschen Funktion $f$ für die beiden konkreten Inputwerte $a=0$ und $b=1$. Die beiden Inputsignale $a$ und $b$ werden als Kontrollsignal $c$ und als Inputsignal $in$ an ein Relais mit Arbeitskontakt geleitet. Weil die Spannung am Kontrollsignal tief ist, wird im AK-Relais keine Verbindung zwischen $in$ und $out$ hergestellt. Am Outputsignal des Relais liegt keine Spannung an.
+
+    Das nachfolgende Relais mit Ruhekontakt erhält als Kontrollsignal den Output des AK-Relais. Weil daran keine Spannung anliegt, ist im RK-Relais das $in$-Signal mit dem $out$-Signal verbunden, womit schliesslich am Outputsignal Spannung anliegt, was durch die Eins im blauen Quadrat rechts dargestellt ist.
+
+\begin{ueb}
+    {Kombination aus zwei Relais}{NandAusRelais}
+    \begin{enumerate}
+        \item Überlegen Sie, wie sich der Zustand des Outputsignals $out$ der Schaltung in Abbildung \ref{zweiRelais} in Abhängigkeit der Inputs $a$ und $b$ verändert, und vervollständigen Sie die Tabelle:
+        \begin{center}
+            \begin{tabular}{c|c|| c}
+                $a$ & $b$ &  $out$ \\
+                \hline
+                0&0& \\
+                0&1&1 \\
+                1&0& \\
+                1&1& \\
+            \end{tabular}
+        \end{center}
+        \item Vergleichen Sie die Tabelle mit den Wahrheitstabellen aus Kapitel \ref{sect:boolscheLogik}. Welche Boolesche Funktion wird mit dieser elektronischen Schaltung realisiert?
+    \end{enumerate}
+   
+\end{ueb}
+
+% Tatsächlich lässt sich die NAND-Funktion in einem elektronischen Schaltkreis realisieren. Dabei wollen wir an dieser Stelle nicht darauf eingehen, wie dies konkret möglich ist (TODO: VIELLEICHT DOCH?? Mit Verweis auf die Lego-Relais von Heinz). Uns genügt die Vorstellung, dass es kleine Schaltkreise mit zwei Input-Anschlüsse und einem Output-Anschluss gibt, die sich genau wie eine NAND-Funktion verhalten: Am Output-Anschluss liegt genau dann eine hohe Spannung an, wenn die Spannung an mindestens einer der Input-Anschlüsse tief ist.
+
+% Die Abbildung \ref{fig:NAND-chip} zeigt einen solchen Schaltkreis, wobei aus Effizienzgründen gleich mehrere NAND-Bauteile in einen etwas grösseren Baustein untergebracht sind. 
+
+
+% \begin{figure}[ht]
+%     \begin{center}
+%         \includegraphics[scale=3]{bilder/NAND-chip.jpeg}
+%         \caption{NAND-Baustein von Texas Instruments mit 4 NANDs und 2 zusätzliche Anschlüsse für die Stromversorgung}
+%         \label{fig:NAND-chip}
+%         %Quelle https://commons.wikimedia.org/wiki/File:TexasInstruments_7400_chip,_view_and_element_placement.jpg
+%     \end{center}
+% \end{figure}
+
+In Kapitel \ref{sect:boolscheLogik} haben wir bereits nachvollziehen können, dass sich jede logische Funktion als eine Verkettung von NAND-Funktionen darstellen lässt. Nun, da wir wissen, dass sich die NAND-Funktion als elektronische Schaltung realisieren lässt, ist auch augenblicklich klar, dass dies für jede Boolesche Funktion gilt!
+
+\begin{definition}{Logikgatter und logische Schaltungen}{}
+    Eine elektronische Schaltung, die eine Boolesche Grundfunktion (NEG, OR, AND, XOR, NOR, NAND, XNOR) realisiert, nennt man \emph{Logikgatter} oder kurz \emph{Gatter}.
+
+    Die Verknüpfung mehrerer Logikgatter zu einem komplexeren Bauteil mit mehreren In- und Outputsignalen nennt man eine \emph{logische Schaltung}.
+\end{definition}
+
+Fortan werden wir uns einer symbolischen Darstellung von Logikgattern bedienen. Abbildung \ref{fig:NAND-Gatter} zeigt das Symbol für das NAND-Gatter.
+
+\begin{figure}[ht]
+    \begin{center}
+        \includegraphics[width=0.5\textwidth]{bilder/NAND-Gatter.png}
+        \caption{Schematische Darstellung des NAND-Gatters}
+        \label{fig:NAND-Gatter}
+    \end{center}
+\end{figure}
+
+Die Inputsignale können über die beiden Anschlüsse $a$ und $b$ an das Gatter geleitet werden. Innerhalb des Gatters wird der Funktionswert $\NAND(a,b)$ berechnet und an das Outputsignal $out$ weitergeleitet.
+
+Hier haben wir zum ersten Mal ein Prinzip angewandt, das uns während des gesamten Weges hin zu einem funktionierenden Computer begleiten wird. Durch das Verwenden des Symbols für das NAND-Gatter haben wir dessen inneren Aufbau abstrahiert. In der Einführungsaufgabe haben wir nachvollzogen, dass es möglich ist, ein solches Logikgatter herzustellen. Ob dies nun mit zwei Relais oder mit Transistoren gemacht wird, ist für die weiteren Überlegungen nicht mehr wichtig. Von Bedeutung ist bloss, dass es ein solches Bauteil gibt, das die NAND-Funktion als Schaltung realisiert!
+
+Ausgehend vom NAND-Gatter können wir nun weitere Boolesche Funktionen als logische Schaltungen realisieren:
+
+
+\begin{ueb}{Logische Schaltungen für die Grundfunktionen im Simulator bauen}{basicGatter}
+    Für die Übungen werden wir den Logikgatter-Simulator \url{https://circuitverse.org} verwenden. Navigieren Sie zur Seite und starten Sie den Simulator.
+    \begin{enumerate}
+        \item Bilden Sie die logische Schaltung in Abbildung \ref{fig:NOTausNAND} nach. Die nötigen Elemente finden Sie im Menü CIRCUIT ELEMENTS unter Input, Output und Gates. Wenn Sie auf den Input klicken, können Sie dessen Zustand wechseln. Welche Boolesche Funktion wird mit der Schaltung in Abbildung \ref{fig:NOTausNAND} realisiert?
+        \begin{figure}[H]
+            \begin{center}
+                \includegraphics[scale=0.25]{bilder/ersteSchaltung.png}
+                \caption{Eine erste logische Schaltung}
+                \label{fig:NOTausNAND}
+            \end{center}
+        \end{figure}
+        \item Verbinden Sie im Simulator zwei Inputsignale, drei NAND-Gatter und ein Outputsignal so, dass damit die OR-Funktion realisiert wird. (Tipp: vgl. Übung \ref{uebng:NANDRules}).\newline Testen Sie Ihre Lösung, indem Sie die vier möglichen Zustände der Inputsignale einstellen und prüfen, ob das Outputsignal den richtigen Zustand gemäss der Wahrheitstabelle der OR-Funktion annimmt.
+        \item Entwerfen Sie im Simulator eine Schaltung für die AND-Funktion als eine Kombination von NAND-Gattern.
+        \item In Beispiel \ref{bsp:xor} haben wir die XOR-Funktion kennengelernt: $\XOR(x,y)=(x\wedge \overline{y}) \vee (\overline{x} \wedge y)$. Bauen Sie im Simulator eine logische Schaltung für die XOR-Funktion als eine Verkettung von NAND-Gattern.
+    \end{enumerate}
+        
+    \end{ueb}
+%Eine wichtige Folge der Analogie zwischen Logikgatter und Boolesche Funktionen ist die, dass sich die Informatiker*innen keine Gedanken über die tatsächliche physikalische Implementierung der Gatter machen muss. Stattdessen genügt das Wissen, dass sich die NAND-Funktion durch eine Schaltung realisieren lässt. Damit und mit den Erkenntnissen aus der Übung \ref{uebng:NANDRules} folgt, dass es für jede Boolesche Funktion ein entsprechendes Gatter gibt. 
+\clearpage
+Für die Funktionen AND, OR, NEG und XOR gibt es eigene Gattersymbole. Die Abbildung \ref{fig:gattersymbole} zeigt diese symbolische Darstellung der Logikgatter. Auf der linken Seite sind jeweils die Anschlüsse für die beiden Inputsignale $a$ und $b$ und rechts jene für das Outputsignal $out$ dargestellt.  
+
+    \begin{figure}[ht]
+        \begin{center}
+            \includegraphics[scale=0.2]{bilder/Basic-Gatter2.png}
+            \caption{Gattersymbole}
+            \label{fig:gattersymbole}
+        \end{center}
+    \end{figure}
+
+    % Wieder haben wir dabei einen Abstraktionsschritt vollführt: Hinter jedem Gattersymbol verbirgt sich eine Verknüpfung von mehreren NAND-Gattern. Die konkrete Implementation sowie die Tatsache, dass jedes NAND-Gatter wiederum aus Transistoren oder Relais besteht, ist für Ziele fortan nicht mehr wichtig. Zentral ist aber die Erkenntnis, dass diese Gatter realisierbar sind!
+
+Genauso wie sich jede komplexe Boolesche Funktionen auf eine Kombination von einfacheren Funktionen wie NEG, AND und OR (oder nur NAND!) zurückführen lässt, kann man die einfachen Gatter aus Abbildung \ref{fig:gattersymbole} so verdrahten, dass sie komplexere Boolesche Funktionen realisieren. 
+
+\begin{bsp}{Logische Schaltung für eine vorgegebene Funktion}{gatterbsp}
+    Die Funktion $f(x, y, z) = \overline{x} \wedge (y\vee z)$ wird  durch die Schaltung in Abbildung \ref{fig:gatterfuerf} realisiert.
+
+    \begin{figure}[H]
+        \begin{center}
+            \includegraphics[scale=0.25]{bilder/bsp1.png}
+            \caption{Schaltung für die Funktion $f$}
+            \label{fig:gatterfuerf}
+        \end{center}
+    \end{figure}
+
+\end{bsp}
+
+ 
+\begin{ueb}{Komplexere Schaltungen im Simulator bauen}{komplexeSchaltungen}
+    In dieser Übung werden Sie einige logische Schaltungen im Simulator bauen, die wichtige Rollen innerhalb eines Computers übernehmen.\newline
+    Für die Übungen werden wir wieder den Logikgatter-Simulator \url{https://circuitverse.org} verwenden. Navigieren Sie zur Seite und starten Sie den Simulator.
+    \begin{enumerate}
+        \item Kombinieren Sie mehrere OR-Gatter, um eine OR-Funktion mit vier Inputs zu realisieren: $\mathrm{OR}_4 (a,b,c,d) = a\vee b \vee c \vee d$. Der Output dieser Funktion ist genau dann 1, wenn mindestens ein Input den Wert 1 aufweist.
+        \item In Übung \ref{uebng:Wahrheitstabelle} haben wir die XNOR-Funktion eingeführt als  $$\mathrm{XNOR}(x,y) = (x\wedge y) \vee (\overline{x} \wedge \overline{y}).$$ 
+        Entwerfen Sie eine Schaltung für die Funktion XNOR als eine Verknüpfung von NEG-, AND- und OR-Gatter. Testen Sie durch Manipulation der Inputzustände, ob Ihre logische Schaltung die Wahrheitstabelle von XNOR erfüllt:
+        \begin{center}
+            \begin{tabular}{c|c|| c}
+                $x$ & $y$ &  XNOR($x, y$) \\
+                \hline
+                0&0&1 \\
+                0&1&0 \\
+                1&0&0 \\
+                1&1&1 \\
+            \end{tabular}
+        \end{center}
+
+        \pagebreak
+        \item Ein \emph{Multiplexer} (kurz \emph{Mux}) ist eine logische Schaltung mit drei Inputs $a,b,sel$ und einem Output $out$. 
+        \begin{figure}[H]
+            \begin{center}
+                \includegraphics[scale=0.25]{bilder/MUX.png}
+                \caption{Symbol für die Mux-Schaltung}
+                \label{fig:Mux-Gatter}
+            \end{center}
+        \end{figure}
+        Je nach Wert des \glqq Selektors\grqq{} $sel$ soll das Signal des Inputs $a$ oder jenes von $b$ an den Output $out$ weitergeleitet werden. Die Wahrheitstabelle des Multiplexers lautet:
+        \begin{center}
+            \begin{tabular}{c|c|c||c}
+                $a$ & $b$ & $sel$ &  $out$ \\
+                \hline
+                0&0&0&0 \\
+                0&1&0&0 \\
+                1&0&0&1 \\
+                1&1&0&1 \\
+                0&0&1&0 \\
+                0&1&1&1 \\
+                1&0&1&0 \\
+                1&1&1&1
+            \end{tabular}
+        \end{center}
+        In kompakter Schreibweise kann die Wahrheitstabelle auch wie folgt angegeben werden:
+        \begin{center}
+            \begin{tabular}{c||c}
+                $sel$ &  $out$ \\
+                \hline
+                0&$a$ \\
+                1&$b$               
+            \end{tabular}
+        \end{center}
+        Bauen Sie im Simulator einen Multiplexer als eine Kombination von NEG-, AND- und OR-Gatter. \pagebreak
+        \item Das Gegenstück zum Multiplexer wird \emph{Demultiplexer} (kurz \emph{DMux}) genannt. Ein DMux hat zwei Inputsignale $in$ und $sel$ und zwei Outputsignale $a$ und $b$. 
+        \begin{figure}[H]
+            \begin{center}
+                \includegraphics[scale=0.25]{bilder/DMUX.png}
+                \caption{Symbol für die DMux-Schaltung}
+                \label{fig:DMux-Gatter}
+            \end{center}
+        \end{figure}
+        Je nach Wert von $sel$ wird das Inputsignal $in$ an $a$ oder $b$ weitergeleitet. Die (kompakte) Wahrheitstabelle von DMux lautet:
+        \begin{center}
+            \begin{tabular}{c||c|c}
+                $sel$ &  $a$ & $b$ \\
+                \hline
+                0&$in$&0 \\
+                1&0&$in$               
+            \end{tabular}
+        \end{center}
+        Kombinieren Sie im Simulator NEG-, AND- und OR-Gatter, um einen Demultiplexer zu realisieren.
+    \end{enumerate}
+
+    
+\end{ueb}
+
+\begin{zsf}
+    {Logikgatter und logische Funktionen}{}
+    Die Booleschen Grundfunktionen (AND, OR, NEG, NAND, XOR, XNOR) lassen sich als elektronische Schaltungen realisieren. Diese Schaltungen nennt man \emph{Logikgatter}. 
+    
+    Durch eine Kombination von Logikgattern in eine \emph{logische Schaltung} lassen sich komplexere logische Verknüpfungen realisieren. Speziell erwähnenswert sind zwei Schaltungen, die im weiteren Verlauf häufig eingesetzt werden:
+
+    \begin{itemize}
+        \item Der \emph{Multiplexer} ist eine logische Schaltung, mit welcher gewählt werden kann, welches Inputsignal an den Output weitergeleitet wird.
+        \item    Der \emph{Demultiplexer} hingegen ist eine Schaltung, bei der gewählt werden kann, an welchen Output das Eingangssignal weitergeleitet werden soll.
+    \end{itemize}
+
+    
+
+ 
+    
+    %Variablen, die nur zwei unterschiedliche Werte (0/1) annehmen können, nennt man \emph{Boolesche Variablen}. Entsprechend nennt man die Funktionen, welche mit solchen Variablen operieren \emph{Boolesche Funktionen}. Diese können durch eine \emph{Wahrheitstabelle} definiert werden.
+    
+    %Wichtige Beispiele für Boolesche Funktionen sind NOT, AND, OR und NAND. Alle Boolesche Funktionen lassen sich zurückführen auf eine Verkettung von NAND-Funktionen!
+
+    %Alle Boolesche Funktionen lassen sich als Schaltkreise realisieren. Diese Schaltkreise nennt man \emph{Logikgatter}. Aus einer Kombination von NOT, AND und OR lassen sich komplexere Gatter wie Mux respektive DMux bilden.
+\end{zsf}
+
+
