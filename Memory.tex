@@ -12,7 +12,7 @@ In diesem Kapitel werden wir nachvollziehen, wie man mit Logikgattern einen Date
 Die Hauptfunktion eines Speichers ist die Konservierung eines Datensignals über die Zeit: Ein Signal kann im Speicher abgelegt und zu einem späteren Zeitpunkt wieder abgerufen werden. Die Zeit spielt also eine prominente Rolle, wenn es um die Modellierung eines Speichers geht. Bisher haben wir diese Dimension allerdings gänzlich ausgelassen, denn sie sorgt für einige Schwierigkeiten.
 
 \subsection{Das Problem mit der Zeit\dots}
-Bis anhin sind wir stillschweigend davon ausgegangen, dass für die Bearbeitung von Signalen in den Schaltungen keine Zeit nötig ist. In unserer Vorstellung  ändert sich der Zustand des Outputsignals gewissermassen gleichzeitig und ohne Zeitverzögerung mit einer allfälligen Änderung am Input.  In Wirklichkeit ist dies aber nicht der Fall. So benötigt die ALU zum Beispiel für die Ermittlung der Summe von zwei Inputsignalen $a$ und $b$ eine kleine Zeitspanne. Das Outputsignal wird dann erst am Ende dieser Zeitspanne das richtige Resultat $a+b$ codieren. 
+Bis anhin sind wir stillschweigend davon ausgegangen, dass für die Bearbeitung von Signalen in den Schaltungen keine Zeit nötig ist. In unserer Vorstellung  ändert sich der Zustand des Outputsignals gewissermassen gleichzeitig und ohne Zeitverzögerung mit einer allfälligen Änderung am Input.  In Wirklichkeit ist dies aber nicht der Fall. So benötigt die ALU zum Beispiel für die Ermittlung der Summe von zwei Inputsignalen \(a\) und \(b\) eine kleine Zeitspanne. Das Outputsignal wird dann erst am Ende dieser Zeitspanne das richtige Resultat \(a+b\) codieren.
 
 Wird ein Outputsignal zu früh weiterverarbeitet, so stimmt das Resultat möglicherweise noch nicht, weil die Vorverarbeitung noch im Gange ist. Zu lange darf man mit dem Auslesen des Resultates aber auch nicht warten, sonst werden in der Zwischenzeit vielleicht bereits die nächsten Daten an die Inputsignale weitergereicht. Damit das Zusammenspiel aller Komponenten in einem Computer funktioniert, müssen diese nach einem strengen Zeitplan funktionieren. Sie müssen \glqq getaktet\grqq{} sein!
 
@@ -22,7 +22,7 @@ Wird ein Outputsignal zu früh weiterverarbeitet, so stimmt das Resultat möglic
         \begin{center}
             \includegraphics[scale=2.2]{bilder/clk.png}
             \caption{Das Taktsignal}
-            \label{clock signal}   
+            \label{clock signal}
         \end{center}
     \end{figure}
 \end{definition}
@@ -32,53 +32,53 @@ Wird ein Outputsignal zu früh weiterverarbeitet, so stimmt das Resultat möglic
 Ein Taktzyklus muss mindestens so lange dauern, dass alle Bauteile genug Zeit haben, den gewünschten Endzustand zu erreichen. Nur am Ende des Zyklus besteht die Gewissheit, dass die Outputsignale stimmen. Jedoch ist es von Vorteil, die Länge der Taktzyklen so kurz wie möglich zu halten, damit der Computer in der Lage ist, mehr Berechnungen pro Zeiteinheit durchzuführen. Heutzutage haben Computer häufig Prozessoren mit einer Taktfrequenz von ungefähr 4 GHz. Der Taktzyklus hat dann eine unvorstellbar kurze Länge von einem Viertel einer Nanosekunde!
 
 
-Weil die Verwertung der Signale in den Subschaltungen innerhalb der Taktzyklen noch im Gange ist, interessieren wir uns nur für den Zustand der Outputsignale, der jeweils am Ende eines Zyklus vorliegt. Wir werden die Zeit somit in diskreten Zeitschritten messen, wobei jeder Zeitschritt die Länge eines Taktzyklus aufweist. Die sich in der Zeit verändernden Werte des Outputs einer logischen Schaltung werden wir wiederum – wenn erforderlich – als Funktion der diskreten Zeitschritte auffassen und bezeichnen den Output nach $n$ Zyklen mit $out(n)$.
+Weil die Verwertung der Signale in den Subschaltungen innerhalb der Taktzyklen noch im Gange ist, interessieren wir uns nur für den Zustand der Outputsignale, der jeweils am Ende eines Zyklus vorliegt. Wir werden die Zeit somit in diskreten Zeitschritten messen, wobei jeder Zeitschritt die Länge eines Taktzyklus aufweist. Die sich in der Zeit verändernden Werte des Outputs einer logischen Schaltung werden wir wiederum – wenn erforderlich – als Funktion der diskreten Zeitschritte auffassen und bezeichnen den Output nach \(n\) Zyklen mit \(out(n)\).
 
 \begin{ueb}
     {D-Latch und D-FlipFlop}{latch-flipflop}
     In dieser Übung werden Sie ein erstes Speicher-Bauteil kennenlernen, das in der Lage ist, ein Signal für die Zeitspanne eines Taktzyklus zu konservieren.
     \begin{enumerate}
         \item Bauen Sie im Simulator die folgende Schaltung für den sogenannten D-Latch (Delay-Latch) nach:
-        \begin{figure}[H]
-            \begin{center}
-                \includegraphics[scale=0.15]{bilder/LatchV2.png}
-                \caption{Logische Schaltung eines D-Latch}
-                \label{latch}
-            \end{center}
-        \end{figure}
-        \item Manipulieren Sie die Inputwerte der logischen Schaltung, um das folgende Verhalten zu beobachten: Während der Wert der Clock ($clk$) 1 beträgt, wird der Wert des Outputs $q$ auf jenem des Inputsignals $d$ gesetzt. Dieser festgesetzte Wert wird über die 0-Phase der Clock konserviert – unabhängig davon, wie sich der Wert von $d$ verändert.
+              \begin{figure}[H]
+                  \begin{center}
+                      \includegraphics[scale=0.15]{bilder/LatchV2.png}
+                      \caption{Logische Schaltung eines D-Latch}
+                      \label{latch}
+                  \end{center}
+              \end{figure}
+        \item Manipulieren Sie die Inputwerte der logischen Schaltung, um das folgende Verhalten zu beobachten: Während der Wert der Clock (\(clk\)) 1 beträgt, wird der Wert des Outputs \(q\) auf jenem des Inputsignals \(d\) gesetzt. Dieser festgesetzte Wert wird über die 0-Phase der Clock konserviert – unabhängig davon, wie sich der Wert von \(d\) verändert.
         \item Der Zustand der In- und Outputsignale in Abhängigkeit der Zeit kann im Simulator auch grafisch dargestellt werden. Bearbeiten Sie dazu die Schaltung aus Aufgabe 1 wie folgt:
-        \begin{itemize}
-            \item Ersetzten Sie das Inputsignal für die Clock durch das Clock-Bauteil, das im Simulator unter \glqq Sequential Elements\grqq{} verfügbar ist.
-            \item Zur Beobachtung der Zustände einzelner Signale sind sogenannte \glqq Flags\grqq{} nötig. Diese finden Sie unter \glqq Misc\grqq{}. Führen Sie drei Flags ein: einen zur Beobachtung des $clk$-Signals, einen für das $d$-Signal und einen für das $q$-Signal. \newline Die Schaltung sollte nun etwa so aussehen:
-            \begin{figure}[H]
-                \begin{center}
-                    \includegraphics[scale=0.15]{bilder/LatchFlags.png}
-                    \caption{D-Latch mit Flags zur Beobachtung}
-                    %\label{}
-                \end{center}
-            \end{figure}
-            
-        \end{itemize}
-        \item Öffnen Sie nun das \glqq TIMING DIAGRAM\grqq{} und beobachten Sie, wie sich der Wert von $q$ verändert, wenn Sie $d$ verändern.
-        \item Der Wert von $q$ kann während der gesamten 1-Phase der Clock gesetzt werden. Aus diesem Grund kann der D-Latch ein Signal bloss für einen \emph{halben} Taktzyklus konservieren – vom Ende der 1-Phase bis zum Beginn der nächsten 1-Phase der Clock. Um diese Zeitspanne auf einen ganzen Zyklus auszudehnen, wird das Clock-Signal vorverarbeitet.
-        \newline Bauen Sie die folgende Schaltung nach und beobachten Sie das Verhalten der Signale im \glqq TIMING DIAGRAM\grqq{}.
-        \begin{figure}[H]
-            \begin{center}
-                \includegraphics[scale=0.15]{bilder/Pulse.png}
-                \caption{Pulser}
-            \end{center} 
-        \end{figure}
-        Erklären Sie, wie es zum beobachteten Verhalten kommt.
+              \begin{itemize}
+                  \item Ersetzten Sie das Inputsignal für die Clock durch das Clock-Bauteil, das im Simulator unter \glqq Sequential Elements\grqq{} verfügbar ist.
+                  \item Zur Beobachtung der Zustände einzelner Signale sind sogenannte \glqq Flags\grqq{} nötig. Diese finden Sie unter \glqq Misc\grqq{}. Führen Sie drei Flags ein: einen zur Beobachtung des \(clk\)-Signals, einen für das \(d\)-Signal und einen für das \(q\)-Signal. \newline Die Schaltung sollte nun etwa so aussehen:
+                        \begin{figure}[H]
+                            \begin{center}
+                                \includegraphics[scale=0.15]{bilder/LatchFlags.png}
+                                \caption{D-Latch mit Flags zur Beobachtung}
+                                %\label{}
+                            \end{center}
+                        \end{figure}
+
+              \end{itemize}
+        \item Öffnen Sie nun das \glqq TIMING DIAGRAM\grqq{} und beobachten Sie, wie sich der Wert von \(q\) verändert, wenn Sie \(d\) verändern.
+        \item Der Wert von \(q\) kann während der gesamten 1-Phase der Clock gesetzt werden. Aus diesem Grund kann der D-Latch ein Signal bloss für einen \emph{halben} Taktzyklus konservieren – vom Ende der 1-Phase bis zum Beginn der nächsten 1-Phase der Clock. Um diese Zeitspanne auf einen ganzen Zyklus auszudehnen, wird das Clock-Signal vorverarbeitet.
+              \newline Bauen Sie die folgende Schaltung nach und beobachten Sie das Verhalten der Signale im \glqq TIMING DIAGRAM\grqq{}.
+              \begin{figure}[H]
+                  \begin{center}
+                      \includegraphics[scale=0.15]{bilder/Pulse.png}
+                      \caption{Pulser}
+                  \end{center}
+              \end{figure}
+              Erklären Sie, wie es zum beobachteten Verhalten kommt.
         \item Erklären Sie, wie man den D-Latch und den Pulse-Baustein kombinieren kann, um ein Speicher-Bauteil zu bilden, das ein Inputsignal über einen ganzen Taktzyklus konservieren kann.
-        \item Der Simulator ist nicht mächtig genug, um das Verhalten der Kombination der beiden Schaltungen aus Aufgabe 1. und 5. richtig zu simulieren. Stattdessen werden wir auf ein im Simulator vorgegebenes Bauteil zurückgreifen, das dieselbe Funktion aufweist: das D-FlipFlop. Sie finden es bei den \glqq Sequential Elements\grqq{}.\newline Bilden Sie die folgende Schaltung nach und prüfen Sie im \glqq TIMING DIAGRAM\grqq{}, dass das D-FlipFlop die Eigenschaft $out(n+1)=in(n)$ aufweist.
-        \begin{figure}[H]
-            \begin{center}
-                \includegraphics[scale=0.15]{bilder/flipflop.png}
-                \caption{Schaltung, um das Verhalten des D-FlipFlops zu untersuchen}
-            \end{center}
-        \end{figure}
-        
+        \item Der Simulator ist nicht mächtig genug, um das Verhalten der Kombination der beiden Schaltungen aus Aufgabe 1. und 5. richtig zu simulieren. Stattdessen werden wir auf ein im Simulator vorgegebenes Bauteil zurückgreifen, das dieselbe Funktion aufweist: das D-FlipFlop. Sie finden es bei den \glqq Sequential Elements\grqq{}.\newline Bilden Sie die folgende Schaltung nach und prüfen Sie im \glqq TIMING DIAGRAM\grqq{}, dass das D-FlipFlop die Eigenschaft \(out(n+1)=in(n)\) aufweist.
+              \begin{figure}[H]
+                  \begin{center}
+                      \includegraphics[scale=0.15]{bilder/flipflop.png}
+                      \caption{Schaltung, um das Verhalten des D-FlipFlops zu untersuchen}
+                  \end{center}
+              \end{figure}
+
     \end{enumerate}
 \end{ueb}
 
@@ -95,15 +95,15 @@ Als Erstes werden wir das D-FlipFlop so erweitern, dass es Daten über längere 
 \begin{definition}
     {Register}{}
     Ein Register ist eine getaktete logische Schaltung mit zwei Inputsignalen \emph{in} und \emph{write} und einem Outputsignal \emph{out}, wobei:
-    
-    $$ \mathrm{out}(n+1) = \left\{ \begin{array}{ll} 
-        \mathrm{out}(n)  &\text{, falls write}(n) = 0 \\
-        \mathrm{in}(n)  &\text{, falls write}(n) = 1. \\
-    \end{array} \right.
-    $$
-    
+
+    \[ \mathrm{out}(n+1) = \left\{ \begin{array}{ll}
+            \mathrm{out}(n) & \text{, falls write}(n) = 0  \\
+            \mathrm{in}(n)  & \text{, falls write}(n) = 1. \\
+        \end{array} \right.
+    \]
+
 \end{definition}
-Die Funktion eines Registers kann so beschrieben werden: Wenn das $write$-Signal aktiviert wird, wird das Inputsignal im Register gespeichert. Danach wird das Register diesen gespeicherten Wert ausgeben, und zwar so lange, bis der Inhalt des Registers durch erneutes Setzen des write-Signals überschrieben wird. 
+Die Funktion eines Registers kann so beschrieben werden: Wenn das \(write\)-Signal aktiviert wird, wird das Inputsignal im Register gespeichert. Danach wird das Register diesen gespeicherten Wert ausgeben, und zwar so lange, bis der Inhalt des Registers durch erneutes Setzen des write-Signals überschrieben wird.
 
 \begin{ueb}
     {Register}{register}
@@ -111,47 +111,47 @@ Die Funktion eines Registers kann so beschrieben werden: Wenn das $write$-Signal
 
     \begin{enumerate}
         \item Bauen Sie ein 1-Bit-Register mit den folgenden Schnittstellen:
-        \begin{figure}[H]
-            \begin{center}
-                \includegraphics[scale=0.2]{bilder/1Bit-Register-Interface.png}
-                \caption{Schnittstellen des 1-Bit-Registers}
-            \end{center}
-        \end{figure}
-                Verwenden Sie dazu die folgenden im Simulator verfügbaren Elemente:
-        \begin{itemize}
-            \item Drei Inputsignale  $in, write$ und $clk$ der Bandbreite 1. \emph{Beachten Sie}: Für die spätere Wiederverwendung des Registers ist erforderlich, dass Sie für das Clock-Signal nicht den Clock-Baustein des Simulators, sondern einen ganz gewöhnlichen 1-Bit-Input benutzen.
-            \item Ein 1-Bit-Outputsignal $out$.
-            \item Ein Multiplexer und ein D-FlipFlop.
-        \end{itemize}
-        
-        Tipp: Solange $write=0$ ist, muss der Output des D-FlipFlops wieder an dessen Input geleitet werden, um den gespeicherten Wert über mehrere Taktzyklen zu speichern. Nutzen Sie den Multiplexer, um zu steuern, ob das $in$-Signal oder das $out$-Signal an das D-FlipFlop weitergeleitet wird.
+              \begin{figure}[H]
+                  \begin{center}
+                      \includegraphics[scale=0.2]{bilder/1Bit-Register-Interface.png}
+                      \caption{Schnittstellen des 1-Bit-Registers}
+                  \end{center}
+              \end{figure}
+              Verwenden Sie dazu die folgenden im Simulator verfügbaren Elemente:
+              \begin{itemize}
+                  \item Drei Inputsignale  \(in, write\) und \(clk\) der Bandbreite 1. \emph{Beachten Sie}: Für die spätere Wiederverwendung des Registers ist erforderlich, dass Sie für das Clock-Signal nicht den Clock-Baustein des Simulators, sondern einen ganz gewöhnlichen 1-Bit-Input benutzen.
+                  \item Ein 1-Bit-Outputsignal \(out\).
+                  \item Ein Multiplexer und ein D-FlipFlop.
+              \end{itemize}
+
+              Tipp: Solange \(write=0\) ist, muss der Output des D-FlipFlops wieder an dessen Input geleitet werden, um den gespeicherten Wert über mehrere Taktzyklen zu speichern. Nutzen Sie den Multiplexer, um zu steuern, ob das \(in\)-Signal oder das \(out\)-Signal an das D-FlipFlop weitergeleitet wird.
         \item Erstellen Sie eine neue logische Schaltung mit dem Namen \glqq 16-Bit-Register\grqq{}. Diese soll genau gleich wie das 1-Bit-Register funktionieren, jedoch mit dem Unterschied, dass In- und Outputsignale die Bandbreite 16-Bit haben. Dazu benötigen Sie die folgenden Simulator-Bausteine:
-        \begin{itemize}
-            \item Zwei Inputsignale $clk, write$ der Bandbreite 1.
-            \item Je ein In- und ein Outputsignal $in=in[16], out=out[16]$ der Bandbreite 16.
-            \item Sechzehn 1-Bit-Register.
-            \item Zwei Splitter, mit denen Sie das Inputsignal der Bandbreite 16 in sechzehn Signale der Bandbreite 1 aufteilen können – und umkehrt. Bei der Verwendung des Splitters müssen Sie die Bandbreite des Eingangssignals angeben (16) und die gewünschte Aufteilung in sechzehn Signale der Bandbreite 1 (1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1).
-            
-            \begin{figure}[H]
-                \begin{center}
-                    \includegraphics[scale=0.3]{bilder/Splitter.png}
-                    \caption{Bauteil Splitter}
-                \end{center}
-            \end{figure}
-            Tipp: In den Eigenschaften des Splitters können Sie unter \glqq Direction\grqq{} wählen, in welche Richtung das Bauteil schaut.
-            
-        \end{itemize}
+              \begin{itemize}
+                  \item Zwei Inputsignale \(clk, write\) der Bandbreite 1.
+                  \item Je ein In- und ein Outputsignal \(in=in[16], out=out[16]\) der Bandbreite 16.
+                  \item Sechzehn 1-Bit-Register.
+                  \item Zwei Splitter, mit denen Sie das Inputsignal der Bandbreite 16 in sechzehn Signale der Bandbreite 1 aufteilen können – und umkehrt. Bei der Verwendung des Splitters müssen Sie die Bandbreite des Eingangssignals angeben (16) und die gewünschte Aufteilung in sechzehn Signale der Bandbreite 1 (1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1).
+
+                        \begin{figure}[H]
+                            \begin{center}
+                                \includegraphics[scale=0.3]{bilder/Splitter.png}
+                                \caption{Bauteil Splitter}
+                            \end{center}
+                        \end{figure}
+                        Tipp: In den Eigenschaften des Splitters können Sie unter \glqq Direction\grqq{} wählen, in welche Richtung das Bauteil schaut.
+
+              \end{itemize}
 
     \end{enumerate}
-    
+
 \end{ueb}
 
 Im nächsten Schritt werden wir mehrere Register zu einem adressierten Speicher kombinieren:
 \begin{definition}
     {Random Access Memory}{}
-    Ein \emph{Random Access Memory} oder kurz \emph{RAM} ist eine getaktete logische Schaltung mit drei Inputsignalen $in, address$ und $write$ und einem Outputsignal $out$. 
+    Ein \emph{Random Access Memory} oder kurz \emph{RAM} ist eine getaktete logische Schaltung mit drei Inputsignalen \(in, address\) und \(write\) und einem Outputsignal \(out\).
 
-    Der RAM besteht aus mehreren Registern, die über das $address$-Signal angesteuert werden können. Das Outputsignal $out$ gibt den Wert aus, der in dem durch die Adresse definierten Register gespeichert ist. Wenn $write$ auf 1 gesetzt ist, wird das Inputsignal in das Register gespeichert, das durch die Adresse definiert ist. 
+    Der RAM besteht aus mehreren Registern, die über das \(address\)-Signal angesteuert werden können. Das Outputsignal \(out\) gibt den Wert aus, der in dem durch die Adresse definierten Register gespeichert ist. Wenn \(write\) auf 1 gesetzt ist, wird das Inputsignal in das Register gespeichert, das durch die Adresse definiert ist.
 
 \end{definition}
 
@@ -166,16 +166,16 @@ Zur besseren Vorstellung betrachten wir als Beispiel den groben Aufbau eines RAM
 \end{figure}
 
 
-Damit die vier Register im Beispiel über das $address$-Signal angesteuert werden können, muss dieses die Bandbreite 2 aufweisen. Umgekehrt bestimmt die Bandbreite des Address-Signals die maximale Anzahl Register, die in dem RAM untergebracht werden können: Bei einer Adresse der Länge $k$ können höchstens $2^k$ Register angesteuert werden.
+Damit die vier Register im Beispiel über das \(address\)-Signal angesteuert werden können, muss dieses die Bandbreite 2 aufweisen. Umgekehrt bestimmt die Bandbreite des Address-Signals die maximale Anzahl Register, die in dem RAM untergebracht werden können: Bei einer Adresse der Länge \(k\) können höchstens \(2^k\) Register angesteuert werden.
 
 \begin{ueb}
     {RAM}{ram}
     Bilden Sie alle Schaltungen in dieser Übung innerhalb des Projekts \glqq Speicher\grqq{}, in welchem Sie schon die Register implementiert haben.
     \begin{enumerate}
         \item Bilden Sie eine logische Schaltung \glqq RAM8\grqq{}, die einen adressierten Speicher mit acht 16-Bit-Registern realisiert. \newline
-        Tipp: Das Inputsignal kann gleichzeitig an alle Register weitergeleitet werden. Nutzen Sie das $address$-Signal zusammen mit Multiplexer und Demultiplexer mit Steuersignal der Breite 3, um zu steuern, welchem Register das $write$-Signal übermittelt und welches Outputsignal ausgegeben wird.
+              Tipp: Das Inputsignal kann gleichzeitig an alle Register weitergeleitet werden. Nutzen Sie das \(address\)-Signal zusammen mit Multiplexer und Demultiplexer mit Steuersignal der Breite 3, um zu steuern, welchem Register das \(write\)-Signal übermittelt und welches Outputsignal ausgegeben wird.
         \item Kombinieren Sie nun acht RAM8-Bausteine, um einen \glqq RAM64\grqq{} mit 64 Speicherplätzen zu bauen. \newline
-        Tipp: Mit dem Splitter können Sie das 6-Bit-Adress-Signal in zwei 3-Bit-Signale aufteilen. Mit den drei höherwertigen Bits können Sie dann auswählen, welcher der acht RAM8 angesprochen wird. Die drei niedrigstwertigen Bits definieren hingegen, welches Register innerhalb des gewählten RAM8-Bausteins angesteuert wird.
+              Tipp: Mit dem Splitter können Sie das 6-Bit-Adress-Signal in zwei 3-Bit-Signale aufteilen. Mit den drei höherwertigen Bits können Sie dann auswählen, welcher der acht RAM8 angesprochen wird. Die drei niedrigstwertigen Bits definieren hingegen, welches Register innerhalb des gewählten RAM8-Bausteins angesteuert wird.
     \end{enumerate}
 \end{ueb}
 
@@ -183,51 +183,50 @@ Zum Schluss des Kapitels bauen wir zwei weitere Bauteile, die innerhalb eines Re
 
 \begin{definition}
     {Programmzähler}{}
-    Der \emph{Programmzähler} ist eine getaktete logische Schaltung mit zwei 1-Bit-Inputsignalen $write$ und $reset$ und je einem 16-Bit-In- beziehungsweise Outputsignal $in[16]$ und $out[16]$, wobei für den Output nach $n+1$ Taktzyklen ($n\ge0$) gilt:
-    $$
-    out(n+1) = \left\{ \begin{array}{ll}
-        0               & \text{, falls }reset=1 \\
-        in(n) & \text{, falls }write=1 \\
-        out(n)+1 & \text{, falls } reset=write=0.
-        
-    \end{array}\right.
-    $$
+    Der \emph{Programmzähler} ist eine getaktete logische Schaltung mit zwei 1-Bit-Inputsignalen \(write\) und \(reset\) und je einem 16-Bit-In- beziehungsweise Outputsignal \(in[16]\) und \(out[16]\), wobei für den Output nach \(n+1\) Taktzyklen (\(n\ge0\)) gilt:
+    \[
+        out(n+1) = \left\{ \begin{array}{ll}
+            0        & \text{, falls }reset=1         \\
+            in(n)    & \text{, falls }write=1         \\
+            out(n)+1 & \text{, falls } reset=write=0.
+        \end{array}\right.
+    \]
 \end{definition}
 
-Die Aufgabe des Programmzählers im Computer wird darin bestehen, Buch darüber zu führen, welcher Befehl des Programms als nächster durchgeführt werden soll. In vielen Situationen werden die Befehle der Reihe nach abgearbeitet. In diesen Fällen haben die beiden Inputsignale $reset$ und $write$ den Wert $0$ und der im Befehlszähler gespeicherte Wert wird mit jedem Taktschritt um eins erhöht.
+Die Aufgabe des Programmzählers im Computer wird darin bestehen, Buch darüber zu führen, welcher Befehl des Programms als nächster durchgeführt werden soll. In vielen Situationen werden die Befehle der Reihe nach abgearbeitet. In diesen Fällen haben die beiden Inputsignale \(reset\) und \(write\) den Wert \(0\) und der im Befehlszähler gespeicherte Wert wird mit jedem Taktschritt um eins erhöht.
 
-Kommt im Programm aber zum Beispiel eine Schleife vor oder wird eine Funktion aufgerufen, springt der Computer jeweils zu einer bestimmten Stelle im Programmcode. Einige Programmiersprachen kennen dafür den Befehl \glqq goto\grqq{} oder \glqq jmp\grqq{}, mit dem man zu einem bestimmten Befehl springen kann. In diesem Fall wird $write =1$ gesetzt und der Inputwert $in[16]$ gibt die Stelle an, an welche der Zähler springen soll.
+Kommt im Programm aber zum Beispiel eine Schleife vor oder wird eine Funktion aufgerufen, springt der Computer jeweils zu einer bestimmten Stelle im Programmcode. Einige Programmiersprachen kennen dafür den Befehl \glqq goto\grqq{} oder \glqq jmp\grqq{}, mit dem man zu einem bestimmten Befehl springen kann. In diesem Fall wird \(write =1\) gesetzt und der Inputwert \(in[16]\) gibt die Stelle an, an welche der Zähler springen soll.
 
-Schliesslich besitzt der Programmzähler auch einen $reset$-Befehl, womit der Zähler auf null zurück"-gesetzt werden kann. In unserem Computer wird dieser Befehl so etwas wie einen Neustart des Computers bewirken.
+Schliesslich besitzt der Programmzähler auch einen \(reset\)-Befehl, womit der Zähler auf null zurück"-gesetzt werden kann. In unserem Computer wird dieser Befehl so etwas wie einen Neustart des Computers bewirken.
 
 \begin{ueb}
     {Programmzähler}{pc}
     Bauen Sie im Simulator einen Programmzähler. Nutzen Sie dabei auch den Addierer, der im Simulator unter \glqq Misc\grqq{} zur Verfügung steht.
 \end{ueb}
 
-Wenn wir an eine While-Schleife wie \glqq while index $< 0$ do \dots\grqq{} denken, dann wird sofort klar, dass der Programmzähler häufig nur unter gewissen Bedingungen einen Sprung machen soll. Für unseren Computer werden wir dafür ein Bauteil entwerfen, das einen Input $comp$  (das Resultat einer ALU-Berechnung) auf drei Bedingungen prüft ($comp<0, comp=0, comp>0$) und je nachdem den Befehl für einen Sprung ausgibt.
+Wenn wir an eine While-Schleife wie \glqq while index \(< 0\) do \dots\grqq{} denken, dann wird sofort klar, dass der Programmzähler häufig nur unter gewissen Bedingungen einen Sprung machen soll. Für unseren Computer werden wir dafür ein Bauteil entwerfen, das einen Input \(comp\)  (das Resultat einer ALU-Berechnung) auf drei Bedingungen prüft (\(comp<0, comp=0, comp>0\)) und je nachdem den Befehl für einen Sprung ausgibt.
 
-Dieses Bauteil nennen wir \emph{Jumper} und wir verstehen darunter eine logische Schaltung mit einem 16-Bit-Inputsignal $comp[16]$, einem 3-Bit-Inputsignal $j[3]$ und einem 1-Bit-Outputsignal $jmp$, wobei 
+Dieses Bauteil nennen wir \emph{Jumper} und wir verstehen darunter eine logische Schaltung mit einem 16-Bit-Inputsignal \(comp[16]\), einem 3-Bit-Inputsignal \(j[3]\) und einem 1-Bit-Outputsignal \(jmp\), wobei
 \begin{center}
-   \begin{tabular}{c||l}
-       $j$ & $jmp$ \\
-       \hline
-       000 & 0 \\
-       001 & 1, falls $comp >0$\\
-       010 & 1, falls $comp =0$\\
-       011 & 1, falls $comp\ge 0$\\
-       100 & 1, falls $comp <0$\\
-       101 & 1, falls $comp \neq0$\\
-       110 & 1, falls $comp \le0$ \\
-       111 & 1
-   \end{tabular}
+    \begin{tabular}{c||l}
+        \(j\) & \(jmp\)                 \\
+        \hline
+        000   & 0                       \\
+        001   & 1, falls \(comp >0\)    \\
+        010   & 1, falls \(comp =0\)    \\
+        011   & 1, falls \(comp\ge 0\)  \\
+        100   & 1, falls \(comp <0\)    \\
+        101   & 1, falls \(comp \neq0\) \\
+        110   & 1, falls \(comp \le0\)  \\
+        111   & 1
+    \end{tabular}
 \end{center}
-ist. In allen anderen Fällen soll jmp $=0$ gesetzt werden.
+ist. In allen anderen Fällen soll jmp \(=0\) gesetzt werden.
 
- 
+
 \begin{ueb}
     {Jumper}{Jumper}
-    Bauen Sie im Simulator einen Jumper. Verwenden Sie die im Simulator verfügbaren Splitter, um das $j[3]$-Signal aufzuteilen und das Vorzeichen von $comp$ zu ermitteln.
+    Bauen Sie im Simulator einen Jumper. Verwenden Sie die im Simulator verfügbaren Splitter, um das \(j[3]\)-Signal aufzuteilen und das Vorzeichen von \(comp\) zu ermitteln.
 \end{ueb}
 
 \begin{zsf}
@@ -237,10 +236,10 @@ ist. In allen anderen Fällen soll jmp $=0$ gesetzt werden.
         \item Ein D-Latch kann ein Signal über einen halben Taktzyklus speichern.
         \item Ein D-FlipFlop kann ein Signal über einen ganzen Taktzyklus erhalten.
         \item Ein Register ist eine Speicherzelle, die ein Signal so lange konservieren kann, bis es überschrieben wird.
-        \item Ein RAM besteht aus mehreren Registern, die über ein Adresssignal angesprochen werden können. 
+        \item Ein RAM besteht aus mehreren Registern, die über ein Adresssignal angesprochen werden können.
     \end{itemize}
 
-    
+
 \end{zsf}
 
 
