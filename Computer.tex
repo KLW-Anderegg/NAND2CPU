@@ -21,14 +21,14 @@ Der Computer, den wir in diesem Kapitel bauen werden, besteht im Wesentlichen au
         \caption{Aufbau und Hauptkomponenten des Computers}
         \label{Architektur}
     \end{center}
-    
+
 \end{figure}
 
 \begin{definition}
     {}{}
     Diesen Aufbau mit der Trennung von Daten- und Befehlsspeicher nennt man eine \emph{Harvard-Architektur}. Der Hauptvorteil dieses Aufbaus besteht darin, dass Befehle und Daten gleichzeitig in die CPU geladen werden können. Das macht den inneren Aufbau der CPU schlanker und übersichtlicher.
 
-Auf der anderen Seite ist die strikte Trennung von Daten und Befehlen natürlich auch einschränkend. Neben der unflexiblen Handhabung von Speicherplatz liegt ein grosser Nachteil darin, dass die CPU keine neuen Befehle in den Speicher schreiben kann. Aus diesem Grund verwenden die meisten Computer heute die sogenannte \emph{Von-Neumann-Architektur}, bei welcher Daten und Befehle im gleichen Speicher abgelegt werden.
+    Auf der anderen Seite ist die strikte Trennung von Daten und Befehlen natürlich auch einschränkend. Neben der unflexiblen Handhabung von Speicherplatz liegt ein grosser Nachteil darin, dass die CPU keine neuen Befehle in den Speicher schreiben kann. Aus diesem Grund verwenden die meisten Computer heute die sogenannte \emph{Von-Neumann-Architektur}, bei welcher Daten und Befehle im gleichen Speicher abgelegt werden.
 
 
 
@@ -38,19 +38,19 @@ Die angesprochenen Nachteile der Harvard-Architektur werden wir im Rahmen unsere
 Werfen wir nun einen Blick auf die einzelnen Komponenten und deren Funktion.
 
 
-Der \emph{Datenspeicher} ist ein gewöhnlicher RAM-Baustein, wie Sie ihn im Kapitel 4 konstruiert haben. Der Hauptprozessor kann Daten im Datenspeicher lesen und schreiben. Der Einfachheit halber werden wir sowohl für die einzelnen Register im Speicher wie auch für das Adress-Signal eine Bandbreite von 16-Bits verwenden. Der Datenspeicher wird somit insgesamt $2^{16} = 64$k Speicherplätze à 16-Bit umfassen, was insgesamt eine Speicherkapazität von 128 kByte bedeutet. 
+Der \emph{Datenspeicher} ist ein gewöhnlicher RAM-Baustein, wie Sie ihn im Kapitel 4 konstruiert haben. Der Hauptprozessor kann Daten im Datenspeicher lesen und schreiben. Der Einfachheit halber werden wir sowohl für die einzelnen Register im Speicher wie auch für das Adress-Signal eine Bandbreite von 16-Bits verwenden. Der Datenspeicher wird somit insgesamt \(2^{16} = 64\)k Speicherplätze à 16-Bit umfassen, was insgesamt eine Speicherkapazität von 128 kByte bedeutet.
 
 
 Für den \emph{Befehlsspeicher} werden wir auch einen RAM-Baustein mit der gleichen Speicherkapazität wie des Datenspeichers verwenden. Im Unterschied zum Datenspeicher können die Inhalte des Befehlsspeichers von der CPU zwar gelesen, aber nicht beschrieben werden. Jeder Befehl, der im Befehlsspeicher abgelegt ist, besteht aus einem 16-Bit-Signal.
 
 
-Der \emph{Hauptprozessor} besteht im Wesentlichen aus der arithmetisch-logischen Einheit zusammen mit zwei 16-Bit-Registern, die wir mit $A=A[16]$ (für Adresse) und $D=D[16]$ (für Daten) bezeichnen, und einem 16-Bit-Programmzähler. Grob gesagt sorgt der Hauptprozessor dafür, dass die ALU die im aktuellen Befehl definierte Operation ausführt, wobei die Signale in den beiden Registern oder im Datenspeicher als Input dienen. Der Programmzähler führt Buch darüber, welcher Befehl aus dem Befehlsspeicher als Nächstes ausgeführt werden muss.
+Der \emph{Hauptprozessor} besteht im Wesentlichen aus der arithmetisch-logischen Einheit zusammen mit zwei 16-Bit-Registern, die wir mit \(A=A[16]\) (für Adresse) und \(D=D[16]\) (für Daten) bezeichnen, und einem 16-Bit-Programmzähler. Grob gesagt sorgt der Hauptprozessor dafür, dass die ALU die im aktuellen Befehl definierte Operation ausführt, wobei die Signale in den beiden Registern oder im Datenspeicher als Input dienen. Der Programmzähler führt Buch darüber, welcher Befehl aus dem Befehlsspeicher als Nächstes ausgeführt werden muss.
 
 
 Zusätzlich zu diesen drei inneren Komponenten verfügt der Computer ausserdem über ein \emph{Reset-Inputsignal}. Dieses kann man sich wie eine Art Neustart-Knopf vorstellen, der dem Computer das Signal gibt, die Berechnung von vorne zu beginnen.
 
 
-Wie wird nun ein Programm auf dem Computer ausgeführt? Alles beginnt mit einem Wechsel des Reset-Signals von 1 auf 0. Dann beginnt der Computer damit, dass er den Befehl im Speicherplatz mit der Adresse $0_{16}$ des Befehlsspeichers der CPU übergibt. Jeder Befehl besteht aus einem 16-Bit-Signal. Darin codiert ist die Information, aus welcher Quelle Signale an die ALU gereicht werden, welche Operation die ALU ausführen und wo das Resultat abgelegt werden soll. Typische Befehle können die folgende Bedeutung haben: \glqq Schreibe die Zahl 42 ins Register $A$\grqq{} oder \glqq Bilde die Summe aus den Zahlen, die im Register $A$ und $D$ gespeichert sind, und schreibe das Resultat ins Register $D$\grqq{} oder \glqq Schreibe den Inhalt von Register $D$ in den Datenspeicher an die Adresse, die im Register $A$ gespeichert ist\grqq{}. Nachdem der Befehl ausgeführt wurde, wird der Programmzähler in der Regel um eins erhört, wodurch der nächste Befehl aus dem Befehlsspeicher an die CPU übergeben wird.
+Wie wird nun ein Programm auf dem Computer ausgeführt? Alles beginnt mit einem Wechsel des Reset-Signals von 1 auf 0. Dann beginnt der Computer damit, dass er den Befehl im Speicherplatz mit der Adresse \(0_{16}\) des Befehlsspeichers der CPU übergibt. Jeder Befehl besteht aus einem 16-Bit-Signal. Darin codiert ist die Information, aus welcher Quelle Signale an die ALU gereicht werden, welche Operation die ALU ausführen und wo das Resultat abgelegt werden soll. Typische Befehle können die folgende Bedeutung haben: \glqq Schreibe die Zahl 42 ins Register \(A\)\grqq{} oder \glqq Bilde die Summe aus den Zahlen, die im Register \(A\) und \(D\) gespeichert sind, und schreibe das Resultat ins Register \(D\)\grqq{} oder \glqq Schreibe den Inhalt von Register \(D\) in den Datenspeicher an die Adresse, die im Register \(A\) gespeichert ist\grqq{}. Nachdem der Befehl ausgeführt wurde, wird der Programmzähler in der Regel um eins erhört, wodurch der nächste Befehl aus dem Befehlsspeicher an die CPU übergeben wird.
 
 Im Hinblick auf die Implementation des Computers im Simulator müssen wir uns über Daten- und Befehlsspeicher keine Sorgen machen. Hierfür können wir die bereits entwickelten Speicherbausteine verwenden. Der innere Aufbau der CPU ist jedoch komplexer. Zoomen wir also hinein!
 
@@ -64,32 +64,32 @@ Im Hinblick auf die Implementation des Computers im Simulator müssen wir uns ü
 Die Abbildung \ref{CPUAufbau} zeigt den inneren Aufbau des Hauptprozessors. Für eine bessere Übersicht über die wichtigsten Komponenten wurden in der Abbildung einige Verbindungen weggelassen.
 
 
-Ganz links in der Abbildung sind die drei Inputsignale des Hauptprozessors zu sehen. Das sind zum einen der 16-Bit-Befehl aus dem Befehlsspeicher, zum anderen der Inhalt $M(A)$ der Speicherzelle mit der Adresse $A$ im Datenspeicher und schliesslich auch das Resetsignal. Der Befehl wird zuerst an den Befehlsdecodierer geleitet. Hier wird das 16-Bit-Signal interpretiert und in seine Komponenten aufgeteilt. Diese Befehlsteile werden dann an die weiteren Komponenten der CPU verteilt.
+Ganz links in der Abbildung sind die drei Inputsignale des Hauptprozessors zu sehen. Das sind zum einen der 16-Bit-Befehl aus dem Befehlsspeicher, zum anderen der Inhalt \(M(A)\) der Speicherzelle mit der Adresse \(A\) im Datenspeicher und schliesslich auch das Resetsignal. Der Befehl wird zuerst an den Befehlsdecodierer geleitet. Hier wird das 16-Bit-Signal interpretiert und in seine Komponenten aufgeteilt. Diese Befehlsteile werden dann an die weiteren Komponenten der CPU verteilt.
 
 
-Der Prozessor verfügt ausserdem über zwei 16-Bit-Register, die wir $A$ und $D$ nennen. Häufig werden wir diese Register so verwenden, dass der Inhalt von Register $D$ als Daten interpretiert wird und jener von $A$ als Adresse im Daten- oder Befehlsspeicher. %Es gibt aber auch andere Arten, wie die Inhalte der Register verwendet werden können (mehr dazu später).
+Der Prozessor verfügt ausserdem über zwei 16-Bit-Register, die wir \(A\) und \(D\) nennen. Häufig werden wir diese Register so verwenden, dass der Inhalt von Register \(D\) als Daten interpretiert wird und jener von \(A\) als Adresse im Daten- oder Befehlsspeicher. %Es gibt aber auch andere Arten, wie die Inhalte der Register verwendet werden können (mehr dazu später).
 
 
-Die ALU spielt im Hauptprozessor eine wichtige Rolle. Sie verarbeitet gemäss dem aktuellen Befehl die Daten aus den Registern oder aus dem Datenspeicher. Der Output der ALU wird an verschiedenen Stellen weitergeleitet: an die beiden Register $A$ und $D$, an den Datenspeicher und an den Jumper.
+Die ALU spielt im Hauptprozessor eine wichtige Rolle. Sie verarbeitet gemäss dem aktuellen Befehl die Daten aus den Registern oder aus dem Datenspeicher. Der Output der ALU wird an verschiedenen Stellen weitergeleitet: an die beiden Register \(A\) und \(D\), an den Datenspeicher und an den Jumper.
 
 
-Die beiden Bauteile unten rechts in der Übersicht definieren schliesslich, welcher Befehl aus dem Befehlsspeicher als Nächstes durchgeführt werden soll. Häufig wird der Programmzähler bloss um eins erhöht, wodurch die Befehle im Befehlsspeicher der Reihe nach ausgeführt werden. Unter gewissen Umständen – zum Beispiel, wenn das Programm eine Schleife beinhaltet – kann der Zähler jedoch zu der im Register $A$ definierten Adresse springen. Ob ein Sprung vollzogen werden soll, wird im Bauteil \glqq Jumper\grqq{} ermittelt, das Sie in Übung \ref{uebng:Jumper} bereits gebaut haben. Dieses prüft, ob der Output der ALU die Sprungvoraussetzungen erfüllt, die im aktuellen Befehl vorgegeben werden.
+Die beiden Bauteile unten rechts in der Übersicht definieren schliesslich, welcher Befehl aus dem Befehlsspeicher als Nächstes durchgeführt werden soll. Häufig wird der Programmzähler bloss um eins erhöht, wodurch die Befehle im Befehlsspeicher der Reihe nach ausgeführt werden. Unter gewissen Umständen – zum Beispiel, wenn das Programm eine Schleife beinhaltet – kann der Zähler jedoch zu der im Register \(A\) definierten Adresse springen. Ob ein Sprung vollzogen werden soll, wird im Bauteil \glqq Jumper\grqq{} ermittelt, das Sie in Übung \ref{uebng:Jumper} bereits gebaut haben. Dieses prüft, ob der Output der ALU die Sprungvoraussetzungen erfüllt, die im aktuellen Befehl vorgegeben werden.
 
 ALU, Register, Jumper und den Programmzähler haben wir alle schon in den vorangegangenen Kapiteln entwickelt. Für den Bau des Hauptprozessors benötigen wir noch den Befehlsdecodierer. Wir zoomen also noch eine Stufe weiter hinein\ldots
 
- \subsection{Die 16-Bit-Befehle und der Befehlsdecodierer}
+\subsection{Die 16-Bit-Befehle und der Befehlsdecodierer}
 
- Bevor wir den inneren Aufbau des Befehlsdecodierers angehen können, müssen wir klären, wie die 16-Bit-Befehle aufgebaut sind und wie unser Computer diese interpretieren soll. Wir müssen im Grunde also eine gemeinsame Sprache zwischen uns und dem Computer festlegen – die sogenannte \emph{Maschinensprache}. Dabei müssen wir berücksichtigen, dass der Computer bloss 16-Bit-\glqq Wörter\grqq{} verstehen kann. Ein konkretes Beispiel wäre der Befehl $1111010000010000$. Laut der Definition der Sprache, die wir unten vorstellen werden, bedeutet dieser Befehl etwa:  \glqq Bilde die Summe aus den Zahlen, die im Register $A$ und $D$ gespeichert sind, und schreibe das Resultat ins Register $D$\grqq{}. 
+Bevor wir den inneren Aufbau des Befehlsdecodierers angehen können, müssen wir klären, wie die 16-Bit-Befehle aufgebaut sind und wie unser Computer diese interpretieren soll. Wir müssen im Grunde also eine gemeinsame Sprache zwischen uns und dem Computer festlegen – die sogenannte \emph{Maschinensprache}. Dabei müssen wir berücksichtigen, dass der Computer bloss 16-Bit-\glqq Wörter\grqq{} verstehen kann. Ein konkretes Beispiel wäre der Befehl \(1111010000010000\). Laut der Definition der Sprache, die wir unten vorstellen werden, bedeutet dieser Befehl etwa:  \glqq Bilde die Summe aus den Zahlen, die im Register \(A\) und \(D\) gespeichert sind, und schreibe das Resultat ins Register \(D\)\grqq{}.
 
- \begin{definition}
+\begin{definition}
     {Maschinensprache und Befehlssatz}{}
     Die Menge der Befehle, die von einer CPU ausgeführt werden können, nennt man den \emph{Befehlssatz} des Prozessors. Diese Befehle werden als Binärcode – in der sogenannten \emph{Maschinensprache} – durch die CPU gelesen und verarbeitet.
- \end{definition}
+\end{definition}
 
 %  Mit Befehlen der Länge 16-Bit könnte man insgesamt 65536 unterschiedliche Befehle definieren. Wir werden jedoch nur einen Bruchteil aller Möglichkeiten einsetzen. Die Menge aller Wörter in Maschinensprache, die einen Befehl codieren, nennt man den \emph{Befehlssatz} des Prozessors.  
 
- 
-Offensichtlich sind Hardware, Befehlssatz und Maschinensprache stark voneinander abhängig. Der Befehlssatz wird nur Befehle enthalten, die von der CPU innerhalb eines Taktzyklus ausgeführt werden können. Ausserdem wird bei vielen Befehlen ein Teil des 16-Bit-Codes aus den fünf Kontrollbits für die ALU bestehen. 
+
+Offensichtlich sind Hardware, Befehlssatz und Maschinensprache stark voneinander abhängig. Der Befehlssatz wird nur Befehle enthalten, die von der CPU innerhalb eines Taktzyklus ausgeführt werden können. Ausserdem wird bei vielen Befehlen ein Teil des 16-Bit-Codes aus den fünf Kontrollbits für die ALU bestehen.
 
 Für den Befehlsdecodierer ist der letzte Punkt besonders wichtig. In dieser Schaltung sollen die Befehle in deren Bestandteile aufgetrennt und an die richtigen Stellen geleitet werden. Dessen Aufbau und Verknüpfung mit den anderen Elementen des Hauptprozessors wird dann sicherstellen, dass der Computer die Befehle gemäss deren  Bedeutung in der Maschinensprache korrekt umsetzt.
 
@@ -102,89 +102,88 @@ Für den Befehlsdecodierer ist der letzte Punkt besonders wichtig. In dieser Sch
 %     \end{center}
 %  \end{figure*}
 
- Grundsätzlich werden wir zwei Befehlsarten unterscheiden. Einen 16-Bit-Befehl, der mit einer $0$ beginnt, nennen wir $\alpha$-Befehl. Dieser dient dazu, eine Konstante (häufig eine Adresse des Datenspeichers) in das $A$-Register zu schreiben.
+Grundsätzlich werden wir zwei Befehlsarten unterscheiden. Einen 16-Bit-Befehl, der mit einer \(0\) beginnt, nennen wir \(\alpha\)-Befehl. Dieser dient dazu, eine Konstante (häufig eine Adresse des Datenspeichers) in das \(A\)-Register zu schreiben.
 
- Beginnt der 16-Bit-Befehl mit einer $1$, sprechen wir hingegen von einem $\beta$-Befehl. Diese Befehle codieren meistens eine Berechnung, die von der ALU durchgeführt werden soll. 
- 
- \subsubsection[Alpha-Befehle]{$\alpha$-Befehle}
- Ein $\alpha$-Befehl hat in der Maschinensprache unserer CPU die Form
- $$0xxxxxxxxxxxxxxx.$$
- Bei einem solchen Befehl soll der Hauptprozessor das gesamte 16-Bit-Signal (samt der führenden $0$) in das $A$-Register speichern.
- 
- Die Aufgabe des Befehlsdecodierers ist es, bei einem $\alpha$-Befehl das Outputsignal $is\alpha$ auf 1 zu setzen und das 16-Bit-Eingangssignal an den Output $\alpha$-Befehl[16] weiterzuleiten. Alle anderen Out\-put\-sig\-na\-le sollen auf $0$ gesetzt werden.
+Beginnt der 16-Bit-Befehl mit einer \(1\), sprechen wir hingegen von einem \(\beta\)-Befehl. Diese Befehle codieren meistens eine Berechnung, die von der ALU durchgeführt werden soll.
 
- \begin{ueb}
-    {Decodierung der $\alpha$-Befehle}{decoderEntwurf}
+\subsubsection[Alpha-Befehle]{\(\alpha\)-Befehle}
+Ein \(\alpha\)-Befehl hat in der Maschinensprache unserer CPU die Form
+\[0xxxxxxxxxxxxxxx.\]
+Bei einem solchen Befehl soll der Hauptprozessor das gesamte 16-Bit-Signal (samt der führenden \(0\)) in das \(A\)-Register speichern.
+
+Die Aufgabe des Befehlsdecodierers ist es, bei einem \(\alpha\)-Befehl das Outputsignal \(is\alpha\) auf 1 zu setzen und das 16-Bit-Eingangssignal an den Output \(\alpha\)-Befehl[16] weiterzuleiten. Alle anderen Out\-put\-sig\-na\-le sollen auf \(0\) gesetzt werden.
+
+\begin{ueb}
+    {Decodierung der \(\alpha\)-Befehle}{decoderEntwurf}
     Starten Sie im Simulator ein neues Projekt mit dem Namen \glqq Computer\grqq{}.
-    Fertigen Sie darin einen ersten Entwurf für den Befehlsdecodierer mit einem 16-Bit-Inputsignal $Befehl$ und zwei Outputsignalen $is\alpha$ (1-Bit) und $\alpha$-$Befehl$ (16-Bit).
+    Fertigen Sie darin einen ersten Entwurf für den Befehlsdecodierer mit einem 16-Bit-Inputsignal \(Befehl\) und zwei Outputsignalen \(is\alpha\) (1-Bit) und \(\alpha\)-\(Befehl\) (16-Bit).
     \begin{figure}[H]
         \begin{center}
             \includegraphics[width=\textwidth]{bilder/DecoderEntwurfAPI.png}
             \caption{Schnittstellen des Entwurfs des Befehlsdecodierers}
         \end{center}
     \end{figure}
-        
 
 
 
-    Falls es sich beim eingehenden Befehl um einen $\alpha$-Befehl handelt, soll $is\alpha=1$ und $\alpha$-$Befehl = Befehl$ gesetzt werden. Andernfalls sollen beide Outputsignale $0$ sein.
- \end{ueb}
 
- \subsubsection[Beta-Befehle]{$\beta$-Befehle}
- Beginnt der 16-Bit-Befehl mit einer 1, so handelt es sich um einen $\beta$-Befehl. Bei dieser Art Befehl soll die ALU eine Berechnung durchführen. Die Bits im Befehl definieren, aus welcher Quelle die Signale an die ALU weitergeleitet werden, welche Operation durchgeführt wird, wo das Resultat gespeichert wird und unter welchen Bedingungen der Programmzähler neu gesetzt wird. Der Aufbau eines $\beta$-Befehls ist wie folgt:
+    Falls es sich beim eingehenden Befehl um einen \(\alpha\)-Befehl handelt, soll \(is\alpha=1\) und \(\alpha\)-\(Befehl = Befehl\) gesetzt werden. Andernfalls sollen beide Outputsignale \(0\) sein.
+\end{ueb}
 
- $$ 1\,  111\, s\, ccccc\, zzz\, jjj.$$
+\subsubsection[Beta-Befehle]{\(\beta\)-Befehle}
+Beginnt der 16-Bit-Befehl mit einer 1, so handelt es sich um einen \(\beta\)-Befehl. Bei dieser Art Befehl soll die ALU eine Berechnung durchführen. Die Bits im Befehl definieren, aus welcher Quelle die Signale an die ALU weitergeleitet werden, welche Operation durchgeführt wird, wo das Resultat gespeichert wird und unter welchen Bedingungen der Programmzähler neu gesetzt wird. Der Aufbau eines \(\beta\)-Befehls ist wie folgt:
 
- Das erste Bit ganz links identifiziert den Befehl als $\beta$-Befehl. Die darauffolgenden drei Bits werden nicht verwendet. Der Übersicht halber legen wir fest, dass sie im Falle eines $\beta$-Befehls immer 1 betragen.
+\[ 1\,  111\, s\, ccccc\, zzz\, jjj.\]
 
- Das fünfte Bit von links bezeichnen wir mit $s$ für Quelle (source). Mit diesem Bit legen wir fest, welche Signale von der ALU verarbeitet werden sollen. Betrachten Sie nochmals die Abbildung \ref{CPUAufbau}. Der Input $a$ der ALU ist stets das Signal, das im Register $D$ gespeichert ist. Das Signal für den Input $b$ der ALU kann aber aus Register $A$ stammen oder aus der Speicherzelle im Datenspeicher an der Addresse $A$ (Signal $M(A)$). Wenn im Befehl das $s$-Bit gesetzt ist, wird $M(A)$ verarbeitet, andernfalls $A$.
+Das erste Bit ganz links identifiziert den Befehl als \(\beta\)-Befehl. Die darauffolgenden drei Bits werden nicht verwendet. Der Übersicht halber legen wir fest, dass sie im Falle eines \(\beta\)-Befehls immer 1 betragen.
 
- Die nächsten 5 Bits (mit $c$ für computation bezeichnet) definieren die Operation, die von der ALU durchgeführt werden soll (vgl. Tabelle in Übung \ref{uebng:ALU}):
- $$ccccc = u, op_1, op_0, za, sw.$$
- 
+Das fünfte Bit von links bezeichnen wir mit \(s\) für Quelle (source). Mit diesem Bit legen wir fest, welche Signale von der ALU verarbeitet werden sollen. Betrachten Sie nochmals die Abbildung \ref{CPUAufbau}. Der Input \(a\) der ALU ist stets das Signal, das im Register \(D\) gespeichert ist. Das Signal für den Input \(b\) der ALU kann aber aus Register \(A\) stammen oder aus der Speicherzelle im Datenspeicher an der Addresse \(A\) (Signal \(M(A)\)). Wenn im Befehl das \(s\)-Bit gesetzt ist, wird \(M(A)\) verarbeitet, andernfalls \(A\).
 
- Die hinteren sechs Bits des Befehls codieren, was nach der ALU-Berechnung geschehen soll.
- 
- Mit den  drei Bits $zzz$ legt man fest, an welchen Stellen das Resultat gespeichert wird. Ist das erste $z$-Bit gesetzt, wird der Output der ALU ins Register $A$ geschrieben. Das zweite $z$-Bit legt fest, ob das Resultat in Register $D$ gespeichert wird, und das dritte, ob es im Datenspeicher an der in Register A angegebenen Adresse abgelegt wird. Es sind auch Kombinationen möglich: Bei $zzz=101$ wird die Berechnung sowohl im Datenspeicher $M(A)$ als auch in Register $A$ gespeichert.
+Die nächsten 5 Bits (mit \(c\) für computation bezeichnet) definieren die Operation, die von der ALU durchgeführt werden soll (vgl. Tabelle in Übung \ref{uebng:ALU}):
+\[ccccc = u, op_1, op_0, za, sw.\]
 
- \begin{center}
+
+Die hinteren sechs Bits des Befehls codieren, was nach der ALU-Berechnung geschehen soll.
+
+Mit den  drei Bits \(zzz\) legt man fest, an welchen Stellen das Resultat gespeichert wird. Ist das erste \(z\)-Bit gesetzt, wird der Output der ALU ins Register \(A\) geschrieben. Das zweite \(z\)-Bit legt fest, ob das Resultat in Register \(D\) gespeichert wird, und das dritte, ob es im Datenspeicher an der in Register A angegebenen Adresse abgelegt wird. Es sind auch Kombinationen möglich: Bei \(zzz=101\) wird die Berechnung sowohl im Datenspeicher \(M(A)\) als auch in Register \(A\) gespeichert.
+
+\begin{center}
     \begin{tabular}{c||c|c|c}
-        $zzz$ & write A & write D & write M \\ \hline
-        000 & 0 & 0 & 0 \\
-        001 & 0 & 0 & 1 \\
-        010 & 0 & 1 & 0 \\
-        011 & 0 & 1 & 1 \\
-        100 & 1 & 0 & 0 \\
-        101 & 1 & 0 & 1 \\
-        110 & 1 & 1 & 0 \\
-        111 & 1 & 1 & 1 \\
-        
+        \(zzz\) & write A & write D & write M \\ \hline
+        000     & 0       & 0       & 0       \\
+        001     & 0       & 0       & 1       \\
+        010     & 0       & 1       & 0       \\
+        011     & 0       & 1       & 1       \\
+        100     & 1       & 0       & 0       \\
+        101     & 1       & 0       & 1       \\
+        110     & 1       & 1       & 0       \\
+        111     & 1       & 1       & 1       \\
     \end{tabular}
- \end{center}
+\end{center}
 
- Die letzten drei Bits des Befehls beinhalten die Information, unter welchen Umständen der Programmzähler einen Sprung macht. Entscheidend ist dabei der Wert des Outputs $comp$ der ALU. Falls $jjj=100$, springt der Programmzähler, wenn $comp <0$ ist. Bei $jjj=010$ im Falle $comp =0$ und bei $jjj=001$ springt er, falls $comp >0$ ist. Es sind aber auch folgende Kombinationen möglich: Bei $jjj=101$ springt der Zähler, falls der Output der ALU $<0$ \emph{oder} $>0$ ist. Der Jumper, den Sie in Aufgabe \ref{uebng:Jumper} gebaut haben, prüft genau diese Bedingungen.
+Die letzten drei Bits des Befehls beinhalten die Information, unter welchen Umständen der Programmzähler einen Sprung macht. Entscheidend ist dabei der Wert des Outputs \(comp\) der ALU. Falls \(jjj=100\), springt der Programmzähler, wenn \(comp <0\) ist. Bei \(jjj=010\) im Falle \(comp =0\) und bei \(jjj=001\) springt er, falls \(comp >0\) ist. Es sind aber auch folgende Kombinationen möglich: Bei \(jjj=101\) springt der Zähler, falls der Output der ALU \(<0\) \emph{oder} \(>0\) ist. Der Jumper, den Sie in Aufgabe \ref{uebng:Jumper} gebaut haben, prüft genau diese Bedingungen.
 
- Damit ist die Maschinensprache vollständig beschrieben. Eine Auflistung aller Befehle finden Sie im Anhang \ref{sect:befehlssatz und Maschinensprache}.
+Damit ist die Maschinensprache vollständig beschrieben. Eine Auflistung aller Befehle finden Sie im Anhang \ref{sect:befehlssatz und Maschinensprache}.
 
- \begin{ueb}
+\begin{ueb}
     {Befehlsdecodierer}{Decoder}
-    Ergänzen Sie den Entwurf des Befehlsdecodierers aus der vorangegangenen Übung, sodass $\beta$-Befehle richtig decodiert werden. 
+    Ergänzen Sie den Entwurf des Befehlsdecodierers aus der vorangegangenen Übung, sodass \(\beta\)-Befehle richtig decodiert werden.
 
-    Bei einem $\beta$-Befehl sollen die Outputs $is\alpha = 0$ und $\alpha$-$instr[16] = 0$ gesetzt werden. Ausserdem soll in diesem Fall der Befehl in seine Bestandteile zerlegt und an die entsprechenden Outputs gemäss der Abbildung weitergeleitet werden. Achten Sie insbesondere auf die Bandbreite der Outputsignale.
+    Bei einem \(\beta\)-Befehl sollen die Outputs \(is\alpha = 0\) und \(\alpha\)-\(instr[16] = 0\) gesetzt werden. Ausserdem soll in diesem Fall der Befehl in seine Bestandteile zerlegt und an die entsprechenden Outputs gemäss der Abbildung weitergeleitet werden. Achten Sie insbesondere auf die Bandbreite der Outputsignale.
     \begin{figure}[H]
         \begin{center}
             \includegraphics[width = \textwidth]{bilder/Dekodierer-API.png}
             \caption{Schnittstellen des Befehlsdecodierers}
         \end{center}
     \end{figure}
-    
- \end{ueb}
 
- \subsection{Der Bau der CPU}
- 
- Mit dem Befehlsdecodierer haben wir das letzte Puzzlestück zum Bau des Computers hergestellt. Nun ist es an der Zeit, wieder \glqq rauszuzoomen\grqq{} und Stück für Stück die Elemente so zu verbinden, das der Computer entsteht.
+\end{ueb}
 
- \begin{figure}[ht]
+\subsection{Der Bau der CPU}
+
+Mit dem Befehlsdecodierer haben wir das letzte Puzzlestück zum Bau des Computers hergestellt. Nun ist es an der Zeit, wieder \glqq rauszuzoomen\grqq{} und Stück für Stück die Elemente so zu verbinden, das der Computer entsteht.
+
+\begin{figure}[ht]
     \begin{center}
         \includegraphics[width = \textwidth]{bilder/CPU-Aufbau.png}
         \caption{Der innere Aufbau der CPU}
@@ -195,23 +194,23 @@ Für den Befehlsdecodierer ist der letzte Punkt besonders wichtig. In dieser Sch
 \begin{ueb}
     {Bau der CPU}{cpu}
     In dieser Übung bauen Sie den Hauptprozessor des Computers:
-    
+
     \begin{enumerate}
         \item Im Hauptprozessor kommen einige Bauteile zum Einsatz, die Sie bereits in anderen Projekten gebaut haben:
-        \begin{itemize}
-            \item ALU
-            \item 16-Bit-Register
-            \item Programmzähler
-            \item Jumper
-        \end{itemize}
-        Kopieren Sie diese Elemente aus den jeweiligen Projekten \glqq ALU \grqq{} und \glqq Speicher\grqq{} in das aktuelle Projekt \glqq Computer\grqq{}. Dazu müssen Sie in jedem benötigten Schaltkreis (z.B. \glqq ALU\grqq{}) mit ctrl-A / ctrl-C alles kopieren und in einen neuen Schaltkreis im Projekt \glqq Computer\grqq{} mit ctrl-V einfügen. Allfällige Subschaltkreise werden automatisch mit-importiert. \newline
-        Für den Fall, dass in der Zwischenzeit etwas verloren gegangen ist, finden Sie hier alle Bauteile, auf die wir in diesem Kapitel aufbauen: \href{https://circuitverse.org/users/133326/projects/cpu-template}{Vorlage für den Bau des Computers.}
-        \item Setzen Sie den Hauptprozessor gemäss Abbildung \ref{fig:CPU-Aufbau} oben zusammen und ergänzen Sie die fehlenden Verbindungen. 
+              \begin{itemize}
+                  \item ALU
+                  \item 16-Bit-Register
+                  \item Programmzähler
+                  \item Jumper
+              \end{itemize}
+              Kopieren Sie diese Elemente aus den jeweiligen Projekten \glqq ALU \grqq{} und \glqq Speicher\grqq{} in das aktuelle Projekt \glqq Computer\grqq{}. Dazu müssen Sie in jedem benötigten Schaltkreis (z.B. \glqq ALU\grqq{}) mit ctrl-A / ctrl-C alles kopieren und in einen neuen Schaltkreis im Projekt \glqq Computer\grqq{} mit ctrl-V einfügen. Allfällige Subschaltkreise werden automatisch mit-importiert. \newline
+              Für den Fall, dass in der Zwischenzeit etwas verloren gegangen ist, finden Sie hier alle Bauteile, auf die wir in diesem Kapitel aufbauen: \href{https://circuitverse.org/users/133326/projects/cpu-template}{Vorlage für den Bau des Computers.}
+        \item Setzen Sie den Hauptprozessor gemäss Abbildung \ref{fig:CPU-Aufbau} oben zusammen und ergänzen Sie die fehlenden Verbindungen.
         \item Ergänzen Sie die Schaltung so wie in der Abbildung vorgegeben um zwei Flags, welche den Output der beiden Register überwachen. Wir werden sie nutzen, um die korrekte Funktionsweise der CPU zu testen.
     \end{enumerate}
 \end{ueb}
 
-Bevor wir weiter herauszoomen und auf der obersten Ebene den Hauptprozessor mit den beiden Speichern verbinden, um den Computer fertigzustellen, kontrollieren wir mit einem kleinen Testprogramm, ob die CPU richtig funktioniert. Das Testprogramm besteht aus vier 16-Bit-Befehlen und soll die Summe der beiden Zahlen 2 und 3 berechnen. 
+Bevor wir weiter herauszoomen und auf der obersten Ebene den Hauptprozessor mit den beiden Speichern verbinden, um den Computer fertigzustellen, kontrollieren wir mit einem kleinen Testprogramm, ob die CPU richtig funktioniert. Das Testprogramm besteht aus vier 16-Bit-Befehlen und soll die Summe der beiden Zahlen 2 und 3 berechnen.
 
 Das Testprogramm lautet:
 \begin{lstlisting}[language=Python]
@@ -224,40 +223,40 @@ Das Testprogramm lautet:
 
 In den Kommentaren wird schon angedeutet, was die einzelnen Befehle leisten. Aber schauen wir uns im Detail an, wie sie die CPU interpretiert (vgl. auch die Tabellen in Abschnitt \ref{sect:befehlssatz und Maschinensprache}):
 \begin{itemize}
-    \item 0000000000000010. \newline Wegen der führenden Null handelt es sich hierbei um einen $\alpha$-Befehl. Die 16-Bit-Sequenz, die in diesem Fall die Dezimalzahl 2 codiert, wird im $A$-Register gespeichert werden. 
+    \item 0000000000000010. \newline Wegen der führenden Null handelt es sich hierbei um einen \(\alpha\)-Befehl. Die 16-Bit-Sequenz, die in diesem Fall die Dezimalzahl 2 codiert, wird im \(A\)-Register gespeichert werden.
     \item 1111000110010000.
-    \begin{itemize}
-        \item \textbf{1} 111000110010000. Die führende 1 identifiziert den Befehl als $\beta$-Befehl.
-        \item 1 \textbf{111} 000110010000. Die drei folgenden 1 werden nicht verwendet.
-        \item 1111 \textbf{0} 01001010000. Das $s$-Bit zeigt an, dass das Signal von Register $A$ (und nicht jenes aus dem Speicher $M$) zusammen mit jenem aus Register $D$ an die ALU weitergeleitet wird. 
-        \item 11110 \textbf{00110} 010000. Diese fünf Bits geben an, welche Operation die ALU durchführen soll. Gemäss der ALU-Wahrheitstabelle (vgl. Aufgabe \ref{uebng:ALU}) wird der ALU-Input $b$ ausgegeben. Das entspricht dem Wert des $A$-Registers.
-        \item 1111000110 \textbf{010} 000. Hier wird codiert, wo der Output der ALU gespeichert werden soll. In diesem Fall in Register $D$.
-        \item 1111000110010 \textbf{000}. Die letzten drei Bits zeigen an, dass der Programmzähler nicht springen soll. Damit wird als Nächstes der folgende Befehl ausgeführt.
-    \end{itemize}
-    \item 0000000000000011. \newline Die Dezimalzahl 3 wird in Register $A$ gespeichert.
-    \item 1111010000010000. \newline Die ALU addiert die Werte aus den Registern $A$ und $D$ und speichert das Resultat in Register $D$.
+          \begin{itemize}
+              \item \textbf{1} 111000110010000. Die führende 1 identifiziert den Befehl als \(\beta\)-Befehl.
+              \item 1 \textbf{111} 000110010000. Die drei folgenden 1 werden nicht verwendet.
+              \item 1111 \textbf{0} 01001010000. Das \(s\)-Bit zeigt an, dass das Signal von Register \(A\) (und nicht jenes aus dem Speicher \(M\)) zusammen mit jenem aus Register \(D\) an die ALU weitergeleitet wird.
+              \item 11110 \textbf{00110} 010000. Diese fünf Bits geben an, welche Operation die ALU durchführen soll. Gemäss der ALU-Wahrheitstabelle (vgl. Aufgabe \ref{uebng:ALU}) wird der ALU-Input \(b\) ausgegeben. Das entspricht dem Wert des \(A\)-Registers.
+              \item 1111000110 \textbf{010} 000. Hier wird codiert, wo der Output der ALU gespeichert werden soll. In diesem Fall in Register \(D\).
+              \item 1111000110010 \textbf{000}. Die letzten drei Bits zeigen an, dass der Programmzähler nicht springen soll. Damit wird als Nächstes der folgende Befehl ausgeführt.
+          \end{itemize}
+    \item 0000000000000011. \newline Die Dezimalzahl 3 wird in Register \(A\) gespeichert.
+    \item 1111010000010000. \newline Die ALU addiert die Werte aus den Registern \(A\) und \(D\) und speichert das Resultat in Register \(D\).
 \end{itemize}
 
 \begin{ueb}{Test der CPU}{cpu-test}
 
-In dieser Aufgabe prüfen Sie, ob Ihre CPU das Testprogramm korrekt ausführt.
+    In dieser Aufgabe prüfen Sie, ob Ihre CPU das Testprogramm korrekt ausführt.
 
-Schalten Sie dazu die Clock auf manuellen Betrieb um, indem Sie Clock Enabled ausschalten:
-\begin{figure}[H]
-    \begin{center}
-        \includegraphics[scale=0.25]{bilder/ClockDisable}
-        \caption{Einstellung zum manuellen Betrieb des Clock-Signals}
-    \end{center}
-\end{figure}
+    Schalten Sie dazu die Clock auf manuellen Betrieb um, indem Sie Clock Enabled ausschalten:
+    \begin{figure}[H]
+        \begin{center}
+            \includegraphics[scale=0.25]{bilder/ClockDisable}
+            \caption{Einstellung zum manuellen Betrieb des Clock-Signals}
+        \end{center}
+    \end{figure}
 
-Sie können nun die Clock von Hand steuern, indem Sie auf das entsprechende Element im Schaltkreis klicken.
+    Sie können nun die Clock von Hand steuern, indem Sie auf das entsprechende Element im Schaltkreis klicken.
 
-Setzen Sie nun das Clock-Signal auf 0 und stellen Sie das Inputsignal \glqq Befehl\grqq{} so ein, dass es dem ersten 16-Bit-Befehl des Testprogramms entspricht. Klicken Sie anschliessend zweimal auf die Clock, damit ein Taktzyklus absolviert wird. 
+    Setzen Sie nun das Clock-Signal auf 0 und stellen Sie das Inputsignal \glqq Befehl\grqq{} so ein, dass es dem ersten 16-Bit-Befehl des Testprogramms entspricht. Klicken Sie anschliessend zweimal auf die Clock, damit ein Taktzyklus absolviert wird.
 
-Wenn alles korrekt ausgeführt wurde, sollte die Flag \glqq A-out\grqq{} anzeigen, dass die Zahl 2 im $A$-Register gespeichert ist.
+    Wenn alles korrekt ausgeführt wurde, sollte die Flag \glqq A-out\grqq{} anzeigen, dass die Zahl 2 im \(A\)-Register gespeichert ist.
 
-Fahren Sie mit den nächsten Befehlen des Testprogramms fort und kontrollieren Sie jedes Mal mit den Flags, ob der Befehl korrekt ausgeführt wurde.
-    
+    Fahren Sie mit den nächsten Befehlen des Testprogramms fort und kontrollieren Sie jedes Mal mit den Flags, ob der Befehl korrekt ausgeführt wurde.
+
 \end{ueb}
 
 
@@ -275,7 +274,7 @@ Zum Schluss zoomen wir eine weitere Stufe heraus und bauen die letzte Schaltung 
     \end{figure}
     Verwenden Sie für die beiden Speicher die RAM-Bausteine, die im Simulator unter \glqq Sequential Elements\grqq{} zur Verfügung stehen.
 
-    Setzen Sie die vier Flags, um die Signale überwachen zu können. 
+    Setzen Sie die vier Flags, um die Signale überwachen zu können.
 \end{ueb}
 
 Wieder wollen wir anhand eines kleinen Programms testen, ob der Computer ordnungsgemäss funktioniert. Dazu verwenden wir erneut das Programm, das wir schon zum Testen der CPU eingesetzt haben. Allerdings ergänzen wir es um einige Zeilen, damit auch das Zusammenspiel mit den beiden Speichern überprüft werden kann. Das Testprogramm lautet:
@@ -290,29 +289,29 @@ Wieder wollen wir anhand eines kleinen Programms testen, ob der Computer ordnung
 1111000000000111 # Jump!   
 \end{lstlisting}
 
-Die Kommentare geben an, was der jeweilige 16-Bit-Befehl bewirkt. Dabei beziehen sich die Buchstaben $A, D$ und $M$ auf die 16-Bit-Werte, die in den Registern $A$, $D$ und im Speicher $M(A)$ an der in $A$ angegebenen Adresse gespeichert sind.
+Die Kommentare geben an, was der jeweilige 16-Bit-Befehl bewirkt. Dabei beziehen sich die Buchstaben \(A, D\) und \(M\) auf die 16-Bit-Werte, die in den Registern \(A\), \(D\) und im Speicher \(M(A)\) an der in \(A\) angegebenen Adresse gespeichert sind.
 
-Die ersten vier Befehle sind gegenüber dem Testprogramm für die CPU unverändert und bewirken, dass die Summe $2+3$ berechnet und in Register $D$ gespeichert wird. Die Zeilen 5 und 6 geben dem Computer die Anweisung, den Wert aus Register $D$ im Datenspeicher an der Adresse 0 abzulegen. Die letzten beiden Zeilen sorgen dafür, dass der Programmzähler nach Beendigung des Programms nicht weiterläuft. 
+Die ersten vier Befehle sind gegenüber dem Testprogramm für die CPU unverändert und bewirken, dass die Summe \(2+3\) berechnet und in Register \(D\) gespeichert wird. Die Zeilen 5 und 6 geben dem Computer die Anweisung, den Wert aus Register \(D\) im Datenspeicher an der Adresse 0 abzulegen. Die letzten beiden Zeilen sorgen dafür, dass der Programmzähler nach Beendigung des Programms nicht weiterläuft.
 
 \begin{ueb}
     {Erster Test des Computers}{comp-test}
     In dieser Aufgabe werden Sie das Programm in den Befehlsspeicher laden und mit dem Computer ausführen.
-    
+
     Die Inhalte können in unterschiedlichen Formaten in den Befehlsspeicher geladen werden. Damit der Simulator erkennt, dass unsere Befehle in Binärdarstellung angegeben sind, muss jeweils ein \glqq 0b\grqq{} davor gesetzt werden.
     \begin{enumerate}
         \item Setzen Sie das Reset-Signal des Computers auf 1. Der Computer befindet sich damit im Stillstand.
         \item Laden Sie das Testprogramm in den Befehlsspeicher. Klicken Sie beim Befehlsspeicher auf die Schaltfläche \glqq Load Data\grqq{} und kopieren Sie die folgende Zeile in das Eingabefeld:
-        
-        \raggedright{0b0000000000000010, 0b1111000110010000, 0b0000000000000011, 0b1111010000010000, 0b0000000000000000, 0b1111000111001000, 0b0000000000000111, 0b1111000000000111}
-        \begin{center}
-            \includegraphics[scale=0.25]{bilder/BefehleLaden}
-        \end{center}
+
+              \raggedright{0b0000000000000010, 0b1111000110010000, 0b0000000000000011, 0b1111010000010000, 0b0000000000000000, 0b1111000111001000, 0b0000000000000111, 0b1111000000000111}
+              \begin{center}
+                  \includegraphics[scale=0.25]{bilder/BefehleLaden}
+              \end{center}
         \item Starten Sie das Programm, indem Sie das Reset-Signal auf 0 setzen. Beobachten Sie den Ablauf des Programms. Achten Sie insbesondere auf folgende Punkte:
-        \begin{itemize}
-            \item Bei $PZ =5$ sollte das Resultat der Berechnung im Datenspeicher abgelegt sein. Kontrollieren Sie, ob zu diesem Zeitpunkt $M(A)=5$ ist.
-            \item Ab $PZ =7$ sollte sich der Programmzähler nicht mehr verändern.
-        \end{itemize}
-        Tipp: Durch die Clock-Time-Einstellung in den Project-PROPERTIES können Sie wählen, wie schnell das Programm ausgeführt wird.
+              \begin{itemize}
+                  \item Bei \(PZ =5\) sollte das Resultat der Berechnung im Datenspeicher abgelegt sein. Kontrollieren Sie, ob zu diesem Zeitpunkt \(M(A)=5\) ist.
+                  \item Ab \(PZ =7\) sollte sich der Programmzähler nicht mehr verändern.
+              \end{itemize}
+              Tipp: Durch die Clock-Time-Einstellung in den Project-PROPERTIES können Sie wählen, wie schnell das Programm ausgeführt wird.
     \end{enumerate}
 \end{ueb}
 
@@ -325,7 +324,7 @@ while n > 0 :
     n = n - 1 
 \end{lstlisting}
 
- 
+
 Dieses Programm kann in unsere Maschinensprache aus 16-Bit-Befehlen übersetzt werden. Diese Übersetzung ist genau das, was ein Compiler leistet: Beim Kompilieren werden Befehle einer höheren Programmiersprache in Maschinensprache übersetzt.
 
 % \begin{definition}
@@ -388,14 +387,14 @@ Für die Maschinensprache unserer CPU haben wir keinen Compiler. Bei kurzen Prog
 \begin{ueb}
     {Test einer Schleife}{comp-test-schleife}
     \begin{enumerate}
-        \item Versetzen Sie den Computer durch Setzen des $reset$-Signals auf 1 in den Stillstand.
+        \item Versetzen Sie den Computer durch Setzen des \(reset\)-Signals auf 1 in den Stillstand.
         \item Kopieren Sie die folgenden 26 Befehle und laden Sie sie in den Befehlsspeicher.
-        
-        \raggedright{0b0000000000000000, 0b0000000000001010, 0b1111000110010000, 0b0000000000000000, 0b1111000111001000, 0b0000000000000000, 0b1111000110010000, 0b0000000000011001, 0b1111000111001000, 0b0000000000000000, 0b1111100110010000, 0b0000000000011001, 0b1111000111000110, 0b0000000000011001, 0b1111100110010000, 0b0000000000000000, 0b1111110000010000, 0b0000000000011001, 0b1111000111001000, 0b0000000000000000, 0b1111111101010000, 0b1111000111001000, 0b0000000000001001, 0b1111000000000111, 0b0000000000011001, 0b1111000000000111}
+
+              \raggedright{0b0000000000000000, 0b0000000000001010, 0b1111000110010000, 0b0000000000000000, 0b1111000111001000, 0b0000000000000000, 0b1111000110010000, 0b0000000000011001, 0b1111000111001000, 0b0000000000000000, 0b1111100110010000, 0b0000000000011001, 0b1111000111000110, 0b0000000000011001, 0b1111100110010000, 0b0000000000000000, 0b1111110000010000, 0b0000000000011001, 0b1111000111001000, 0b0000000000000000, 0b1111111101010000, 0b1111000111001000, 0b0000000000001001, 0b1111000000000111, 0b0000000000011001, 0b1111000000000111}
         \item Legen Sie unter den \glqq Project-PROPERTIES\grqq{} fest, dass die Clock-Time ca. 100 ms beträgt.
-        \item Starten Sie das Programm durch Setzen von $reset =0$.
+        \item Starten Sie das Programm durch Setzen von \(reset =0\).
         \item Der Computer führt nun das Programm aus. Warten Sie ungefähr 30 Sekunden, bis sich der Wert des Programmzählers nicht mehr verändert.
-        \item Überprüfen Sie, ob der Speicher das richtige Resultat wiedergibt. Beachten Sie, dass die Werte der Flags im Hexadezimalsystem angegeben werden. Der erwartete Wert von $M(A)$ ist $37_{16}=55_{10}$.  
+        \item Überprüfen Sie, ob der Speicher das richtige Resultat wiedergibt. Beachten Sie, dass die Werte der Flags im Hexadezimalsystem angegeben werden. Der erwartete Wert von \(M(A)\) ist \(37_{16}=55_{10}\).
         \item Zusatzfrage: Der Wert der berechneten Summe wird im Datenspeicher an der Adresse 25 gespeichert. Wieso wurde diese Adresse gewählt?
     \end{enumerate}
 \end{ueb}
@@ -419,7 +418,7 @@ Mit dem Befehlssatz (vgl. Abschnitt \ref{sect:befehlssatz und Maschinensprache})
     Ein Computer in der Harvard-Architektur besteht im Wesentlichen aus einem Hauptprozessor und zwei Speichereinheiten für Daten und Befehle.
 
     Bei der Ausführung eines Programms erhält die CPU die Befehle aus dem Befehlsspeicher. Diese sind in Maschinensprache angegeben: Jeder Befehl ist ein Binärcode, der die Anweisungen codiert, die von der CPU ausgeführt werden sollen.
-    
+
     Einzelne Anweisungen im Befehlssatz der CPU können Angaben darüber enthalten, welche Operation die ALU durchführen soll, in welche Register oder an welcher Speicheradresse die Resultate abgelegt werden sollen und ob der Programmzähler an eine bestimmte Stelle springen soll.
 \end{zsf}
 
@@ -428,7 +427,7 @@ Mit dem Befehlssatz (vgl. Abschnitt \ref{sect:befehlssatz und Maschinensprache})
 
 
 
- 
+
 
 
 

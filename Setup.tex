@@ -10,7 +10,7 @@
 \usepackage{amsthm,amssymb,amsmath}
 
 % Sprachpaket neue rechtschreibung
-\usepackage[ngerman]{babel} 
+\usepackage[ngerman]{babel}
 
 
 \usepackage[many]{tcolorbox}
@@ -34,7 +34,7 @@
 
 
 %Literaturvezeichnis
-\usepackage[backend=biber]{biblatex} %Imports biblatex package
+\usepackage[backend=bibtex]{biblatex} %Imports biblatex package
 \usepackage{csquotes}
 \addbibresource{Literature_References.bib} %Import the bibliography file
 
@@ -49,22 +49,22 @@
 \definecolor{backcolour}{rgb}{0.98,0.97,0.99}
 \definecolor{codestring}{rgb}{0.84,0.56,0.16}
 \lstdefinestyle{mystyle}{
-    backgroundcolor=\color{backcolour},   
-    commentstyle=\color{codecomment},
-    keywordstyle=\color{codekeyword},
-    numberstyle=\tiny\color{black},
-    stringstyle=\color{codestring},
-    basicstyle=\ttfamily\footnotesize,
-    breakatwhitespace=false,         
-    breaklines=true,                 
-    captionpos=b,                    
-    keepspaces=true,                 
-    numbers=left,                    
-    numbersep=5pt,                  
-    showspaces=false,                
-    showstringspaces=false,
-    showtabs=false,                  
-    tabsize=4
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codecomment},
+  keywordstyle=\color{codekeyword},
+  numberstyle=\tiny\color{black},
+  stringstyle=\color{codestring},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4
 }
 
 \lstset{style=mystyle}
@@ -86,10 +86,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \geometry{
-	a4paper,
-	total={165mm,225mm},
-	left=25mm,
-	top=35mm,
+  a4paper,
+  total={165mm,225mm},
+  left=25mm,
+  top=35mm,
 }
 
 %keine Einrückung bei Absatz dafür Abstand
@@ -111,13 +111,13 @@
 \makeatletter
 
 \newcommand\frontmatter{%
-    \cleardoublepage
+  \cleardoublepage
   %\@mainmatterfalse
   \pagenumbering{roman}}
 
 \newcommand\mainmatter{%
-    \cleardoublepage
- % \@mainmattertrue
+  \cleardoublepage
+  % \@mainmattertrue
   \pagenumbering{arabic}}
 
 \newcommand\backmatter{%
@@ -126,8 +126,8 @@
   \else
     \clearpage
   \fi
- % \@mainmatterfalse
-   }
+  % \@mainmatterfalse
+}
 
 \makeatother
 
@@ -141,43 +141,43 @@
 {bsp} % Name der Umgebung \begin{bsp}
 {Beispiel} %Name der im Titel angezeigt wird
 {parbox=false, breakable,
- enhanced,
- fonttitle=\bfseries, coltitle = black, colbacktitle = orange!15, righthand width=3cm,
-	%sharp corners,
+  enhanced,
+  fonttitle=\bfseries, coltitle = black, colbacktitle = orange!15, righthand width=3cm,
+  %sharp corners,
   boxrule=.4pt,
   colback=orange!5} %%Optionen für die Box. 
-	%Breakable und Enhanced lassen zu, dass sich die Box auf zwei Seiten verteilt.
+%Breakable und Enhanced lassen zu, dass sich die Box auf zwei Seiten verteilt.
 {bsp} %So wird intern auf die Referenz verwiesen.
 
 \newtcbtheorem[auto counter,  crefname={einstiegsaufgabe}{einstiegsaufgaben},
-Crefname={Einstiegsaufgabe}{Einstiegsaufgaben}]{EA}{Einstiegsaufgabe}{
-	parbox=false, breakable, enhanced, fonttitle=\bfseries, coltitle = black, colbacktitle = cyan!15, righthand width=3cm,
-	sharp corners,boxrule=.4pt,colback=white}{EA}
+  Crefname={Einstiegsaufgabe}{Einstiegsaufgaben}]{EA}{Einstiegsaufgabe}{
+  parbox=false, breakable, enhanced, fonttitle=\bfseries, coltitle = black, colbacktitle = cyan!15, righthand width=3cm,
+  sharp corners,boxrule=.4pt,colback=white}{EA}
 
 \newtcbtheorem[auto counter, number within=section, crefname={Aufgabe}{Aufgaben},
-Crefname={Aufgabe}{Aufgaben}]{ueb}{Aufgabe}{
-	parbox=false, breakable, enhanced, fonttitle=\bfseries, coltitle = black, colbacktitle = cyan!15 %blue!15
-    , righthand width=3cm,
-	sharp corners,boxrule=.4pt,colback=white%blue!5
-    }{uebng}
+  Crefname={Aufgabe}{Aufgaben}]{ueb}{Aufgabe}{
+  parbox=false, breakable, enhanced, fonttitle=\bfseries, coltitle = black, colbacktitle = cyan!15 %blue!15
+  , righthand width=3cm,
+  sharp corners,boxrule=.4pt,colback=white%blue!5
+}{uebng}
 
 
 \newtcbtheorem[no counter, crefname={definition}{definitionen},
-Crefname={Definition}{Definitionen}]{definition}{Neue Konzepte und Begriffe}{parbox=false, colframe=green!70!black, fonttitle=\bfseries, coltitle = white, colbacktitle = green!70!black, enhanced, attach boxed title to top left={yshift=-0.1in, xshift=0.15in},}{def}
+  Crefname={Definition}{Definitionen}]{definition}{Neue Konzepte und Begriffe}{parbox=false, colframe=green!70!black, fonttitle=\bfseries, coltitle = white, colbacktitle = green!70!black, enhanced, attach boxed title to top left={yshift=-0.1in, xshift=0.15in},}{def}
 
 \newtcbtheorem[no counter, crefname={zusammenfassung}{zusammenfassung},
-Crefname={Zusammenfassung}{Zusammenfassung}]{zsf}{Zusammenfassung}{%
-parbox=false, lower separated=false,
-	colframe=red!70!white, fonttitle=\bfseries, coltitle = white, colbacktitle = red!70!white, enhanced, attach boxed title to top left={yshift=-0.1in,xshift=0.15in},
+  Crefname={Zusammenfassung}{Zusammenfassung}]{zsf}{Zusammenfassung}{%
+  parbox=false, lower separated=false,
+  colframe=red!70!white, fonttitle=\bfseries, coltitle = white, colbacktitle = red!70!white, enhanced, attach boxed title to top left={yshift=-0.1in,xshift=0.15in},
 }{zsf}
 
 
 \newtcbtheorem[no counter, crefname={Lösung}{Lösungen},
-Crefname={Lösung}{Lösungen}]{lsg}{Lösung der Aufgabe}{
-	parbox=false, breakable, fonttitle=\bfseries, coltitle = black, colbacktitle = blue!5 %blue!15
-    , righthand width=3cm,
-	sharp corners,boxrule=.4pt,colback=white%blue!5
-    }{Lsg}
+  Crefname={Lösung}{Lösungen}]{lsg}{Lösung der Aufgabe}{
+  parbox=false, breakable, fonttitle=\bfseries, coltitle = black, colbacktitle = blue!5 %blue!15
+  , righthand width=3cm,
+  sharp corners,boxrule=.4pt,colback=white%blue!5
+}{Lsg}
 
 
 
