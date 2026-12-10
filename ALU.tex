@@ -47,7 +47,7 @@ Insgesamt verfügt die logische Einheit über zwei 16-Bit-Inputsignale \(a=a[16]
             00     & AND(\(a,b\)) \\
             01     & OR(\(a,b\))  \\
             10     & XOR(\(a,b\)) \\
-            11     & NEG(\(a\))
+            11     & NOT(\(a\))
         \end{tabular}
     \end{center}
 \end{definition}
@@ -60,7 +60,7 @@ Insgesamt verfügt die logische Einheit über zwei 16-Bit-Inputsignale \(a=a[16]
     Bauen Sie eine logische Einheit im Simulator. Nutzen Sie dafür die im Simulator verfügbaren Bauteile:
     \begin{itemize}
         \item In- und Outputsignale der Bandbreite 16-Bit beziehungsweise 2-Bit für das Steuersignal.
-        \item AND, OR, XOR und NEG mit Bandbreite 16-Bit.
+        \item AND, OR, XOR und NOT mit Bandbreite 16-Bit.
         \item Multiplexer mit Bandbreite 16-Bit und Kontrollsignal der Breite 2-Bit.
     \end{itemize}
 
@@ -165,9 +165,9 @@ Mit den drei Bausteinen LU, AU und PRE können wir nun die arithmetisch-logische
                       0 & 10 & 0 & 1 & \\ %$a$
                       0 & 10 & 1 & 0 & \\ %XOR($b,a$)
                       0 & 10 & 1 & 1 & \\ %$b$
-                      0 & 11 & 0 & 0 & \\ %NEG($a$)
+                      0 & 11 & 0 & 0 & \\ %NOT($a$)
                       0 & 11 & 0 & 1 & \\ %$-1$
-                      0 & 11 & 1 & 0 & \\ %NEG($b$)
+                      0 & 11 & 1 & 0 & \\ %NOT($b$)
                       0 & 11 & 1 & 1 & \\ %$-1$
                       1 & 00 & 0 & 0 & \(a+b\) \\
                       1 & 00 & 0 & 1 & \\ %$b$
@@ -206,8 +206,8 @@ Mit den drei Bausteinen LU, AU und PRE können wir nun die arithmetisch-logische
               %         0&10&0&1&\\%XOR(a,b)
               %         0&10&1&0&\\%a
               %         0&10&1&1&\\%b
-              %         0&11&0&0&\\%NEG(a)
-              %         0&11&0&1&\\%NEG(b)
+              %         0&11&0&0&\\%NOT(a)
+              %         0&11&0&1&\\%NOT(b)
               %         0&11&1&0&\\%-1
               %         0&11&1&1&\\%-1
 
@@ -264,8 +264,8 @@ Mit den drei Bausteinen LU, AU und PRE können wir nun die arithmetisch-logische
 %         0&10&0&1&XOR($B,A$)\\
 %         0&10&1&0&$A$\\
 %         0&10&1&1&$B$\\
-%         0&11&0&0&NEG($A$)\\
-%         0&11&0&1&NEG($B$)\\
+%         0&11&0&0&NOT($A$)\\
+%         0&11&0&1&NOT($B$)\\
 %         0&11&1&0&$-1$\\
 %         0&11&1&1&$-1$\\
 

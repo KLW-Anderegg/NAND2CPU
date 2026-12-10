@@ -78,7 +78,7 @@ Die Berechnung des Werts der Funktion $f$ für den Input $a=1$ wird in hingegen 
         
     \end{figure}
 
-Wegen der hohen Spannung am Steuersignal $c$ des RK-Relais sind in diesem Fall die beiden Signale $in$ und $out$ nicht verbunden und am Outputsignal liegt somit keine Spannung an: $out = 0$. Für die Funktion $f$, die von dieser Schaltung realisiert wird, gilt $f(1)=0$. Zusammengefasst gilt $f(0)=1$ und $f(1)=0$. Die Schaltung realisiert die Boolesche Funktion $\NEG$!
+Wegen der hohen Spannung am Steuersignal $c$ des RK-Relais sind in diesem Fall die beiden Signale $in$ und $out$ nicht verbunden und am Outputsignal liegt somit keine Spannung an: $out = 0$. Für die Funktion $f$, die von dieser Schaltung realisiert wird, gilt $f(1)=0$. Zusammengefasst gilt $f(0)=1$ und $f(1)=0$. Die Schaltung realisiert die Boolesche Funktion $\NOT$!
 
 Analog lassen sich mit den Relais-Bausteinen auch Schaltungen entwerfen, die Boolesche Funktionen in mehreren Variablen realisieren. Betrachten Sie die folgende Schaltung:
     \begin{figure}
@@ -174,7 +174,7 @@ Die beiden Schaltungen lassen sich auch kombinieren. Betrachten Sie die folgende
 In Kapitel \ref{sect:boolscheLogik} haben wir bereits nachvollziehen können, dass sich jede logische Funktion als eine Verkettung von NAND-Funktionen darstellen lässt. Nun, da wir wissen, dass sich die NAND-Funktion als elektronische Schaltung realisieren lässt, ist auch augenblicklich klar, dass dies für jede Boolesche Funktion gilt!
 
 \begin{definition}{Logikgatter und logische Schaltungen}{}
-    Eine elektronische Schaltung, die eine Boolesche Grundfunktion (NEG, OR, AND, XOR, NOR, NAND, XNOR) realisiert, nennt man \emph{Logikgatter} oder kurz \emph{Gatter}.
+    Eine elektronische Schaltung, die eine Boolesche Grundfunktion (NOT, OR, AND, XOR, NOR, NAND, XNOR) realisiert, nennt man \emph{Logikgatter} oder kurz \emph{Gatter}.
 
     Die Verknüpfung mehrerer Logikgatter zu einem komplexeren Bauteil mit mehreren In- und Outputsignalen nennt man eine \emph{logische Schaltung}.
 \end{definition}
@@ -215,7 +215,7 @@ Ausgehend vom NAND-Gatter können wir nun weitere Boolesche Funktionen als logis
     \end{ueb}
 %Eine wichtige Folge der Analogie zwischen Logikgatter und Boolesche Funktionen ist die, dass sich die Informatiker*innen keine Gedanken über die tatsächliche physikalische Implementierung der Gatter machen muss. Stattdessen genügt das Wissen, dass sich die NAND-Funktion durch eine Schaltung realisieren lässt. Damit und mit den Erkenntnissen aus der Übung \ref{uebng:NANDRules} folgt, dass es für jede Boolesche Funktion ein entsprechendes Gatter gibt. 
 \clearpage
-Für die Funktionen AND, OR, NEG und XOR gibt es eigene Gattersymbole. Die Abbildung \ref{fig:gattersymbole} zeigt diese symbolische Darstellung der Logikgatter. Auf der linken Seite sind jeweils die Anschlüsse für die beiden Inputsignale $a$ und $b$ und rechts jene für das Outputsignal $out$ dargestellt.  
+Für die Funktionen AND, OR, NOT und XOR gibt es eigene Gattersymbole. Die Abbildung \ref{fig:gattersymbole} zeigt diese symbolische Darstellung der Logikgatter. Auf der linken Seite sind jeweils die Anschlüsse für die beiden Inputsignale $a$ und $b$ und rechts jene für das Outputsignal $out$ dargestellt.
 
     \begin{figure}[ht]
         \begin{center}
@@ -227,7 +227,7 @@ Für die Funktionen AND, OR, NEG und XOR gibt es eigene Gattersymbole. Die Abbil
 
     % Wieder haben wir dabei einen Abstraktionsschritt vollführt: Hinter jedem Gattersymbol verbirgt sich eine Verknüpfung von mehreren NAND-Gattern. Die konkrete Implementation sowie die Tatsache, dass jedes NAND-Gatter wiederum aus Transistoren oder Relais besteht, ist für Ziele fortan nicht mehr wichtig. Zentral ist aber die Erkenntnis, dass diese Gatter realisierbar sind!
 
-Genauso wie sich jede komplexe Boolesche Funktionen auf eine Kombination von einfacheren Funktionen wie NEG, AND und OR (oder nur NAND!) zurückführen lässt, kann man die einfachen Gatter aus Abbildung \ref{fig:gattersymbole} so verdrahten, dass sie komplexere Boolesche Funktionen realisieren. 
+Genauso wie sich jede komplexe Boolesche Funktionen auf eine Kombination von einfacheren Funktionen wie NOT, AND und OR (oder nur NAND!) zurückführen lässt, kann man die einfachen Gatter aus Abbildung \ref{fig:gattersymbole} so verdrahten, dass sie komplexere Boolesche Funktionen realisieren.
 
 \begin{bsp}{Logische Schaltung für eine vorgegebene Funktion}{gatterbsp}
     Die Funktion $f(x, y, z) = \overline{x} \wedge (y\vee z)$ wird  durch die Schaltung in Abbildung \ref{fig:gatterfuerf} realisiert.
@@ -249,7 +249,7 @@ Genauso wie sich jede komplexe Boolesche Funktionen auf eine Kombination von ein
     \begin{enumerate}
         \item Kombinieren Sie mehrere OR-Gatter, um eine OR-Funktion mit vier Inputs zu realisieren: $\mathrm{OR}_4 (a,b,c,d) = a\vee b \vee c \vee d$. Der Output dieser Funktion ist genau dann 1, wenn mindestens ein Input den Wert 1 aufweist.
         \item In Übung \ref{uebng:Wahrheitstabelle} haben wir die XNOR-Funktion eingeführt als  $$\mathrm{XNOR}(x,y) = (x\wedge y) \vee (\overline{x} \wedge \overline{y}).$$ 
-        Entwerfen Sie eine Schaltung für die Funktion XNOR als eine Verknüpfung von NEG-, AND- und OR-Gatter. Testen Sie durch Manipulation der Inputzustände, ob Ihre logische Schaltung die Wahrheitstabelle von XNOR erfüllt:
+        Entwerfen Sie eine Schaltung für die Funktion XNOR als eine Verknüpfung von NOT-, AND- und OR-Gatter. Testen Sie durch Manipulation der Inputzustände, ob Ihre logische Schaltung die Wahrheitstabelle von XNOR erfüllt:
         \begin{center}
             \begin{tabular}{c|c|| c}
                 $x$ & $y$ &  XNOR($x, y$) \\
@@ -294,7 +294,7 @@ Genauso wie sich jede komplexe Boolesche Funktionen auf eine Kombination von ein
                 1&$b$               
             \end{tabular}
         \end{center}
-        Bauen Sie im Simulator einen Multiplexer als eine Kombination von NEG-, AND- und OR-Gatter. \pagebreak
+        Bauen Sie im Simulator einen Multiplexer als eine Kombination von NOT-, AND- und OR-Gatter. \pagebreak
         \item Das Gegenstück zum Multiplexer wird \emph{Demultiplexer} (kurz \emph{DMux}) genannt. Ein DMux hat zwei Inputsignale $in$ und $sel$ und zwei Outputsignale $a$ und $b$. 
         \begin{figure}[H]
             \begin{center}
@@ -312,7 +312,7 @@ Genauso wie sich jede komplexe Boolesche Funktionen auf eine Kombination von ein
                 1&0&$in$               
             \end{tabular}
         \end{center}
-        Kombinieren Sie im Simulator NEG-, AND- und OR-Gatter, um einen Demultiplexer zu realisieren.
+        Kombinieren Sie im Simulator NOT-, AND- und OR-Gatter, um einen Demultiplexer zu realisieren.
     \end{enumerate}
 
     
@@ -320,7 +320,7 @@ Genauso wie sich jede komplexe Boolesche Funktionen auf eine Kombination von ein
 
 \begin{zsf}
     {Logikgatter und logische Funktionen}{}
-    Die Booleschen Grundfunktionen (AND, OR, NEG, NAND, XOR, XNOR) lassen sich als elektronische Schaltungen realisieren. Diese Schaltungen nennt man \emph{Logikgatter}. 
+    Die Booleschen Grundfunktionen (AND, OR, NOT, NAND, XOR, XNOR) lassen sich als elektronische Schaltungen realisieren. Diese Schaltungen nennt man \emph{Logikgatter}.
     
     Durch eine Kombination von Logikgattern in eine \emph{logische Schaltung} lassen sich komplexere logische Verknüpfungen realisieren. Speziell erwähnenswert sind zwei Schaltungen, die im weiteren Verlauf häufig eingesetzt werden:
 

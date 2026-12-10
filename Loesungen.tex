@@ -96,7 +96,7 @@
 \begin{lsg}
     {\ref{uebng:UebZuDNF}}{}
     \begin{enumerate}
-        \item Für jede Zeile der Wahrheitstabelle, in welcher die Funktion $f$ den Wert 1 annimmt, bilden wir einen Ausdruck aus NEG- und AND-Verknüpfungen, der genau dann den Wert 1 liefert, wenn die Inputvariablen den Wert entsprechend der betrachteten Zeile aufweisen:
+        \item Für jede Zeile der Wahrheitstabelle, in welcher die Funktion $f$ den Wert 1 annimmt, bilden wir einen Ausdruck aus NOT- und AND-Verknüpfungen, der genau dann den Wert 1 liefert, wenn die Inputvariablen den Wert entsprechend der betrachteten Zeile aufweisen:
         \begin{align*}
             f(0,0,0) = 1 &\longrightarrow  (\overline{x} \wedge \overline{y}) \wedge \overline{z} \\
             f(0,1,1) = 1 &\longrightarrow   (\overline{x} \wedge y) \wedge z\\
@@ -110,7 +110,7 @@
 \end{lsg}
 
 \begin{lsg}
-    {\ref{uebng:OR aus AND und NEG}}{}
+    {\ref{uebng:OR aus AND und NOT}}{}
     Unser Tipp weist darauf hin, dass der gesuchte Ausdruck von der Form $A \wedge B$ oder $\overline{ A \wedge B}$ sein muss, wobei die Ausdrücke $A$ und $B$ aus den Inputs $x, y$ oder deren Negation bestehen. Wenn man zusätzlich berücksichtigt, dass die OR-Operation symmetrisch ist, kommen nur vier mögliche Ausdrücke infrage: 
     $$x\wedge y, \quad \overline{x}\wedge \overline{y}, \quad \overline{x\wedge y}, \quad \overline{\overline{x}\wedge \overline{y}}.$$
     Für jede dieser vier Möglichkeiten kann man die Wahrheitstabelle aufstellen und mit jener der OR-Verknüpfung vergleichen. So findet man leicht:
@@ -127,10 +127,10 @@
                     1&0
             \end{tabular}
             
-            NAND$(x,x) =$ NEG$(x)$
-        \item Aus Aufgabe {\ref{uebng:OR aus AND und NEG}} wissen wir, dass $x \vee y = \overline {\overline{x} \wedge \overline{y}}$. Um die OR-Funktion als eine Verkettung von NAND-Funktionen darzustellen, können wir im Ausdruck oben jede NEG$(x)$-Operation durch NAND$(x,x)$ ersetzen und erhalten:
+            NAND$(x,x) =$ NOT$(x)$
+        \item Aus Aufgabe {\ref{uebng:OR aus AND und NOT}} wissen wir, dass $x \vee y = \overline {\overline{x} \wedge \overline{y}}$. Um die OR-Funktion als eine Verkettung von NAND-Funktionen darzustellen, können wir im Ausdruck oben jede NOT$(x)$-Operation durch NAND$(x,x)$ ersetzen und erhalten:
         $$x\vee y = \mathrm{NAND} (\overline{x}, \overline{y}) = \mathrm{NAND} \left(\mathrm{NAND}(x,x), \mathrm{NAND}(y,y) \right).$$
-        \item Aus der Definition der NAND-Funktion sieht man leicht, dass $$\AND(x,y) = \NEG(\NAND(x,y)).$$ Indem wir wieder die NEG$(x)$ durch $\NAND(x,x)$ ersetzen, erhalten wir:
+        \item Aus der Definition der NAND-Funktion sieht man leicht, dass $$\AND(x,y) = \NOT(\NAND(x,y)).$$ Indem wir wieder die NOT$(x)$ durch $\NAND(x,x)$ ersetzen, erhalten wir:
         $$x \wedge y = \overline{\mathrm{NAND}(x,y)} =\mathrm{NAND}\left(\mathrm{NAND}(x,y), \mathrm{NAND}(x,y)\right). $$
        
 
@@ -143,7 +143,7 @@
 %     \begin{enumerate}
 %         \item Der Boolesche Ausdruck für die XOR-Funktion lautet (siehe Beispiel \ref{bsp:xor}): 
 %         $$\mathrm{XOR}(x,y) = (x\wedge \overline{y}) \vee (\overline{x} \wedge y).$$
-%         Die darin vorkommenden NEG-Funktionen können nun durch die entsprechende NAND-Verkettungen gemäss $\NEG(x)=\NAND(x,x)$ ersetzt werden. Damit erhält man:
+%         Die darin vorkommenden NOT-Funktionen können nun durch die entsprechende NAND-Verkettungen gemäss $\NOT(x)=\NAND(x,x)$ ersetzt werden. Damit erhält man:
 %         $$\mathrm{XOR}(x,y) = (x\wedge \NAND(y,y)) \vee (\NAND(x,x) \wedge y) $$
 %         Als nächstes können die OR-Funktionen gemäss $\OR(x,y) = \mathrm{NAND} \left(\mathrm{NAND}(x,x), \mathrm{NAND}(y,y) \right)$ ersetzt werden:
 %         \begin{align*}
@@ -203,7 +203,7 @@ Alle logischen Schaltungen in den Übungen dieses Kapitels können hier eingeseh
 \begin{lsg}
     {\ref{uebng:basicGatter}}{}
     \begin{enumerate}
-        \item Es handelt sich um die NEG-Funktion. Vergleiche auch die Erkenntnisse $\NEG(x)=\NAND(x,x)$ aus Aufgabe \ref{uebng:NANDRules}.
+        \item Es handelt sich um die NOT-Funktion. Vergleiche auch die Erkenntnisse $\NOT(x)=\NAND(x,x)$ aus Aufgabe \ref{uebng:NANDRules}.
         \item Wir setzen die Formel $x\vee y = \mathrm{NAND} \left(\mathrm{NAND}(x,x), \mathrm{NAND}(y,y) \right)$ aus Aufgabe \ref{uebng:NANDRules} um und erhalten die Schaltung:
          \begin{figure}[H]
             \includegraphics[width = 0.5\textwidth]{bilder/lsg/2.2.2 ORausNAND.png}
@@ -467,9 +467,9 @@ Alle logischen Schaltungen in den Übungen dieses Kapitels können hier eingeseh
                 0 & 10 & 0 & 1 & $a$\\ %$a$
                 0 & 10 & 1 & 0 & XOR($b,a$)\\ %XOR($b,a$)
                 0 & 10 & 1 & 1 & $b$\\ %$b$
-                0 & 11 & 0 & 0 & NEG($a$)\\ %NEG($a$)
+                0 & 11 & 0 & 0 & NOT($a$)\\ %NOT($a$)
                 0 & 11 & 0 & 1 & $-1$\\ %$-1$
-                0 & 11 & 1 & 0 & NEG($b$)\\ %NEG($b$)
+                0 & 11 & 1 & 0 & NOT($b$)\\ %NOT($b$)
                 0 & 11 & 1 & 1 & $-1$\\ %$-1$
                 1 & 00 & 0 & 0 & $a+b$ \\
                 1 & 00 & 0 & 1 & $b$\\ %$b$
@@ -505,7 +505,7 @@ Alle logischen Schaltungen in den Übungen dieses Kapitels können hier eingeseh
             [H]
             \includegraphics[width = \textwidth]{bilder/lsg/latch-time.png}
         \end{figure}
-        \item Zum Verhalten, das im Zeitdiagramm unten ersichtlich ist, kommt es, weil das NEG-Gatter eine gewisse Zeitspanne benötigt, um das eingehende Signal zu verarbeiten. Beim Wechsel der Clock von 0 auf 1 wird es also einen kurzen Moment geben, in welchem das Outputsignal des NEG-Gatters noch nicht auf 0 gewechselt hat. In diesem kurzen Augenblick ist der Outputwert $pulse = 1$.
+        \item Zum Verhalten, das im Zeitdiagramm unten ersichtlich ist, kommt es, weil das NOT-Gatter eine gewisse Zeitspanne benötigt, um das eingehende Signal zu verarbeiten. Beim Wechsel der Clock von 0 auf 1 wird es also einen kurzen Moment geben, in welchem das Outputsignal des NOT-Gatters noch nicht auf 0 gewechselt hat. In diesem kurzen Augenblick ist der Outputwert $pulse = 1$.
 
         (Der Simulator ist nicht mächtig genug, um den kurzen 1-Output ausserhalb des Tim\-ing-Diag\-ramms anzuzeigen.)
         \begin{figure}
@@ -811,8 +811,8 @@ while n > 0 :
             0&0&01&1&1&$D$\\
     
             0&0&10&0&0&XOR($D,A$)\\
-            0&0&11&0&0&NEG($D$)\\
-            0&0&11&0&1&NEG($A$)\\
+            0&0&11&0&0&NOT($D$)\\
+            0&0&11&0&1&NOT($A$)\\
             0&0&11&1&0&$-1$\\
             
             0&1&00&0&0&$D+A$ \\
@@ -837,7 +837,7 @@ while n > 0 :
             1&0&01&1&0&$M$\\
     
             1&0&10&0&0&XOR($D,M$)\\
-            1&0&11&0&1&NEG($M$)\\
+            1&0&11&0&1&NOT($M$)\\
             
             1&1&00&0&0&$D+M$ \\
             1&1&01&0&0&$D-M$\\
